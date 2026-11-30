@@ -3,11 +3,13 @@ import {
   LINK_PARAM,
   MAX_LINK_LENGTH,
   RATE_MAX,
+  YEARS_MAX,
   decodeStore,
   encodeStore,
   findVariant,
   formatRM,
   isVariantComplete,
+  modelHeading,
   newId,
   newModel,
   newVariant,
@@ -52,6 +54,13 @@ export default function EditApp() {
   );
   const [pending, setPending] = useState<PendingImport | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  // The variant the editor was opened with (?v=…), for the return-to-quote strip.
+  const [returnVariantId] = useState<string | null>(() => readVariantParam());
+  // Freshly added model/variant: opens their fields in guided order.
+  const [fresh, setFresh] = useState<{
+    modelId: string;
+    variantId: string;
+  } | null>(null);
 
   // Share links land here: the editor owns every import.
   useEffect(() => {
@@ -95,6 +104,7 @@ export default function EditApp() {
     setStore((current) =>
       current ? { ...current, cars: [...current.cars, model] } : current,
     );
+    setFresh({ modelId: model.id, variantId: variant.id });
     setOpenVariantId(variant.id);
   };
 
@@ -104,6 +114,7 @@ export default function EditApp() {
       ...model,
       variants: [...model.variants, variant],
     }));
+    setFresh({ modelId: "", variantId: variant.id });
     setOpenVariantId(variant.id);
   };
 
@@ -201,7 +212,7 @@ export default function EditApp() {
     const ok = await copyText(link);
     setStatus(
       ok
-        ? `Share link copied (${link.length.toLocaleString()} characters).`
+        ? `Catalog link copied (${link.length.toLocaleString()} characters).`
         : "Could not copy the link.",
     );
   };
@@ -222,6 +233,9 @@ export default function EditApp() {
     );
   }
 
+  const returnVariant =
+    store && returnVariantId ? findVariant(store, returnVariantId) : null;
+
   return (
     <div class="sa-shell">
       {status && (
@@ -230,30 +244,46 @@ export default function EditApp() {
         </p>
       )}
 
-      <div class="sa-file-actions">
-        <button class="sa-btn sm" type="button" onClick={exportFile}>
-          Export file
-        </button>
-        <button
-          class="sa-btn sm"
-          type="button"
-          onClick={() => fileInput.current?.click()}
-        >
-          Import file
-        </button>
-        <button
-          class="sa-btn sm"
-          type="button"
-          onClick={() => void shareLink()}
-        >
-          Copy share link
-        </button>
-      </div>
+      {returnVariant && (
+        <div class="sa-return-strip">
+          <span>
+            Editing{" "}
+            <strong>
+              {[
+                modelHeading(returnVariant.model),
+                returnVariant.variant.name.trim() || "untitled variant",
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </strong>
+          </span>
+          <a class="sa-btn sm" href={`/sa/?v=${returnVariant.variant.id}`}>
+            Back to quote
+          </a>
+        </div>
+      )}
 
       {store.cars.length === 0 && (
         <div class="sa-empty">
-          No cars saved yet. Tap <strong>+ Model</strong> to add one — it stays
-          in this browser only.
+          <p>
+            <strong>No cars saved yet.</strong>
+          </p>
+          <p>
+            Start with one model and its first variant — the monthly quote is
+            built from them. Everything stays in this browser.
+          </p>
+          <div class="sa-empty-actions">
+            <button class="sa-btn primary" type="button" onClick={addModel}>
+              Add first car
+            </button>
+            <button
+              class="sa-btn"
+              type="button"
+              onClick={() => fileInput.current?.click()}
+            >
+              Import file
+            </button>
+          </div>
         </div>
       )}
 
@@ -263,6 +293,8 @@ export default function EditApp() {
           model={model}
           settings={store.settings}
           openVariantId={openVariantId}
+          freshModel={fresh?.modelId === model.id}
+          freshVariantId={fresh?.variantId ?? null}
           onToggleVariant={toggleVariant}
           onAddVariant={addVariant}
           onDeleteModel={deleteModel}
@@ -273,11 +305,13 @@ export default function EditApp() {
         />
       ))}
 
-      <div class="sa-toolbar">
-        <button class="sa-btn primary" type="button" onClick={addModel}>
-          + Model
-        </button>
-      </div>
+      {store.cars.length > 0 && (
+        <div class="sa-toolbar">
+          <button class="sa-btn primary" type="button" onClick={addModel}>
+            + Model
+          </button>
+        </div>
+      )}
 
       <div class="sa-panel">
         <h3 class="sa-panel-title">Loan terms</h3>
@@ -299,9 +333,40 @@ export default function EditApp() {
             }
           />
         </label>
+        <label class="sa-field">
+          <span>
+            Default tenure (years): <strong>{store.settings.years}</strong>
+          </span>
+          <input
+            type="range"
+            min={1}
+            max={YEARS_MAX}
+            step={1}
+            value={store.settings.years}
+            onInput={(event) =>
+              patchSettings({
+                years: Math.round(numberFrom(event.currentTarget.value, 9)),
+              })
+            }
+          />
+        </label>
+        <label class="sa-field">
+          <span>Default deposit (RM)</span>
+          <input
+            type="number"
+            min={0}
+            step={500}
+            value={store.settings.deposit}
+            onInput={(event) =>
+              patchSettings({
+                deposit: Math.max(0, numberFrom(event.currentTarget.value)),
+              })
+            }
+          />
+        </label>
         <p class="sa-sub">
-          Terms are shared by every car. Deposit and tenure are negotiated on
-          the quote page.
+          These terms are shared by every car and pre-fill every quote.
+          Negotiating on the quote page starts from them and never changes them.
         </p>
       </div>
 
@@ -397,6 +462,34 @@ export default function EditApp() {
         )}
       </div>
 
+      <details class="sa-backup">
+        <summary>Backup &amp; transfer</summary>
+        <div class="sa-file-actions">
+          <button class="sa-btn sm" type="button" onClick={exportFile}>
+            Export file
+          </button>
+          <button
+            class="sa-btn sm"
+            type="button"
+            onClick={() => fileInput.current?.click()}
+          >
+            Import file
+          </button>
+          <button
+            class="sa-btn sm"
+            type="button"
+            onClick={() => void shareLink()}
+          >
+            Copy catalog link
+          </button>
+        </div>
+        <p class="sa-sub">
+          Export saves a JSON backup. The catalog link carries your whole
+          catalog for another salesperson — importing it replaces what they
+          have.
+        </p>
+      </details>
+
       <input
         ref={fileInput}
         class="sa-hidden"
@@ -426,6 +519,10 @@ interface ModelEditorProps {
   model: CarModel;
   settings: Settings;
   openVariantId: string | null;
+  /** Just added: open the model fields and lead with the name. */
+  freshModel: boolean;
+  /** Id of a just-added variant, for guided entry. */
+  freshVariantId: string | null;
   onToggleVariant: (variantId: string) => void;
   onAddVariant: (modelId: string) => void;
   onDeleteModel: (model: CarModel) => void;
@@ -441,11 +538,19 @@ interface ModelEditorProps {
 
 function ModelEditor(props: ModelEditorProps) {
   const { model, settings } = props;
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(() => props.freshModel);
+  const nameRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (props.freshModel) nameRef.current?.focus();
+  }, [props.freshModel]);
   const variantLabel =
     model.variants.length === 1
       ? "1 variant"
       : `${model.variants.length} variants`;
+  // A model created just now must be named before its variants can be
+  // quoted. Imported catalogs may legitimately have unnamed models — those
+  // keep working as before.
+  const modelNamed = !props.freshModel || model.name.trim() !== "";
 
   return (
     <article class="sa-card">
@@ -479,6 +584,7 @@ function ModelEditor(props: ModelEditorProps) {
           <label class="sa-field">
             <span>Model name</span>
             <input
+              ref={nameRef}
               type="text"
               value={model.name}
               placeholder="Proton X70 MC3"
@@ -490,34 +596,39 @@ function ModelEditor(props: ModelEditorProps) {
               }
             />
           </label>
-          <label class="sa-field">
-            <span>Brand</span>
-            <input
-              type="text"
-              value={model.brand}
-              placeholder="Proton"
-              onInput={(event) =>
-                props.patchModel(model.id, (current) => ({
-                  ...current,
-                  brand: event.currentTarget.value,
-                }))
-              }
-            />
-          </label>
-          <label class="sa-field">
-            <span>Model notes</span>
-            <textarea
-              rows={2}
-              value={model.notes}
-              placeholder="Promo period, stock colour, trade-in rule…"
-              onInput={(event) =>
-                props.patchModel(model.id, (current) => ({
-                  ...current,
-                  notes: event.currentTarget.value,
-                }))
-              }
-            />
-          </label>
+          <details class="sa-optional">
+            <summary>Optional brand &amp; model notes</summary>
+            <div class="sa-stack">
+              <label class="sa-field">
+                <span>Brand</span>
+                <input
+                  type="text"
+                  value={model.brand}
+                  placeholder="Proton"
+                  onInput={(event) =>
+                    props.patchModel(model.id, (current) => ({
+                      ...current,
+                      brand: event.currentTarget.value,
+                    }))
+                  }
+                />
+              </label>
+              <label class="sa-field">
+                <span>Model notes</span>
+                <textarea
+                  rows={2}
+                  value={model.notes}
+                  placeholder="Promo period, stock colour, trade-in rule…"
+                  onInput={(event) =>
+                    props.patchModel(model.id, (current) => ({
+                      ...current,
+                      notes: event.currentTarget.value,
+                    }))
+                  }
+                />
+              </label>
+            </div>
+          </details>
         </div>
       )}
 
@@ -528,6 +639,8 @@ function ModelEditor(props: ModelEditorProps) {
             variant={variant}
             settings={settings}
             open={props.openVariantId === variant.id}
+            quoteReady={modelNamed && isVariantComplete(variant)}
+            freshVariant={props.freshVariantId === variant.id}
             onToggle={() => props.onToggleVariant(variant.id)}
             onDuplicate={() => props.onDuplicateVariant(model.id, variant.id)}
             onDelete={() => props.onDeleteVariant(model.id, variant.id)}
@@ -554,6 +667,10 @@ interface VariantEditorProps {
   variant: Variant;
   settings: Settings;
   open: boolean;
+  /** Named + priced (and, for a new model, the model named too). */
+  quoteReady: boolean;
+  /** Just added: lead the user through name, then price. */
+  freshVariant: boolean;
   onToggle: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
@@ -564,6 +681,8 @@ function VariantEditor({
   variant,
   settings,
   open,
+  quoteReady,
+  freshVariant,
   onToggle,
   onDuplicate,
   onDelete,
@@ -571,6 +690,10 @@ function VariantEditor({
 }: VariantEditorProps) {
   const quote = saQuote(variant, settings);
   const complete = isVariantComplete(variant);
+  const nameRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (open && freshVariant) nameRef.current?.focus();
+  }, [open, freshVariant]);
 
   return (
     <li class="sa-variant-row" id={`sa-variant-${variant.id}`}>
@@ -595,9 +718,13 @@ function VariantEditor({
             {complete ? `${formatRM(quote.monthlyRounded)}/mo` : "set price"}
           </span>
         </button>
-        <a class="sa-btn sm" href={`/sa/?v=${variant.id}`}>
-          View quote
-        </a>
+        {/* One quote action per row: Preview when the editor is open, View
+            when collapsed, nothing while the variant cannot be quoted. */}
+        {!open && quoteReady && (
+          <a class="sa-btn sm" href={`/sa/?v=${variant.id}`}>
+            View quote
+          </a>
+        )}
       </div>
 
       {open && (
@@ -606,6 +733,7 @@ function VariantEditor({
             <label class="sa-field">
               <span>Variant name</span>
               <input
+                ref={nameRef}
                 type="text"
                 value={variant.name}
                 placeholder="1.5 Premium"
@@ -634,75 +762,11 @@ function VariantEditor({
             </label>
           </div>
 
-          <div class="sa-field-grid">
-            <label class="sa-field">
-              <span>Engine</span>
-              <input
-                type="text"
-                value={variant.spec.engine}
-                placeholder="1.5L turbo"
-                onInput={(event) =>
-                  patchVariant((current) => ({
-                    ...current,
-                    spec: {
-                      ...current.spec,
-                      engine: event.currentTarget.value,
-                    },
-                  }))
-                }
-              />
-            </label>
-            <label class="sa-field">
-              <span>Transmission</span>
-              <input
-                type="text"
-                value={variant.spec.transmission}
-                placeholder="7DCT"
-                onInput={(event) =>
-                  patchVariant((current) => ({
-                    ...current,
-                    spec: {
-                      ...current.spec,
-                      transmission: event.currentTarget.value,
-                    },
-                  }))
-                }
-              />
-            </label>
-            <label class="sa-field">
-              <span>Fuel</span>
-              <input
-                type="text"
-                value={variant.spec.fuel}
-                placeholder="Petrol"
-                onInput={(event) =>
-                  patchVariant((current) => ({
-                    ...current,
-                    spec: { ...current.spec, fuel: event.currentTarget.value },
-                  }))
-                }
-              />
-            </label>
-            <label class="sa-field">
-              <span>Seats</span>
-              <input
-                type="number"
-                min={0}
-                step={1}
-                value={variant.spec.seats}
-                placeholder="5"
-                onInput={(event) =>
-                  patchVariant((current) => ({
-                    ...current,
-                    spec: {
-                      ...current.spec,
-                      seats: event.currentTarget.value,
-                    },
-                  }))
-                }
-              />
-            </label>
-          </div>
+          {quoteReady && (
+            <a class="sa-btn sm primary" href={`/sa/?v=${variant.id}`}>
+              Preview quote
+            </a>
+          )}
 
           <div>
             <p class="sa-field-label">Rebates</p>
@@ -779,20 +843,98 @@ function VariantEditor({
             </button>
           </div>
 
-          <label class="sa-field">
-            <span>Variant notes</span>
-            <textarea
-              rows={2}
-              value={variant.notes}
-              placeholder="Colour, stock, accessories included…"
-              onInput={(event) =>
-                patchVariant((current) => ({
-                  ...current,
-                  notes: event.currentTarget.value,
-                }))
-              }
-            />
-          </label>
+          <details class="sa-optional">
+            <summary>Optional specs &amp; notes</summary>
+            <div class="sa-stack">
+              <div class="sa-field-grid">
+                <label class="sa-field">
+                  <span>Engine</span>
+                  <input
+                    type="text"
+                    value={variant.spec.engine}
+                    placeholder="1.5L turbo"
+                    onInput={(event) =>
+                      patchVariant((current) => ({
+                        ...current,
+                        spec: {
+                          ...current.spec,
+                          engine: event.currentTarget.value,
+                        },
+                      }))
+                    }
+                  />
+                </label>
+                <label class="sa-field">
+                  <span>Transmission</span>
+                  <input
+                    type="text"
+                    value={variant.spec.transmission}
+                    placeholder="7DCT"
+                    onInput={(event) =>
+                      patchVariant((current) => ({
+                        ...current,
+                        spec: {
+                          ...current.spec,
+                          transmission: event.currentTarget.value,
+                        },
+                      }))
+                    }
+                  />
+                </label>
+                <label class="sa-field">
+                  <span>Fuel</span>
+                  <input
+                    type="text"
+                    value={variant.spec.fuel}
+                    placeholder="Petrol"
+                    onInput={(event) =>
+                      patchVariant((current) => ({
+                        ...current,
+                        spec: {
+                          ...current.spec,
+                          fuel: event.currentTarget.value,
+                        },
+                      }))
+                    }
+                  />
+                </label>
+                <label class="sa-field">
+                  <span>Seats</span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={1}
+                    value={variant.spec.seats}
+                    placeholder="5"
+                    onInput={(event) =>
+                      patchVariant((current) => ({
+                        ...current,
+                        spec: {
+                          ...current.spec,
+                          seats: event.currentTarget.value,
+                        },
+                      }))
+                    }
+                  />
+                </label>
+              </div>
+
+              <label class="sa-field">
+                <span>Variant notes</span>
+                <textarea
+                  rows={2}
+                  value={variant.notes}
+                  placeholder="Colour, stock, accessories included…"
+                  onInput={(event) =>
+                    patchVariant((current) => ({
+                      ...current,
+                      notes: event.currentTarget.value,
+                    }))
+                  }
+                />
+              </label>
+            </div>
+          </details>
 
           <div class="sa-file-actions">
             <button class="sa-btn sm" type="button" onClick={onDuplicate}>

@@ -1,6 +1,7 @@
 ---
 import ToolLayout from "../../layouts/ToolLayout.astro";
 import EditApp from "../../components/sa/EditApp";
+import SaNav from "../../components/sa/SaNav.astro";
 import "../../styles/sa.css";
 ---
 
@@ -10,5 +11,6 @@ import "../../styles/sa.css";
   subtitle="Data entry · Saved in this browser"
   maxWidth="760px"
 >
+  <SaNav current="catalog" />
   <EditApp client:only="preact" />
 </ToolLayout>

@@ -55,11 +55,26 @@ const numberFrom = (raw: string, fallback = 0) => {
  */
 export function useSaStore() {
   const [store, setStore] = useState<Store | null>(null);
+  const [storeEpoch, setStoreEpoch] = useState(0);
   const [status, setStatus] = useState("");
 
   // Load the saved store once.
   useEffect(() => {
     void loadStore().then(setStore);
+  }, []);
+
+  // Restored from the back/forward cache (e.g. quote page → editor → Back):
+  // re-read storage so the island never shows stale cars or a stale draft.
+  useEffect(() => {
+    const onShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      void loadStore().then((fresh) => {
+        setStore(fresh);
+        setStoreEpoch((epoch) => epoch + 1);
+      });
+    };
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
   }, []);
 
   // Autosave every change.
@@ -118,6 +133,8 @@ export function useSaStore() {
 
   return {
     store,
+    /** Bumped whenever the store is re-read from storage (bfcache restore). */
+    storeEpoch,
     setStore,
     patchStore,
     patchModel,

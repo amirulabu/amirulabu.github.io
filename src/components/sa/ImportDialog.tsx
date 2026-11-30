@@ -25,7 +25,7 @@ export default function ImportDialog({
   return (
     <div class="sa-dialog-backdrop" role="dialog" aria-modal="true">
       <div class="sa-dialog">
-        <h2>Import from {source === "link" ? "link" : "file"}</h2>
+        <h2>Import catalog from {source === "link" ? "link" : "file"}</h2>
         <p>
           Found {incomingCars} {carWord} with {incomingVariants} {variantWord}.{" "}
           {existing}
@@ -35,7 +35,7 @@ export default function ImportDialog({
             Cancel
           </button>
           <button class="sa-btn primary" type="button" onClick={onConfirm}>
-            Replace
+            {currentCars === 0 ? "Import catalog" : "Replace catalog"}
           </button>
         </div>
       </div>

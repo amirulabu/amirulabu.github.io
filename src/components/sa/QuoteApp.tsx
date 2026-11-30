@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import {
   LINK_PARAM,
   buildQuoteText,
@@ -6,13 +6,13 @@ import {
   formatRM,
   isVariantComplete,
   modelHeading,
+  newId,
   quoteLabels,
   saQuote,
-  withRebate,
   type CarModel,
   type Lang,
+  type Rebate,
   type Settings,
-  type Store,
   type Variant,
 } from "../../lib/sa";
 import { copyText, numberFrom, useSaStore } from "./useStore";
@@ -25,13 +25,94 @@ const readVariantParam = (): string | null => {
   }
 };
 
+/**
+ * The BM/EN switch only shapes the copied text, never the app chrome. The
+ * choice persists so a salesperson picks it once.
+ */
+const QUOTE_LANG_KEY = "carSalesAdvisor_quoteLang";
+
+const readStoredLang = (): Lang => {
+  try {
+    return localStorage.getItem(QUOTE_LANG_KEY) === "en" ? "en" : "bm";
+  } catch {
+    return "bm";
+  }
+};
+
+const storeLang = (lang: Lang) => {
+  try {
+    localStorage.setItem(QUOTE_LANG_KEY, lang);
+  } catch {
+    // Private mode: the toggle still works for this visit.
+  }
+};
+
+/** Picker search survives the round-trip to a quote, even across a reload. */
+const PICKER_QUERY_KEY = "carSalesAdvisor_pickerQuery";
+/** Scroll offset of the picker to restore on return from a quote. */
+const PICKER_SCROLL_KEY = "carSalesAdvisor_pickerScroll";
+
+const readPickerQuery = (): string => {
+  try {
+    return sessionStorage.getItem(PICKER_QUERY_KEY) ?? "";
+  } catch {
+    return "";
+  }
+};
+
+const savePickerQuery = (query: string) => {
+  try {
+    sessionStorage.setItem(PICKER_QUERY_KEY, query);
+  } catch {
+    // Session storage full or blocked: search still works, just unremembered.
+  }
+};
+
+const savePickerScroll = (offset: number) => {
+  try {
+    sessionStorage.setItem(PICKER_SCROLL_KEY, String(offset));
+  } catch {
+    // Same deal: returning lands at the top, nothing breaks.
+  }
+};
+
+const readPickerScroll = (): number => {
+  try {
+    const raw = sessionStorage.getItem(PICKER_SCROLL_KEY);
+    const offset = raw === null ? NaN : Number(raw);
+    return Number.isFinite(offset) ? offset : 0;
+  } catch {
+    return 0;
+  }
+};
+
+/**
+ * Negotiation happens on a throwaway draft: the catalog variant and the
+ * editor defaults stay untouched, and the draft dies with the visit.
+ */
+interface NegotiationDraft {
+  years: number;
+  deposit: number;
+  rebates: Rebate[];
+}
+
+const draftFrom = (settings: Settings): NegotiationDraft => ({
+  years: settings.years,
+  deposit: settings.deposit,
+  rebates: [],
+});
+
 export default function QuoteApp() {
-  const { store, patchVariant, patchSettings, status, setStatus } =
-    useSaStore();
+  const { store, storeEpoch, status, setStatus } = useSaStore();
   const [variantId, setVariantId] = useState<string | null>(() =>
     readVariantParam(),
   );
-  const [lang, setLang] = useState<Lang>("bm");
+  const [lang, setLang] = useState<Lang>(() => readStoredLang());
+  const [query, setQuery] = useState<string>(() => readPickerQuery());
+  const refocusPicker = useRef(false);
+  // True when the quote entry was pushed from the picker, so Back can pop it
+  // instead of stacking a second picker entry that reopens the quote.
+  const cameFromPicker = useRef(false);
 
   // Old share links landed on /sa?data=…; the editor owns imports now.
   useEffect(() => {
@@ -47,9 +128,37 @@ export default function QuoteApp() {
     window.location.replace(url.toString());
   }, []);
 
+  const changeLang = (next: Lang) => {
+    setLang(next);
+    storeLang(next);
+  };
+
+  // Remember the picker search so it survives a reload as well as the
+  // round-trip to a quote.
+  useEffect(() => {
+    savePickerQuery(query);
+  }, [query]);
+
+  // The picker re-renders after the popstate, so the browser's own scroll
+  // restore has nothing to land on. We own it explicitly instead.
+  useEffect(() => {
+    try {
+      window.history.scrollRestoration = "manual";
+    } catch {
+      // Older browsers keep "auto"; restoring is best-effort anyway.
+    }
+  }, []);
+
   // Browser back/forward between the picker and a quote.
   useEffect(() => {
-    const onPopState = () => setVariantId(readVariantParam());
+    const onPopState = () => {
+      const next = readVariantParam();
+      cameFromPicker.current = next !== null;
+      setVariantId((current) => {
+        if (current && !next) refocusPicker.current = true;
+        return next;
+      });
+    };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
@@ -77,33 +186,39 @@ export default function QuoteApp() {
   };
 
   const openVariant = (id: string) => {
+    savePickerScroll(window.scrollY);
+    cameFromPicker.current = true;
     pushUrlParam(id);
     setVariantId(id);
     window.scrollTo(0, 0);
   };
 
   const closeVariant = () => {
+    if (cameFromPicker.current) {
+      // The picker entry is still beneath us: pop to it instead of pushing a
+      // duplicate that would reopen the quote on the next browser Back.
+      window.history.back();
+      return;
+    }
+    // Landed straight on this quote via URL: there is no picker entry to
+    // pop to, so add one.
+    refocusPicker.current = true;
     pushUrlParam(null);
     setVariantId(null);
   };
 
-  const copyQuote = async () => {
-    if (!selected || !store) return;
-    const labels = quoteLabels(lang);
-    const text = buildQuoteText({
-      model: selected.model,
-      variant: selected.variant,
-      settings: store.settings,
-      lang,
-    });
-    const ok = await copyText(text);
-    setStatus(ok ? labels.copied : labels.copyFailed);
-  };
+  // Back on the picker: restore the search and the scroll offset (even a
+  // zero offset, since we scrolled to the top when opening the quote).
+  useEffect(() => {
+    if (selected || !refocusPicker.current) return;
+    refocusPicker.current = false;
+    window.scrollTo(0, readPickerScroll());
+  }, [selected]);
 
   if (!store) {
     return (
       <div class="sa-shell">
-        <p class="sa-loading">{quoteLabels(lang).loading}</p>
+        <p class="sa-loading">{quoteLabels("en").loading}</p>
       </div>
     );
   }
@@ -118,34 +233,22 @@ export default function QuoteApp() {
 
       {selected ? (
         <QuoteView
-          key={selected.variant.id}
+          key={`${selected.variant.id}:${storeEpoch}`}
           model={selected.model}
           variant={selected.variant}
           settings={store.settings}
           lang={lang}
-          onLangChange={setLang}
+          onLangChange={changeLang}
           onBack={closeVariant}
-          onCopy={() => void copyQuote()}
-          onSettings={patchSettings}
-          onAddRebate={(label: string, amount: number) =>
-            patchVariant(selected.model.id, selected.variant.id, (variant) =>
-              withRebate(variant, label, amount),
-            )
-          }
-          onRemoveRebate={(rebateId: string) =>
-            patchVariant(selected.model.id, selected.variant.id, (variant) => ({
-              ...variant,
-              rebates: variant.rebates.filter(
-                (rebate) => rebate.id !== rebateId,
-              ),
-            }))
-          }
+          onStatus={setStatus}
         />
       ) : (
         <Picker
           cars={store.cars}
           settings={store.settings}
-          lang={lang}
+          lang="en"
+          query={query}
+          onQueryChange={setQuery}
           onOpen={openVariant}
         />
       )}
@@ -157,12 +260,20 @@ interface PickerProps {
   cars: CarModel[];
   settings: Settings;
   lang: Lang;
+  query: string;
+  onQueryChange: (query: string) => void;
   onOpen: (variantId: string) => void;
 }
 
-function Picker({ cars, settings, lang, onOpen }: PickerProps) {
+function Picker({
+  cars,
+  settings,
+  lang,
+  query,
+  onQueryChange,
+  onOpen,
+}: PickerProps) {
   const labels = quoteLabels(lang);
-  const [query, setQuery] = useState("");
   const needle = query.trim().toLowerCase();
 
   const visible = needle
@@ -194,9 +305,14 @@ function Picker({ cars, settings, lang, onOpen }: PickerProps) {
           type="search"
           placeholder={labels.search}
           value={query}
-          onInput={(event) => setQuery(event.currentTarget.value)}
+          onInput={(event) => onQueryChange(event.currentTarget.value)}
         />
       </div>
+
+      <p class="sa-sub">
+        Monthly estimates use the default rate, deposit and tenure set in the
+        catalog editor.
+      </p>
 
       {visible.length === 0 && (
         <div class="sa-empty">{labels.noMatch.replace("{query}", query)}</div>
@@ -268,23 +384,42 @@ function Picker({ cars, settings, lang, onOpen }: PickerProps) {
 interface QuoteViewProps {
   model: CarModel;
   variant: Variant;
+  /** The catalog defaults; negotiation drafts on top of these. */
   settings: Settings;
   lang: Lang;
   onLangChange: (lang: Lang) => void;
   onBack: () => void;
-  onCopy: () => void;
-  onSettings: (patch: Partial<Settings>) => void;
-  onAddRebate: (label: string, amount: number) => void;
-  onRemoveRebate: (rebateId: string) => void;
+  onStatus: (message: string) => void;
 }
 
 function QuoteView(props: QuoteViewProps) {
   const { model, variant, settings, lang } = props;
-  const labels = quoteLabels(lang);
-  const quote = saQuote(variant, settings);
-  const [reveal, setReveal] = useState(false);
+  const chrome = quoteLabels("en");
+  const [draft, setDraft] = useState<NegotiationDraft>(() =>
+    draftFrom(settings),
+  );
+  const [revealRebate, setRevealRebate] = useState(false);
   const [rebateLabel, setRebateLabel] = useState("");
   const [rebateAmount, setRebateAmount] = useState("");
+  const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef<number | undefined>(undefined);
+  const paymentRef = useRef<HTMLParagraphElement>(null);
+  const [paymentVisible, setPaymentVisible] = useState(true);
+
+  const complete = isVariantComplete(variant);
+  const draftVariant: Variant = draft.rebates.length
+    ? { ...variant, rebates: [...variant.rebates, ...draft.rebates] }
+    : variant;
+  const draftSettings: Settings = {
+    ...settings,
+    years: draft.years,
+    deposit: draft.deposit,
+  };
+  const quote = saQuote(draftVariant, draftSettings);
+  const dirty =
+    draft.rebates.length > 0 ||
+    draft.years !== settings.years ||
+    draft.deposit !== settings.deposit;
 
   const heading = modelHeading(model);
   const specLine = [
@@ -292,33 +427,146 @@ function QuoteView(props: QuoteViewProps) {
     variant.spec.transmission.trim(),
     variant.spec.fuel.trim(),
     variant.spec.seats.trim()
-      ? `${variant.spec.seats.trim()} ${labels.seats}`
+      ? `${variant.spec.seats.trim()} ${chrome.seats}`
       : "",
   ]
     .filter(Boolean)
     .join(" | ");
 
-  const saveRebate = () => {
-    props.onAddRebate(
-      rebateLabel.trim() || labels.extraRebate,
-      numberFrom(rebateAmount),
+  // The sticky bar follows the monthly payment itself, not the whole hero:
+  // at maximum scroll the hero's facts can stay on screen after the payment
+  // is gone, and that is exactly when the bar must appear.
+  useEffect(() => {
+    if (!paymentRef.current || typeof IntersectionObserver === "undefined")
+      return;
+    const observer = new IntersectionObserver(
+      (entries) => setPaymentVisible(entries[0]?.isIntersecting ?? true),
+      { threshold: 0 },
     );
+    observer.observe(paymentRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (copiedTimer.current) window.clearTimeout(copiedTimer.current);
+    },
+    [],
+  );
+
+  const resetDraft = () => {
+    setDraft(draftFrom(settings));
+    // A pending rebate form is part of the draft: drop it too.
+    setRevealRebate(false);
     setRebateLabel("");
     setRebateAmount("");
-    setReveal(false);
+  };
+
+  const saveRebate = () => {
+    const amount = Math.max(0, numberFrom(rebateAmount));
+    // Nothing to negotiate: discard the form instead of adding a blank line.
+    if (amount <= 0) {
+      setRebateLabel("");
+      setRebateAmount("");
+      setRevealRebate(false);
+      return;
+    }
+    // Keep an empty label empty: the quote text falls back to a translated
+    // generic name, so the copied line matches the chosen language.
+    setDraft((current) => ({
+      ...current,
+      rebates: [
+        ...current.rebates,
+        {
+          id: newId(),
+          label: rebateLabel.trim(),
+          amount,
+          negotiated: true,
+        },
+      ],
+    }));
+    setRebateLabel("");
+    setRebateAmount("");
+    setRevealRebate(false);
+  };
+
+  const removeDraftRebate = (rebateId: string) =>
+    setDraft((current) => ({
+      ...current,
+      rebates: current.rebates.filter((rebate) => rebate.id !== rebateId),
+    }));
+
+  const copyQuote = async () => {
+    if (!complete) return;
+    const text = buildQuoteText({
+      model,
+      variant: draftVariant,
+      settings: draftSettings,
+      lang,
+    });
+    const ok = await copyText(text);
+    props.onStatus(ok ? chrome.copied : chrome.copyFailed);
+    if (copiedTimer.current) window.clearTimeout(copiedTimer.current);
+    if (ok) {
+      setCopied(true);
+      copiedTimer.current = window.setTimeout(() => setCopied(false), 2500);
+    }
   };
 
   return (
-    <section class="sa-shell">
+    <section class="sa-shell sa-detail">
       <div class="sa-detail-head">
         <button class="sa-btn sm" type="button" onClick={props.onBack}>
-          ← {labels.allCars}
+          ← {chrome.allQuotes}
         </button>
         <div class="sa-card-actions">
-          <div class="sa-lang">
+          <a class="sa-btn sm" href={`/sa/edit/?v=${variant.id}`}>
+            {chrome.editVariant}
+          </a>
+        </div>
+      </div>
+
+      <div class="sa-quote-hero">
+        <h2 class="sa-quote-heading">{heading || chrome.untitledModel}</h2>
+        <p class="sa-quote-variant">
+          {variant.name.trim() || chrome.variantFallback}
+        </p>
+        {specLine && <p class="sa-quote-spec">{specLine}</p>}
+        <p class="sa-quote-hero-number" ref={paymentRef}>
+          <span class="sa-quote-hero-label">{chrome.monthly}</span>
+          <span class="sa-quote-hero-value">
+            {complete ? formatRM(quote.monthlyRounded) : "—"}
+          </span>
+          <span class="sa-quote-hero-sub">
+            {draftSettings.rate.toFixed(2)}% {chrome.perYear}
+          </span>
+        </p>
+        <dl class="sa-facts">
+          <div>
+            <dt>{chrome.net}</dt>
+            <dd>{formatRM(quote.priceAfterRebate)}</dd>
+          </div>
+          <div>
+            <dt>{chrome.deposit}</dt>
+            <dd>{formatRM(quote.deposit)}</dd>
+          </div>
+          <div>
+            <dt>{chrome.tenure}</dt>
+            <dd>
+              {draftSettings.years} {chrome.years}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      {complete ? (
+        <div class="sa-copy-row">
+          <div class="sa-lang" role="group" aria-label={chrome.quoteLang}>
+            <span class="sa-lang-label">{chrome.quoteLang}</span>
             <button
               class={lang === "bm" ? "sa-btn sm active" : "sa-btn sm"}
               type="button"
+              aria-pressed={lang === "bm"}
               onClick={() => props.onLangChange("bm")}
             >
               BM
@@ -326,183 +574,181 @@ function QuoteView(props: QuoteViewProps) {
             <button
               class={lang === "en" ? "sa-btn sm active" : "sa-btn sm"}
               type="button"
+              aria-pressed={lang === "en"}
               onClick={() => props.onLangChange("en")}
             >
               EN
             </button>
           </div>
-          <button class="sa-btn" type="button" onClick={props.onCopy}>
-            {labels.copyText}
+          <button
+            class="sa-btn primary"
+            type="button"
+            onClick={() => void copyQuote()}
+          >
+            {copied ? chrome.copiedShort : chrome.copyQuote}
           </button>
-          <a class="sa-btn primary" href={`/sa/edit/?v=${variant.id}`}>
-            {labels.edit}
+        </div>
+      ) : (
+        <div class="sa-empty">
+          <p>{chrome.incompleteHint}</p>
+          <a class="sa-btn" href={`/sa/edit/?v=${variant.id}`}>
+            {chrome.editVariant}
           </a>
         </div>
-      </div>
+      )}
 
-      <div class="sa-quote-hero">
-        <h2 class="sa-quote-heading">{heading || labels.untitledModel}</h2>
-        <p class="sa-quote-variant">
-          {variant.name.trim() || labels.variantFallback}
-        </p>
-        {specLine && <p class="sa-quote-spec">{specLine}</p>}
-        <p class="sa-quote-hero-number">
-          <span class="sa-quote-hero-label">{labels.monthly}</span>
-          <span class="sa-quote-hero-value">
-            {formatRM(quote.monthlyRounded)}
-          </span>
-          <span class="sa-quote-hero-sub">
-            {settings.rate.toFixed(2)}% {labels.perYear}
-          </span>
-        </p>
-        <dl class="sa-facts">
-          <div>
-            <dt>{labels.net}</dt>
-            <dd>{formatRM(quote.priceAfterRebate)}</dd>
+      {complete && (
+        <div class="sa-panel">
+          <div class="sa-panel-head">
+            <h3 class="sa-panel-title">{chrome.negotiate}</h3>
+            <button
+              class="sa-btn sm"
+              type="button"
+              disabled={!dirty}
+              onClick={resetDraft}
+            >
+              {chrome.resetDefaults}
+            </button>
           </div>
-          <div>
-            <dt>{labels.deposit}</dt>
-            <dd>{formatRM(quote.deposit)}</dd>
-          </div>
-          <div>
-            <dt>{labels.tenure}</dt>
-            <dd>
-              {settings.years} {labels.years}
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="sa-panel">
-        <h3 class="sa-panel-title">{labels.negotiate}</h3>
-        <label class="sa-field">
-          <span>
-            {labels.tenure}:{" "}
-            <strong>
-              {settings.years} {labels.years}
-            </strong>
-          </span>
-          <input
-            type="range"
-            min={1}
-            max={9}
-            step={1}
-            value={settings.years}
-            onInput={(event) =>
-              props.onSettings({
-                years: Math.round(numberFrom(event.currentTarget.value, 9)),
-              })
-            }
-          />
-        </label>
-        <label class="sa-field">
-          <span>{labels.depositRM}</span>
-          <input
-            type="number"
-            min={0}
-            step={500}
-            value={settings.deposit}
-            onInput={(event) =>
-              props.onSettings({
-                deposit: Math.max(0, numberFrom(event.currentTarget.value)),
-              })
-            }
-          />
-        </label>
-        <p class="sa-sub">{labels.negotiateNote}</p>
-      </div>
+          <label class="sa-field">
+            <span>
+              {chrome.tenure}:{" "}
+              <strong>
+                {draft.years} {chrome.years}
+              </strong>
+            </span>
+            <input
+              type="range"
+              min={1}
+              max={9}
+              step={1}
+              value={draft.years}
+              onInput={(event) =>
+                setDraft((current) => ({
+                  ...current,
+                  years: Math.round(
+                    numberFrom(event.currentTarget.value, settings.years),
+                  ),
+                }))
+              }
+            />
+          </label>
+          <label class="sa-field">
+            <span>{chrome.depositRM}</span>
+            <input
+              type="number"
+              min={0}
+              step={500}
+              value={draft.deposit}
+              onInput={(event) =>
+                setDraft((current) => ({
+                  ...current,
+                  deposit: Math.max(0, numberFrom(event.currentTarget.value)),
+                }))
+              }
+            />
+          </label>
+          {revealRebate ? (
+            <div class="sa-extra-rebate">
+              <div class="sa-field-grid">
+                <label class="sa-field">
+                  <span>{chrome.extraRebate}</span>
+                  <input
+                    type="text"
+                    value={rebateLabel}
+                    placeholder={chrome.extraRebate}
+                    onInput={(event) =>
+                      setRebateLabel(event.currentTarget.value)
+                    }
+                  />
+                </label>
+                <label class="sa-field">
+                  <span>{chrome.amountRM}</span>
+                  <input
+                    type="number"
+                    min={0}
+                    step={100}
+                    value={rebateAmount}
+                    placeholder="2000"
+                    onInput={(event) =>
+                      setRebateAmount(event.currentTarget.value)
+                    }
+                  />
+                </label>
+              </div>
+              <div class="sa-file-actions">
+                <button
+                  class="sa-btn sm primary"
+                  type="button"
+                  onClick={saveRebate}
+                >
+                  {chrome.save}
+                </button>
+                <button
+                  class="sa-btn sm"
+                  type="button"
+                  onClick={() => setRevealRebate(false)}
+                >
+                  {chrome.cancel}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              class="sa-btn sm"
+              type="button"
+              onClick={() => setRevealRebate(true)}
+            >
+              + {chrome.extraRebate}
+            </button>
+          )}
+          <p class="sa-sub">{chrome.negotiateNote}</p>
+        </div>
+      )}
 
       <div class="sa-quote">
         <div class="sa-quote-row">
-          <span>{labels.price}</span>
+          <span>{chrome.price}</span>
           <span class="sa-quote-value">{formatRM(variant.price)}</span>
         </div>
         {variant.rebates.map((rebate) => (
           <div class="sa-quote-row rebate" key={rebate.id}>
-            <span>{rebate.label.trim() || labels.rebate}</span>
+            <span>{rebate.label.trim() || chrome.rebate}</span>
             <span class="sa-quote-value">-{formatRM(rebate.amount)}</span>
-            {rebate.negotiated === true && (
-              <button
-                class="sa-icon-btn"
-                type="button"
-                aria-label={labels.removeRebate}
-                onClick={() => props.onRemoveRebate(rebate.id)}
-              >
-                ×
-              </button>
-            )}
           </div>
         ))}
-        {reveal ? (
-          <div class="sa-extra-rebate">
-            <div class="sa-field-grid">
-              <label class="sa-field">
-                <span>{labels.extraRebate}</span>
-                <input
-                  type="text"
-                  value={rebateLabel}
-                  placeholder={labels.extraRebate}
-                  onInput={(event) => setRebateLabel(event.currentTarget.value)}
-                />
-              </label>
-              <label class="sa-field">
-                <span>{labels.amountRM}</span>
-                <input
-                  type="number"
-                  min={0}
-                  step={100}
-                  value={rebateAmount}
-                  placeholder="2000"
-                  onInput={(event) =>
-                    setRebateAmount(event.currentTarget.value)
-                  }
-                />
-              </label>
-            </div>
-            <div class="sa-file-actions">
-              <button
-                class="sa-btn sm primary"
-                type="button"
-                onClick={saveRebate}
-              >
-                {labels.save}
-              </button>
-              <button
-                class="sa-btn sm"
-                type="button"
-                onClick={() => setReveal(false)}
-              >
-                {labels.cancel}
-              </button>
-            </div>
+        {draft.rebates.map((rebate) => (
+          <div class="sa-quote-row rebate" key={rebate.id}>
+            <span>{rebate.label.trim() || chrome.rebate}</span>
+            <span class="sa-quote-value">-{formatRM(rebate.amount)}</span>
+            <button
+              class="sa-icon-btn"
+              type="button"
+              aria-label={chrome.removeRebate}
+              onClick={() => removeDraftRebate(rebate.id)}
+            >
+              ×
+            </button>
           </div>
-        ) : (
-          <button
-            class="sa-btn sm"
-            type="button"
-            onClick={() => setReveal(true)}
-          >
-            + {labels.extraRebate}
-          </button>
-        )}
+        ))}
         <div class="sa-quote-row">
-          <span>{labels.loan}</span>
+          <span>{chrome.loan}</span>
           <span class="sa-quote-value">{formatRM(quote.carLoan)}</span>
         </div>
         {quote.extrasTotal > 0 && (
           <div class="sa-quote-row">
-            <span>{labels.extras}</span>
+            <span>{chrome.extras}</span>
             <span class="sa-quote-value">{formatRM(quote.extrasTotal)}</span>
           </div>
         )}
         {quote.extrasTotal > 0 && (
           <div class="sa-quote-row">
-            <span>{labels.totalLoan}</span>
+            <span>{chrome.totalLoan}</span>
             <span class="sa-quote-value">{formatRM(quote.loan)}</span>
           </div>
         )}
         <div class="sa-quote-row">
-          <span>{labels.total}</span>
+          <span>{chrome.total}</span>
           <span class="sa-quote-value">{formatRM(quote.payable)}</span>
         </div>
         {quote.warnings.length > 0 && (
@@ -513,6 +759,22 @@ function QuoteView(props: QuoteViewProps) {
           </ul>
         )}
       </div>
+
+      {!paymentVisible && complete && (
+        <div class="sa-mobile-bar">
+          <span class="sa-mobile-bar-amount">
+            {formatRM(quote.monthlyRounded)}
+            {chrome.perMonth}
+          </span>
+          <button
+            class="sa-btn primary"
+            type="button"
+            onClick={() => void copyQuote()}
+          >
+            {copied ? chrome.copiedShort : chrome.copyQuote}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

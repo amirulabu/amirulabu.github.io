@@ -356,8 +356,16 @@ const LABELS = {
     setPrice: "Tetapkan harga",
     perMonth: "/bulan",
     removeRebate: "Buang rebat",
+    allQuotes: "Semua sebut harga",
+    editVariant: "Sunting varian",
+    copyQuote: "Salin sebut harga",
+    copiedShort: "Disalin ✓",
+    quoteLang: "Bahasa sebut harga",
+    resetDefaults: "Set semula lalai",
+    incompleteHint:
+      "Varian ini belum ada nama atau harga — lengkapkan di editor untuk menghasilkan sebut harga.",
     negotiateNote:
-      "Kadar, rebat dan kos tambahan ditetapkan di editor. Deposit dikira daripada harga bersih selepas rebat.",
+      "Rundingan hanya untuk sebut harga ini. Katalog kekal dengan rebatnya, dan pelanggan seterusnya bermula dengan nilai lalai.",
   },
   en: {
     price: "OTR price",
@@ -404,8 +412,16 @@ const LABELS = {
     setPrice: "set price",
     perMonth: "/mo",
     removeRebate: "Remove rebate",
+    allQuotes: "All quotes",
+    editVariant: "Edit variant",
+    copyQuote: "Copy quote",
+    copiedShort: "Copied ✓",
+    quoteLang: "Quote language",
+    resetDefaults: "Reset to defaults",
+    incompleteHint:
+      "This variant needs a name and a price before it can be quoted.",
     negotiateNote:
-      "Rate, rebates and extras are set in the editor. Deposit applies to the net price after rebates.",
+      "Negotiations apply to this quote only. The catalog keeps its rebates, and the next customer starts from the defaults.",
   },
 } as const;
 

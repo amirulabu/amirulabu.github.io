@@ -8,7 +8,7 @@
 
 .sa-loading {
   font-size: 0.85rem;
-  color: #888888;
+  color: #6e6e6e;
 }
 
 .sa-hidden {
@@ -128,7 +128,7 @@
 
 .sa-model-meta {
   font-size: 0.75rem;
-  color: #888888;
+  color: #6e6e6e;
   margin: 0.2rem 0 0;
 }
 
@@ -223,7 +223,7 @@
 
 .sa-facts dt {
   font-size: 0.72rem;
-  color: #888888;
+  color: #6e6e6e;
 }
 
 .sa-facts dd {
@@ -305,13 +305,13 @@
 }
 
 .sa-variant-monthly.incomplete {
-  color: #999999;
+  color: #767676;
   font-weight: 400;
 }
 
 .sa-variant-empty {
   font-size: 0.8rem;
-  color: #999999;
+  color: #767676;
   padding: 0.7rem 0.25rem;
 }
 
@@ -344,7 +344,7 @@
 
 .sa-breadcrumb {
   font-size: 0.8rem;
-  color: #888888;
+  color: #6e6e6e;
 }
 
 .sa-detail-title {
@@ -380,6 +380,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+/* Title and its action sit in a wrapper so the action is not part of the
+   heading's accessible name. Wraps instead of overflowing narrow screens. */
+.sa-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.sa-panel-head .sa-panel-title {
+  margin: 0;
 }
 
 /* Quote block */
@@ -485,7 +500,7 @@
   height: 2rem;
   line-height: 1;
   font-size: 1rem;
-  color: #888888;
+  color: #6e6e6e;
   cursor: pointer;
 }
 
@@ -511,7 +526,7 @@
 
 .sa-sub {
   font-size: 0.75rem;
-  color: #999999;
+  color: #767676;
   margin: 0.5rem 0 0;
 }
 
@@ -544,7 +559,7 @@
 
 .sa-quote-spec {
   font-size: 0.85rem;
-  color: #888888;
+  color: #6e6e6e;
   margin: 0.4rem 0 0;
 }
 
@@ -660,5 +675,200 @@ a.sa-btn {
 
   .sa-line-row {
     grid-template-columns: 1fr 8rem auto;
+  }
+}
+
+/* Two-way nav between the quote picker and the catalog editor. Rendered
+   server-side so it is there before the islands hydrate. */
+.sa-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: -1.25rem 0 1.25rem;
+}
+
+.sa-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.4rem;
+  padding: 0.3rem 0.95rem;
+  border: 1px solid #e8e6e2;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #555555;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.sa-nav a:hover {
+  border-color: #d0cdc7;
+  color: #1a1a1a;
+}
+
+.sa-nav a[aria-current="page"] {
+  border-color: #3573c6;
+  background: #ebf2fa;
+  color: #3573c6;
+  font-weight: 600;
+}
+
+/* Return strip: shown in the editor when it was opened with ?v=… */
+.sa-return-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #ebf2fa;
+  border: 1px solid #d6e2f2;
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+/* First-use editor: primary add action beside a secondary import. */
+.sa-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Backup & transfer grouped away from the main catalog flow. */
+.sa-backup {
+  border: 1px dashed #d0cdc7;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 0.75rem 1rem;
+}
+
+.sa-backup summary {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555555;
+}
+
+.sa-backup[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+/* Optional specs & notes stay out of the required path. */
+.sa-optional {
+  border: 1px solid #f0efed;
+  border-radius: 6px;
+  background: #faf9f7;
+  padding: 0.5rem 0.75rem;
+}
+
+.sa-optional summary {
+  display: flex;
+  align-items: center;
+  min-height: 2rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #555555;
+}
+
+.sa-optional[open] summary {
+  margin-bottom: 0.6rem;
+}
+
+/* Copy quote is the primary action; the language switch only shapes the
+   copied text, so they sit together under the hero. */
+.sa-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.sa-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sa-lang-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #555555;
+  margin-right: 0.25rem;
+}
+
+/* Ranges: blue accent, no input chrome, thumb big enough for thumbs. */
+.sa-field input[type="range"] {
+  accent-color: #3573c6;
+  border: none;
+  padding: 0;
+  background: transparent;
+  min-height: 2.4rem;
+  box-shadow: none;
+}
+
+/* Compact mobile bar: monthly amount + copy while the payment is off screen. */
+.sa-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .sa-detail {
+    padding-bottom: 4.5rem;
+  }
+
+  .sa-mobile-bar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    padding-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid #e8e6e2;
+    box-shadow: 0 -2px 12px rgba(26, 26, 26, 0.08);
+  }
+
+  .sa-mobile-bar-amount {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #3573c6;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sa-mobile-bar .sa-btn {
+    flex-shrink: 0;
+  }
+
+  /* Comfortable touch targets on small screens. */
+  .sa-btn.sm {
+    min-height: 2.4rem;
+  }
+
+  .sa-icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .sa-nav {
+    margin-top: -0.75rem;
   }
 }

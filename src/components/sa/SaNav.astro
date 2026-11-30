@@ -1,0 +1,18 @@
+---
+/**
+ * Shared two-way navigation for the Car Sales Advisor pages. Rendered
+ * server-side, so the links exist before the islands hydrate.
+ *
+ * @param {{ current: "quotes" | "catalog" }} props
+ */
+const { current } = Astro.props;
+---
+
+<nav class="sa-nav" aria-label="Car Sales Advisor">
+  <a href="/sa/" aria-current={current === "quotes" ? "page" : undefined}>
+    Quotes
+  </a>
+  <a href="/sa/edit/" aria-current={current === "catalog" ? "page" : undefined}>
+    Catalog
+  </a>
+</nav>

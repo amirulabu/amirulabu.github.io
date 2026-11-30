@@ -1,6 +1,7 @@
 ---
 import ToolLayout from "../layouts/ToolLayout.astro";
 import QuoteApp from "../components/sa/QuoteApp";
+import SaNav from "../components/sa/SaNav.astro";
 import "../styles/sa.css";
 ---
 
@@ -10,5 +11,6 @@ import "../styles/sa.css";
   subtitle="Saved in this browser · Malaysian hire purchase, flat rate"
   maxWidth="760px"
 >
+  <SaNav current="quotes" />
   <QuoteApp client:only="preact" />
 </ToolLayout>
