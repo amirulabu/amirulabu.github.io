@@ -332,6 +332,15 @@ export interface QuoteTextInput {
 }
 
 /** Plain text for WhatsApp: no markdown, no emoji, one fact per line. */
+/** Brand + model, without repeating a brand the name already carries. */
+export function modelHeading(model: Pick<CarModel, "brand" | "name">): string {
+  const brand = model.brand.trim();
+  const name = model.name.trim();
+  // Salespeople type the brand into the model name; don't say it twice.
+  if (brand && name.toLowerCase().startsWith(brand.toLowerCase())) return name;
+  return [brand, name].filter(Boolean).join(" ");
+}
+
 export function buildQuoteText({
   model,
   variant,
@@ -340,13 +349,7 @@ export function buildQuoteText({
 }: QuoteTextInput): string {
   const labels = LABELS[lang];
   const quote = saQuote(variant, settings);
-  const brand = model.brand.trim();
-  const name = model.name.trim();
-  // Salespeople type the brand into the model name; don't say it twice.
-  const heading =
-    brand && name.toLowerCase().startsWith(brand.toLowerCase())
-      ? name
-      : [brand, name].filter(Boolean).join(" ");
+  const heading = modelHeading(model);
   const lines: string[] = [
     variant.name.trim() ? `${heading} - ${variant.name.trim()}` : heading,
   ];

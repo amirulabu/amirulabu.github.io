@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import {
   formatRM,
+  modelHeading,
   quoteLabels,
   saQuote,
   type CarModel,
@@ -40,17 +41,6 @@ const numberFrom = (raw: string, fallback = 0) => {
   const parsed = Number.parseFloat(raw.replace(/[,\s]/g, ""));
   return Number.isFinite(parsed) ? parsed : fallback;
 };
-
-function modelHeading(model: CarModel): string {
-  const brand = model.brand.trim();
-  const name = model.name.trim();
-  if (!brand) return name || "Untitled model";
-  if (!name) return brand;
-  const lowerName = name.toLowerCase();
-  const lowerBrand = brand.toLowerCase();
-  if (lowerName.startsWith(lowerBrand)) return name;
-  return `${brand} ${name}`;
-}
 
 export default function VariantView(props: VariantViewProps) {
   const { model, variant, settings, lang, present } = props;
