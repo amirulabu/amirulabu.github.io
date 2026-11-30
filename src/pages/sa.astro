@@ -1,0 +1,14 @@
+---
+import ToolLayout from "../layouts/ToolLayout.astro";
+import CarSalesAdvisor from "../components/CarSalesAdvisor";
+import "../styles/sa.css";
+---
+
+<ToolLayout
+  title="Car Sales Advisor"
+  description="Save car models, variants and rebates in your browser, then work out the monthly hire purchase instalment and copy it out for the customer."
+  subtitle="Saved in this browser · Malaysian hire purchase, flat rate"
+  maxWidth="760px"
+>
+  <CarSalesAdvisor client:only="preact" />
+</ToolLayout>

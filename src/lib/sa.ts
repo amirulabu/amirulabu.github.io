@@ -1,0 +1,499 @@
+import { flatRateDepositQuote, type LoanQuote } from "./loan.ts";
+
+export interface Rebate {
+  id: string;
+  label: string;
+  amount: number;
+}
+
+/** Extra cost line, financed into the loan (insurance, coating, accessories). */
+export interface Extra {
+  id: string;
+  label: string;
+  amount: number;
+}
+
+export interface Spec {
+  engine: string;
+  transmission: string;
+  fuel: string;
+  seats: string;
+}
+
+export interface Variant {
+  id: string;
+  name: string;
+  /** OTR list price in ringgit, before rebates. */
+  price: number;
+  rebates: Rebate[];
+  spec: Spec;
+  notes: string;
+}
+
+export interface CarModel {
+  id: string;
+  name: string;
+  brand: string;
+  notes: string;
+  variants: Variant[];
+  updatedAt: string;
+}
+
+export interface Settings {
+  rate: number;
+  years: number;
+  /** Deposit typed in ringgit, capped at the net price per quote. */
+  deposit: number;
+  extras: Extra[];
+  extrasEnabled: boolean;
+}
+
+export interface Store {
+  version: 1;
+  cars: CarModel[];
+  settings: Settings;
+}
+
+export const STORAGE_KEY = "carSalesAdvisor_v1";
+export const LINK_PARAM = "data";
+/** Past this the link breaks in chat clients and QR scanners. */
+export const MAX_LINK_LENGTH = 8000;
+export const RATE_MAX = 15;
+export const RATE_WARN_ABOVE = 8;
+export const YEARS_MIN = 1;
+export const YEARS_MAX = 9;
+
+export type Lang = "bm" | "en";
+
+export const DEFAULT_SETTINGS: Settings = {
+  rate: 3,
+  years: 9,
+  deposit: 16000,
+  extras: [],
+  extrasEnabled: false,
+};
+
+export function newId(): string {
+  const c = globalThis.crypto;
+  if (c && typeof c.randomUUID === "function") return c.randomUUID();
+  return `id-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+export function emptySpec(): Spec {
+  return { engine: "", transmission: "", fuel: "", seats: "" };
+}
+
+export function newVariant(name = "New variant"): Variant {
+  return {
+    id: newId(),
+    name,
+    price: 0,
+    rebates: [],
+    spec: emptySpec(),
+    notes: "",
+  };
+}
+
+export function newModel(name = "New model"): CarModel {
+  return {
+    id: newId(),
+    name,
+    brand: "",
+    notes: "",
+    variants: [],
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+export function emptyStore(): Store {
+  return {
+    version: 1,
+    cars: [],
+    settings: { ...DEFAULT_SETTINGS, extras: [] },
+  };
+}
+
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
+
+const toNumber = (value: unknown, fallback = 0): number => {
+  const parsed =
+    typeof value === "number"
+      ? value
+      : Number.parseFloat(String(value ?? "").replace(/[,\s]/g, ""));
+  return Number.isFinite(parsed) ? parsed : fallback;
+};
+
+const toText = (value: unknown): string =>
+  typeof value === "string" ? value : "";
+
+const toArray = (value: unknown): unknown[] =>
+  Array.isArray(value) ? value : [];
+
+function normaliseRebate(raw: unknown): Rebate {
+  const source = (raw ?? {}) as Record<string, unknown>;
+  return {
+    id: toText(source.id) || newId(),
+    label: toText(source.label),
+    amount: Math.max(0, toNumber(source.amount)),
+  };
+}
+
+function normaliseVariant(raw: unknown): Variant {
+  const source = (raw ?? {}) as Record<string, unknown>;
+  const spec = (source.spec ?? {}) as Record<string, unknown>;
+  return {
+    id: toText(source.id) || newId(),
+    name: toText(source.name),
+    price: Math.max(0, toNumber(source.price)),
+    rebates: toArray(source.rebates).map(normaliseRebate),
+    spec: {
+      engine: toText(spec.engine),
+      transmission: toText(spec.transmission),
+      fuel: toText(spec.fuel),
+      seats: toText(spec.seats),
+    },
+    notes: toText(source.notes),
+  };
+}
+
+function normaliseModel(raw: unknown): CarModel {
+  const source = (raw ?? {}) as Record<string, unknown>;
+  return {
+    id: toText(source.id) || newId(),
+    name: toText(source.name),
+    brand: toText(source.brand),
+    notes: toText(source.notes),
+    variants: toArray(source.variants).map(normaliseVariant),
+    updatedAt: toText(source.updatedAt) || new Date().toISOString(),
+  };
+}
+
+export function normaliseSettings(raw: unknown): Settings {
+  const source = (raw ?? {}) as Record<string, unknown>;
+  return {
+    rate: clamp(toNumber(source.rate, DEFAULT_SETTINGS.rate), 0, RATE_MAX),
+    years: Math.round(
+      clamp(
+        toNumber(source.years, DEFAULT_SETTINGS.years),
+        YEARS_MIN,
+        YEARS_MAX,
+      ),
+    ),
+    deposit: Math.max(0, toNumber(source.deposit, DEFAULT_SETTINGS.deposit)),
+    extras: toArray(source.extras).map((item) => {
+      const entry = (item ?? {}) as Record<string, unknown>;
+      return {
+        id: toText(entry.id) || newId(),
+        label: toText(entry.label),
+        amount: Math.max(0, toNumber(entry.amount)),
+      };
+    }),
+    extrasEnabled: source.extrasEnabled === true,
+  };
+}
+
+/**
+ * Repair anything that came from localStorage, a file or a link. Returns null
+ * when the payload is not a store at all, so callers can refuse it instead of
+ * overwriting good data with an empty one.
+ */
+export function normaliseStore(raw: unknown): Store | null {
+  if (!raw || typeof raw !== "object") return null;
+  const source = raw as Record<string, unknown>;
+  if (!Array.isArray(source.cars)) return null;
+  return {
+    version: 1,
+    cars: source.cars.map(normaliseModel),
+    settings: normaliseSettings(source.settings),
+  };
+}
+
+export interface SaQuote extends LoanQuote {
+  rebateTotal: number;
+  extrasTotal: number;
+  /** Car loan only, before financed extras. */
+  carLoan: number;
+  /** Instalment rounded up to the next ringgit, the way it is quoted. */
+  monthlyRounded: number;
+  depositPercent: number;
+  warnings: string[];
+}
+
+export function saQuote(variant: Variant, settings: Settings): SaQuote {
+  const rebateTotal = variant.rebates.reduce(
+    (sum, rebate) => sum + Math.max(0, rebate.amount),
+    0,
+  );
+  const extrasTotal = settings.extrasEnabled
+    ? settings.extras.reduce((sum, extra) => sum + Math.max(0, extra.amount), 0)
+    : 0;
+
+  const quote = flatRateDepositQuote({
+    price: variant.price,
+    rebate: rebateTotal,
+    deposit: settings.deposit,
+    annualRate: settings.rate,
+    years: settings.years,
+    financedExtras: extrasTotal,
+  });
+
+  const warnings: string[] = [];
+  if (variant.price > 0 && rebateTotal > variant.price) {
+    warnings.push("Rebates exceed the list price, so the net price is RM 0.");
+  }
+  if (quote.priceAfterRebate > 0 && settings.deposit > quote.priceAfterRebate) {
+    warnings.push("Deposit is larger than the net price, so the loan is RM 0.");
+  }
+  if (settings.rate > RATE_WARN_ABOVE) {
+    warnings.push(
+      `Interest rate ${settings.rate.toFixed(2)}% is high for hire purchase.`,
+    );
+  }
+
+  return {
+    ...quote,
+    rebateTotal,
+    extrasTotal,
+    carLoan: quote.loan - extrasTotal,
+    monthlyRounded: Math.max(0, Math.ceil(quote.monthly - 1e-9)),
+    depositPercent:
+      quote.priceAfterRebate > 0
+        ? (quote.deposit / quote.priceAfterRebate) * 100
+        : 0,
+    warnings,
+  };
+}
+
+export function isVariantComplete(variant: Variant): boolean {
+  return variant.name.trim() !== "" && variant.price > 0;
+}
+
+export function formatRM(value: number): string {
+  const rounded = Math.round(value * 100) / 100;
+  const options: Intl.NumberFormatOptions = Number.isInteger(rounded)
+    ? { maximumFractionDigits: 0 }
+    : { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+  return "RM " + rounded.toLocaleString("en-MY", options);
+}
+
+const LABELS = {
+  bm: {
+    price: "Harga OTR",
+    rebates: "Rebat",
+    rebate: "Rebat",
+    net: "Harga bersih",
+    deposit: "Deposit",
+    loan: "Pinjaman",
+    extras: "Kos tambahan (dibiayai)",
+    extra: "Kos tambahan",
+    totalLoan: "Jumlah pinjaman",
+    rate: "Kadar faedah",
+    perYear: "setahun (rata)",
+    tenure: "Tempoh",
+    years: "tahun",
+    months: "bulan",
+    monthly: "Ansuran bulanan",
+    total: "Jumlah bayaran balik",
+    seats: "tempat duduk",
+  },
+  en: {
+    price: "OTR price",
+    rebates: "Rebates",
+    rebate: "Rebate",
+    net: "Net price",
+    deposit: "Deposit",
+    loan: "Loan",
+    extras: "Financed extras",
+    extra: "Extra",
+    totalLoan: "Total loan",
+    rate: "Interest rate",
+    perYear: "per year (flat)",
+    tenure: "Tenure",
+    years: "years",
+    months: "months",
+    monthly: "Monthly instalment",
+    total: "Total payable",
+    seats: "seats",
+  },
+} as const;
+
+export type QuoteLabels = (typeof LABELS)[Lang];
+
+export function quoteLabels(lang: Lang): QuoteLabels {
+  return LABELS[lang];
+}
+
+export interface QuoteTextInput {
+  model: CarModel;
+  variant: Variant;
+  settings: Settings;
+  lang: Lang;
+}
+
+/** Plain text for WhatsApp: no markdown, no emoji, one fact per line. */
+export function buildQuoteText({
+  model,
+  variant,
+  settings,
+  lang,
+}: QuoteTextInput): string {
+  const labels = LABELS[lang];
+  const quote = saQuote(variant, settings);
+  const brand = model.brand.trim();
+  const name = model.name.trim();
+  // Salespeople type the brand into the model name; don't say it twice.
+  const heading =
+    brand && name.toLowerCase().startsWith(brand.toLowerCase())
+      ? name
+      : [brand, name].filter(Boolean).join(" ");
+  const lines: string[] = [
+    variant.name.trim() ? `${heading} - ${variant.name.trim()}` : heading,
+  ];
+
+  const spec = [
+    variant.spec.engine.trim(),
+    variant.spec.transmission.trim(),
+    variant.spec.fuel.trim(),
+    variant.spec.seats.trim()
+      ? `${variant.spec.seats.trim()} ${labels.seats}`
+      : "",
+  ].filter(Boolean);
+  if (spec.length) lines.push(spec.join(" | "));
+
+  lines.push("");
+  lines.push(`${labels.price}: ${formatRM(variant.price)}`);
+  if (variant.rebates.length) {
+    lines.push(`${labels.rebates}:`);
+    for (const rebate of variant.rebates) {
+      lines.push(
+        `- ${rebate.label.trim() || labels.rebate}: ${formatRM(rebate.amount)}`,
+      );
+    }
+  }
+  lines.push(`${labels.net}: ${formatRM(quote.priceAfterRebate)}`);
+  lines.push(
+    `${labels.deposit}: ${formatRM(quote.deposit)} (${quote.depositPercent.toFixed(1)}%)`,
+  );
+  lines.push(`${labels.loan}: ${formatRM(quote.carLoan)}`);
+  if (quote.extrasTotal > 0) {
+    lines.push(`${labels.extras}:`);
+    for (const extra of settings.extras) {
+      if (extra.amount <= 0) continue;
+      lines.push(
+        `- ${extra.label.trim() || labels.extra}: ${formatRM(extra.amount)}`,
+      );
+    }
+    lines.push(`${labels.totalLoan}: ${formatRM(quote.loan)}`);
+  }
+  lines.push(`${labels.rate}: ${settings.rate.toFixed(2)}% ${labels.perYear}`);
+  lines.push(
+    `${labels.tenure}: ${settings.years} ${labels.years} (${settings.years * 12} ${labels.months})`,
+  );
+  lines.push(`${labels.monthly}: ${formatRM(quote.monthlyRounded)}`);
+  lines.push(`${labels.total}: ${formatRM(quote.payable)}`);
+  return lines.join("\n");
+}
+
+function bytesToBase64Url(bytes: Uint8Array): string {
+  let binary = "";
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+  }
+  return btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
+}
+
+function base64UrlToBytes(value: string): Uint8Array {
+  const padded = value.replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(padded + "=".repeat((4 - (padded.length % 4)) % 4));
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+interface ByteStream {
+  writable: WritableStream<Uint8Array>;
+  readable: ReadableStream<Uint8Array>;
+}
+
+type StreamCtor = new (format: string) => ByteStream;
+
+const compressionStream = (): StreamCtor | undefined =>
+  (globalThis as unknown as { CompressionStream?: StreamCtor })
+    .CompressionStream;
+
+const decompressionStream = (): StreamCtor | undefined =>
+  (globalThis as unknown as { DecompressionStream?: StreamCtor })
+    .DecompressionStream;
+
+async function pipeBytes(
+  bytes: Uint8Array,
+  stream: ByteStream,
+): Promise<Uint8Array> {
+  const writer = stream.writable.getWriter();
+  void writer.write(bytes);
+  void writer.close();
+  const buffer = await new Response(stream.readable).arrayBuffer();
+  return new Uint8Array(buffer);
+}
+
+/**
+ * Encode a store for a URL. Prefixed "z" when deflate-raw was available and
+ * "u" when it was not, so the decoder never has to guess.
+ */
+export async function encodeStore(store: Store): Promise<string> {
+  const bytes = new TextEncoder().encode(JSON.stringify(store));
+  const Deflate = compressionStream();
+  if (Deflate) {
+    try {
+      return (
+        "z" +
+        bytesToBase64Url(await pipeBytes(bytes, new Deflate("deflate-raw")))
+      );
+    } catch {
+      // Fall through to the uncompressed form.
+    }
+  }
+  return "u" + bytesToBase64Url(bytes);
+}
+
+export async function decodeStore(payload: string): Promise<Store | null> {
+  try {
+    const trimmed = payload.trim();
+    if (trimmed.length < 2) return null;
+    const kind = trimmed[0];
+    const bytes = base64UrlToBytes(trimmed.slice(1));
+    let raw = bytes;
+    if (kind === "z") {
+      const Inflate = decompressionStream();
+      if (!Inflate) return null;
+      raw = await pipeBytes(bytes, new Inflate("deflate-raw"));
+    } else if (kind !== "u") {
+      return null;
+    }
+    const parsed: unknown = JSON.parse(new TextDecoder().decode(raw));
+    return normaliseStore(parsed);
+  } catch {
+    return null;
+  }
+}
+
+export function storeLink(origin: string, payload: string): string {
+  return `${origin.replace(/\/+$/, "")}/sa?${LINK_PARAM}=${payload}`;
+}
+
+export function storeJson(store: Store): string {
+  return JSON.stringify(store, null, 2);
+}
+
+export function parseStoreJson(text: string): Store | null {
+  try {
+    return normaliseStore(JSON.parse(text) as unknown);
+  } catch {
+    return null;
+  }
+}

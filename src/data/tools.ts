@@ -17,6 +17,13 @@ export const toolCategories: ToolCategory[] = [
     label: "Drive",
     tools: [
       {
+        title: "Car Sales Advisor",
+        href: "/sa/",
+        description:
+          "Save car models, variants and rebates in your browser, then work out the monthly hire purchase instalment and copy it out for the customer.",
+        icon: `<path d="M5 17h2m10 0h2M2 9l2-4h16l2 4M2 9h20v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9z"></path><circle cx="7" cy="17" r="2"></circle><circle cx="17" cy="17" r="2"></circle><path d="M12 2v4m-2 0h4"></path>`,
+      },
+      {
         title: "Car Loan: Price to Monthly",
         href: "/car/price/",
         description:

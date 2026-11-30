@@ -57,6 +57,45 @@ export function flatRateQuote({
   };
 }
 
+export interface DepositLoanTerms {
+  price: number;
+  deposit: number;
+  annualRate: number;
+  years: number;
+  rebate?: number;
+  /** Amount rolled into the loan on top of the car, e.g. financed insurance. */
+  financedExtras?: number;
+}
+
+/**
+ * Flat-rate hire purchase from a deposit typed in ringgit rather than a
+ * percentage. The deposit is capped at the price after rebate, and financed
+ * extras are added to the loan, never to the deposit base.
+ */
+export function flatRateDepositQuote({
+  price,
+  deposit,
+  annualRate,
+  years,
+  rebate = 0,
+  financedExtras = 0,
+}: DepositLoanTerms): LoanQuote {
+  const priceAfterRebate = Math.max(0, price - rebate);
+  const paidDeposit = Math.min(Math.max(0, deposit), priceAfterRebate);
+  const loan =
+    Math.max(0, priceAfterRebate - paidDeposit) + Math.max(0, financedExtras);
+  const interest = loan * (annualRate / 100) * years;
+  const payable = loan + interest;
+  return {
+    priceAfterRebate,
+    deposit: paidDeposit,
+    loan,
+    interest,
+    payable,
+    monthly: payable / months(years),
+  };
+}
+
 /** Price you can afford from a monthly budget, flat-rate. */
 export function invertFlatRate({
   monthlyBudget,

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   amortizationSchedule,
+  flatRateDepositQuote,
   flatRateQuote,
   flatRateSeries,
   invertFlatRate,
@@ -31,6 +32,37 @@ test("flat rate quote matches hire purchase maths", () => {
   close(q.interest, 23085);
   close(q.payable, 108585);
   close(q.monthly, 108585 / 108);
+});
+
+test("flat rate quote works from a deposit in ringgit", () => {
+  const q = flatRateDepositQuote({
+    price: 103800,
+    deposit: 16000,
+    annualRate: 3,
+    years: 9,
+  });
+  close(q.priceAfterRebate, 103800);
+  close(q.deposit, 16000);
+  close(q.loan, 87800);
+  close(q.interest, 23706);
+  close(q.payable, 111506);
+  close(q.monthly, 111506 / 108);
+});
+
+test("deposit quote caps the deposit and finances extras", () => {
+  const q = flatRateDepositQuote({
+    price: 100000,
+    rebate: 5000,
+    deposit: 200000,
+    annualRate: 3,
+    years: 7,
+    financedExtras: 1800,
+  });
+  close(q.priceAfterRebate, 95000);
+  close(q.deposit, 95000);
+  close(q.loan, 1800);
+  close(q.interest, 378);
+  close(q.monthly, 2178 / 84);
 });
 
 test("flat rate inversion round-trips the price", () => {
