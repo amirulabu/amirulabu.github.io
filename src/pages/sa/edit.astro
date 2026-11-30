@@ -1,0 +1,14 @@
+---
+import ToolLayout from "../../layouts/ToolLayout.astro";
+import EditApp from "../../components/sa/EditApp";
+import "../../styles/sa.css";
+---
+
+<ToolLayout
+  title="Car Sales Advisor — Editor"
+  description="Add car models, variants, rebates, the loan rate and financed extras. Share links and backups land here too; everything is saved in this browser."
+  subtitle="Data entry · Saved in this browser"
+  maxWidth="760px"
+>
+  <EditApp client:only="preact" />
+</ToolLayout>

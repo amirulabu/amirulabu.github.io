@@ -4,12 +4,14 @@ import {
   buildQuoteText,
   decodeStore,
   encodeStore,
+  findVariant,
   formatRM,
   normaliseStore,
   newModel,
   newVariant,
   saQuote,
   storeLink,
+  withRebate,
   type Settings,
   type Store,
 } from "./sa.ts";
@@ -205,6 +207,54 @@ test("imported numbers are repaired from strings and clamped", () => {
 test("store links carry the payload as a query parameter", () => {
   assert.equal(
     storeLink("https://random.mirul.xyz/", "zabc"),
-    "https://random.mirul.xyz/sa?data=zabc",
+    "https://random.mirul.xyz/sa/edit/?data=zabc",
   );
+});
+
+test("an extra rebate appended from the quote page lowers the monthly", () => {
+  const car = variant(108800, [{ label: "Year-end", amount: 3000 }]);
+  const before = saQuote(car, settings());
+  assert.equal(before.monthlyRounded, 1056);
+
+  const withExtra = withRebate(car, "Rebat tambahan", 2000);
+  // The original variant is untouched; the copy carries both rebates.
+  assert.equal(car.rebates.length, 1);
+  assert.equal(withExtra.rebates.length, 2);
+  assert.equal(withExtra.rebates[1].label, "Rebat tambahan");
+  assert.equal(withExtra.rebates[1].amount, 2000);
+
+  const after = saQuote(withExtra, settings());
+  assert.equal(after.monthlyRounded, 1033);
+  assert.ok(after.monthlyRounded < before.monthlyRounded);
+});
+
+test("an extra rebate persists through the store repair path", () => {
+  const car = withRebate(variant(108800), "Rebat tambahan", 2000);
+  const store = normaliseStore({
+    version: 1,
+    cars: [{ ...newModel("X70"), variants: [car] }],
+    settings: settings(),
+  });
+  assert.ok(store);
+  const found = findVariant(store, car.id);
+  assert.ok(found);
+  assert.equal(found.variant.rebates.length, 1);
+  assert.equal(found.variant.rebates[0].label, "Rebat tambahan");
+  assert.equal(found.variant.rebates[0].amount, 2000);
+});
+
+test("findVariant locates a variant across models and rejects unknown ids", () => {
+  const car = variant(108800);
+  const other = variant(90000);
+  const store: Store = {
+    version: 1,
+    cars: [
+      { ...newModel("X70"), variants: [car] },
+      { ...newModel("City"), variants: [other] },
+    ],
+    settings: settings(),
+  };
+  assert.equal(findVariant(store, car.id)?.variant, car);
+  assert.equal(findVariant(store, other.id)?.model.name, "City");
+  assert.equal(findVariant(store, "nope"), null);
 });

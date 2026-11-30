@@ -269,6 +269,35 @@ export function isVariantComplete(variant: Variant): boolean {
   return variant.name.trim() !== "" && variant.price > 0;
 }
 
+/**
+ * Append a rebate negotiated on the spot (e.g. from the quote page) without
+ * mutating the variant. Empty or negative amounts clamp to zero downstream.
+ */
+export function withRebate(
+  variant: Variant,
+  label: string,
+  amount: number,
+): Variant {
+  return {
+    ...variant,
+    rebates: [
+      ...variant.rebates,
+      { id: newId(), label, amount: Math.max(0, amount) },
+    ],
+  };
+}
+
+export function findVariant(
+  store: Store,
+  variantId: string,
+): { model: CarModel; variant: Variant } | null {
+  for (const model of store.cars) {
+    const variant = model.variants.find((entry) => entry.id === variantId);
+    if (variant) return { model, variant };
+  }
+  return null;
+}
+
 export function formatRM(value: number): string {
   const rounded = Math.round(value * 100) / 100;
   const options: Intl.NumberFormatOptions = Number.isInteger(rounded)
@@ -296,6 +325,7 @@ const LABELS = {
     monthly: "Ansuran bulanan",
     total: "Jumlah bayaran balik",
     seats: "tempat duduk",
+    extraRebate: "Rebat tambahan",
   },
   en: {
     price: "OTR price",
@@ -315,6 +345,7 @@ const LABELS = {
     monthly: "Monthly instalment",
     total: "Total payable",
     seats: "seats",
+    extraRebate: "Extra rebate",
   },
 } as const;
 
@@ -486,7 +517,8 @@ export async function decodeStore(payload: string): Promise<Store | null> {
 }
 
 export function storeLink(origin: string, payload: string): string {
-  return `${origin.replace(/\/+$/, "")}/sa?${LINK_PARAM}=${payload}`;
+  // Share links land on the editor: it owns every import.
+  return `${origin.replace(/\/+$/, "")}/sa/edit/?${LINK_PARAM}=${payload}`;
 }
 
 export function storeJson(store: Store): string {

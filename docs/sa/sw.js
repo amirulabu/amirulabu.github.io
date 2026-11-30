@@ -1,13 +1,20 @@
-/* Offline shell for /sa only. Served from /sa/sw.js, so its scope is /sa/. */
-const CACHE = "sa-shell-v1";
-const SHELL = ["/sa/"];
+/* Offline shell for /sa pages. Served from /sa/sw.js, so its scope is /sa/. */
+const CACHE = "sa-shell-v2";
+const QUOTE_SHELL = "/sa/";
+const EDIT_SHELL = "/sa/edit/";
 const HASHED_ASSET = "/_astro/";
+
+/* Each URL falls back to its own shell, never to a shared document. */
+const shellFor = (pathname) =>
+  pathname === "/sa/edit" || pathname.startsWith("/sa/edit/")
+    ? EDIT_SHELL
+    : QUOTE_SHELL;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
+      .then((cache) => cache.addAll([QUOTE_SHELL, EDIT_SHELL]))
       .catch(() => undefined),
   );
   self.skipWaiting();
@@ -49,7 +56,8 @@ self.addEventListener("fetch", (event) => {
           return fresh;
         } catch {
           const cached =
-            (await cache.match(request)) || (await cache.match("/sa/"));
+            (await cache.match(request)) ||
+            (await cache.match(shellFor(url.pathname)));
           return cached || Response.error();
         }
       })(),
