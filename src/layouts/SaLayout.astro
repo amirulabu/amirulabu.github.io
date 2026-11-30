@@ -1,18 +1,23 @@
 ---
 import ToolLayout from "./ToolLayout.astro";
 import SaNav from "../components/sa/SaNav.astro";
+import RetroCar from "../components/sa/RetroCar.astro";
 import "../styles/sa.css";
 
 /** @type {{ current: "quotes" | "catalog", description: string }} */
 const { current, description } = Astro.props;
 const isEditor = current === "catalog";
 const title = isEditor ? "Car Sales Advisor — Editor" : "Car Sales Advisor";
+const ticker = [
+  "Malaysian hire purchase",
+  "Flat-rate estimates",
+  "Your catalog · This browser",
+];
 ---
 
 <ToolLayout
   title={title}
   description={description}
-  maxWidth="1280px"
   bodyClass={`sa-page sa-${current}-page`}
 >
   <Fragment slot="head">
@@ -23,71 +28,146 @@ const title = isEditor ? "Car Sales Advisor — Editor" : "Car Sales Advisor";
       crossorigin="anonymous"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@600;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
   </Fragment>
+  <header slot="header" class="sa-header">
+    <div class="sa-wrap sa-header-inner">
+      <a class="sa-brand" href="/sa/" aria-label="Car Sales Advisor home">
+        Car Sales<span> / </span>Advisor
+      </a>
+      <SaNav current={current} />
+      <a class="sa-header-icon" href="/sa/#sa-search" aria-label="Find a car">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="10.5" cy="10.5" r="5.5" />
+          <path d="m15 15 5 5" />
+        </svg>
+      </a>
+    </div>
+  </header>
   <div slot="masthead" class="sa-masthead">
     <div class="sa-hero">
-      <div class="sa-hero-copy">
-        <p class="sa-kicker">{isEditor ? "02 / Catalog" : "01 / Quotes"}</p>
-        <h1>{isEditor ? "Catalog editor" : title}</h1>
-        <p class="sa-hero-intro">
-          {isEditor
-            ? "Set up models, variants and loan terms for your quotes. Changes save in this browser."
-            : "Pick a variant and work out a monthly instalment using Malaysian flat-rate hire purchase."}
-        </p>
-      </div>
-      <div class="sa-hero-art" aria-hidden="true">
-        <svg
-          viewBox="0 0 420 232"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-        >
-          <g
-            stroke="var(--sa-art-ink)"
-            stroke-width="4"
-            stroke-linejoin="round"
-          >
-            <circle cx="295" cy="85" r="58" fill="var(--sa-yellow)" />
-            <path d="M251 48h88m-97 15h106m-111 15h116m-115 15h114" />
-            <path
-              d="M0 191c63-57 131-41 208-19 77 22 143 29 212-14v74H0Z"
-              fill="var(--sa-orange)"
-            />
-            <path
-              d="M0 221c72-32 119-28 200-8 71 18 155 18 220-10"
-              stroke-dasharray="13 12"
-            />
-            <path
-              d="M58 58c5 13 10 18 23 23-13 5-18 10-23 23-5-13-10-18-23-23 13-5 18-10 23-23Z"
-              fill="var(--sa-pink)"
-            />
-            <path
-              d="M366 103c4 11 8 15 19 19-11 4-15 8-19 19-4-11-8-15-19-19 11-4 15-8 19-19Z"
-              fill="var(--sa-yellow)"
-            />
-            <path
-              d="m87 152 26-15 28-35q9-12 25-12h100q14 0 24 11l36 41 18 5q12 4 12 16v17H77v-13q0-10 10-15Z"
-              fill="var(--sa-car)"
-            />
-            <path
-              d="m128 137 24-30q5-6 15-6h40v36Zm92-36h44q10 0 17 8l24 28h-85Z"
-              fill="var(--sa-windows)"
-            />
-            <path
-              d="M89 155h17v10H80m274-10h-17v10h19m-156-17h-14m54 0h-14"
-              stroke-linecap="round"
-            />
-            <circle cx="134" cy="179" r="22" fill="var(--sa-art-ink)" />
-            <circle cx="300" cy="179" r="22" fill="var(--sa-art-ink)" />
-            <circle cx="134" cy="179" r="9" fill="var(--sa-yellow)" />
-            <circle cx="300" cy="179" r="9" fill="var(--sa-yellow)" />
-          </g>
-        </svg>
+      <span class="sa-watermark" aria-hidden="true">
+        {isEditor ? "Garage" : "Drive"}
+      </span>
+      <div class="sa-wrap sa-hero-grid">
+        <div class="sa-hero-copy">
+          <p class="sa-kicker">{isEditor ? "02 / Catalog" : "01 / Quotes"}</p>
+          <h1>
+            {isEditor ? (
+              <>
+                Catalog
+                <br /> editor
+              </>
+            ) : (
+              <>
+                Car Sales
+                <br /> Advisor
+              </>
+            )}
+          </h1>
+          <p class="sa-hero-intro">
+            {isEditor
+              ? "Set up models, variants and loan terms. Changes save in this browser."
+              : "Pick a variant and work out the monthly instalment for a Malaysian flat-rate hire purchase loan."}
+          </p>
+          <a class="sa-btn sa-hero-cta" href="#sa-workspace">
+            {isEditor ? "Manage catalog" : "Browse cars"}{" "}
+            <span aria-hidden="true">↘</span>
+          </a>
+        </div>
+        <figure class="sa-offset">
+          <div class="sa-hero-art">
+            <RetroCar />
+          </div>
+          <figcaption class="sa-kicker">
+            <span>Car Sales Advisor</span>
+            <span>Fig. 0{isEditor ? "2" : "1"}</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
-    <SaNav current={current} />
+    <div class="sa-ticker">
+      <div class="sa-ticker-window" aria-hidden="true">
+        <div class="sa-ticker-track">
+          {[0, 1].map(() => (
+            <div class="sa-ticker-strip">
+              {[...ticker, ...ticker].map((item) => (
+                <span>{item}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <label class="sa-ticker-toggle">
+        <input type="checkbox" /> Pause ticker
+      </label>
+    </div>
   </div>
-  <slot />
+  <section
+    class="sa-wrap sa-workspace"
+    id="sa-workspace"
+    aria-label={isEditor ? "Catalog workspace" : "Quote workspace"}
+  >
+    <div class="sa-section-head" id="sa-search">
+      <p class="sa-kicker">
+        {isEditor ? "Catalog workspace" : "Quote workspace"}
+      </p>
+      <h2>{isEditor ? "Your garage" : "Find a car"}</h2>
+    </div>
+    <slot />
+    <aside class="sa-editorial" aria-label="More from Car Sales Advisor">
+      <div class="sa-editorial-label">
+        <p class="sa-kicker">{isEditor ? "01 / Quotes" : "02 / Catalog"}</p>
+        <a
+          href={isEditor ? "/sa/" : "/sa/edit/"}
+          aria-label={isEditor ? "Go to quotes" : "Go to catalog editor"}
+        >
+          ↗
+        </a>
+      </div>
+      <div class="sa-editorial-copy">
+        <RetroCar />
+        <h2>{isEditor ? "Run the numbers" : "Build your catalog"}</h2>
+        <a class="sa-btn" href={isEditor ? "/sa/" : "/sa/edit/"}>
+          {isEditor ? "Open quotes" : "Open editor"}
+        </a>
+      </div>
+    </aside>
+  </section>
+  <footer slot="footer" class="sa-footer">
+    <div class="sa-wrap sa-footer-grid">
+      <div>
+        <p class="sa-footer-brand">
+          Car Sales
+          <br /> Advisor
+        </p>
+        <a href="https://github.com/amirulabu">GitHub ↗</a>
+      </div>
+      <div>
+        <p class="sa-kicker">Workspace</p>
+        <a href="/sa/">Quotes</a>
+        <a href="/sa/edit/">Catalog</a>
+      </div>
+      <div>
+        <p class="sa-kicker">Site</p>
+        <a href="/">Home</a>
+        <a href="https://amirulabugithubio.goatcounter.com/">Page stats</a>
+      </div>
+      <div>
+        <p class="sa-kicker">Data</p>
+        <p>Catalog saved in this browser.</p>
+      </div>
+      <p class="sa-footer-bottom">Car Sales Advisor / Amirul Abu</p>
+    </div>
+  </footer>
 </ToolLayout>

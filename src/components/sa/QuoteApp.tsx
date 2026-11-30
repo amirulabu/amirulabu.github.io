@@ -321,65 +321,71 @@ function Picker({
         <div class="sa-empty">{labels.noMatch.replace("{query}", query)}</div>
       )}
 
-      {visible.map((model) => {
-        const variantLabel =
-          model.variants.length === 1
-            ? labels.variantOne
-            : labels.variantsN.replace("{n}", String(model.variants.length));
-        return (
-          <article class="sa-card" key={model.id}>
-            <header class="sa-card-head">
-              <div>
-                <h2 class="sa-model-name">
-                  {model.name.trim() || labels.untitledModel}
-                </h2>
-                <p class="sa-model-meta">
-                  {[model.brand.trim(), variantLabel]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
+      <div class="sa-model-grid">
+        {visible.map((model, index) => {
+          const variantLabel =
+            model.variants.length === 1
+              ? labels.variantOne
+              : labels.variantsN.replace("{n}", String(model.variants.length));
+          return (
+            <article class="sa-card" key={model.id}>
+              <div class="sa-card-index" aria-hidden="true">
+                <span>Model</span>
+                <span>{String(index + 1).padStart(2, "0")}</span>
               </div>
-            </header>
+              <header class="sa-card-head">
+                <div>
+                  <h2 class="sa-model-name">
+                    {model.name.trim() || labels.untitledModel}
+                  </h2>
+                  <p class="sa-model-meta">
+                    {[model.brand.trim(), variantLabel]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                </div>
+              </header>
 
-            <ul class="sa-variant-rows">
-              {model.variants.map((variant) => {
-                const quote = saQuote(variant, settings);
-                const complete = isVariantComplete(variant);
-                return (
-                  <li class="sa-variant-row" key={variant.id}>
-                    <button
-                      class="sa-variant-open"
-                      type="button"
-                      onClick={() => onOpen(variant.id)}
-                    >
-                      <span class="sa-variant-name">
-                        {variant.name.trim() || labels.untitledVariant}
-                      </span>
-                      <span class="sa-variant-price">
-                        {variant.price > 0 ? formatRM(variant.price) : "—"}
-                      </span>
-                      <span
-                        class={
-                          complete
-                            ? "sa-variant-monthly"
-                            : "sa-variant-monthly incomplete"
-                        }
+              <ul class="sa-variant-rows">
+                {model.variants.map((variant) => {
+                  const quote = saQuote(variant, settings);
+                  const complete = isVariantComplete(variant);
+                  return (
+                    <li class="sa-variant-row" key={variant.id}>
+                      <button
+                        class="sa-variant-open"
+                        type="button"
+                        onClick={() => onOpen(variant.id)}
                       >
-                        {complete
-                          ? `${formatRM(quote.monthlyRounded)}${labels.perMonth}`
-                          : labels.setPrice}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-              {model.variants.length === 0 && (
-                <li class="sa-variant-empty">{labels.noVariants}</li>
-              )}
-            </ul>
-          </article>
-        );
-      })}
+                        <span class="sa-variant-name">
+                          {variant.name.trim() || labels.untitledVariant}
+                        </span>
+                        <span class="sa-variant-price">
+                          {variant.price > 0 ? formatRM(variant.price) : "—"}
+                        </span>
+                        <span
+                          class={
+                            complete
+                              ? "sa-variant-monthly"
+                              : "sa-variant-monthly incomplete"
+                          }
+                        >
+                          {complete
+                            ? `${formatRM(quote.monthlyRounded)}${labels.perMonth}`
+                            : labels.setPrice}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+                {model.variants.length === 0 && (
+                  <li class="sa-variant-empty">{labels.noVariants}</li>
+                )}
+              </ul>
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 }

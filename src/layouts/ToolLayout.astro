@@ -16,7 +16,9 @@ const maxWidth = Astro.props.maxWidth ?? "640px";
     </Head>
   </head>
   <body class={bodyClass}>
-    <Header />
+    <slot name="header">
+      <Header />
+    </slot>
     <main style={`--tool-max-width: ${maxWidth}`}>
       <slot name="masthead">
         <h1>{title}</h1>
@@ -24,7 +26,9 @@ const maxWidth = Astro.props.maxWidth ?? "640px";
       </slot>
       <slot />
     </main>
-    <Footer />
+    <slot name="footer">
+      <Footer />
+    </slot>
   </body>
 </html>
 
