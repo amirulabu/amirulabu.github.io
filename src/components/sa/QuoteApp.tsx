@@ -709,51 +709,77 @@ function QuoteView(props: QuoteViewProps) {
         </div>
       )}
 
-      <div class="sa-quote">
-        <div class="sa-quote-row">
-          <span>{chrome.price}</span>
-          <span class="sa-quote-value">{formatRM(variant.price)}</span>
-        </div>
-        {variant.rebates.map((rebate) => (
-          <div class="sa-quote-row rebate" key={rebate.id}>
-            <span>{rebate.label.trim() || chrome.rebate}</span>
-            <span class="sa-quote-value">-{formatRM(rebate.amount)}</span>
+      <section class="sa-quote" aria-labelledby="sa-breakdown-title">
+        <h2 id="sa-breakdown-title">Price breakdown</h2>
+        <dl class="sa-quote-ledger">
+          <div class="sa-quote-row sa-row-otr">
+            <dt>{chrome.price}</dt>
+            <dd class="sa-quote-value">{formatRM(variant.price)}</dd>
           </div>
-        ))}
-        {draft.rebates.map((rebate) => (
-          <div class="sa-quote-row rebate" key={rebate.id}>
-            <span>{rebate.label.trim() || chrome.rebate}</span>
-            <span class="sa-quote-value">-{formatRM(rebate.amount)}</span>
-            <button
-              class="sa-icon-btn"
-              type="button"
-              aria-label={chrome.removeRebate}
-              onClick={() => removeDraftRebate(rebate.id)}
-            >
-              ×
-            </button>
+          {[...variant.rebates, ...draft.rebates].map((rebate, index) => (
+            <div class="sa-quote-row sa-row-rebate" key={rebate.id}>
+              <dt>{rebate.label.trim() || chrome.rebate}</dt>
+              <dd class="sa-quote-value">
+                {index >= variant.rebates.length && (
+                  <button
+                    class="sa-icon-btn"
+                    type="button"
+                    aria-label={`${chrome.removeRebate}: ${rebate.label.trim() || chrome.rebate}`}
+                    onClick={() => removeDraftRebate(rebate.id)}
+                  >
+                    ×
+                  </button>
+                )}
+                <span>−{formatRM(rebate.amount)}</span>
+              </dd>
+            </div>
+          ))}
+          {draftVariant.rebates.length > 0 && (
+            <div class="sa-quote-row sa-row-subtotal">
+              <dt>{chrome.net}</dt>
+              <dd class="sa-quote-value">{formatRM(quote.priceAfterRebate)}</dd>
+            </div>
+          )}
+          <div class="sa-quote-row sa-row-deposit">
+            <dt>{chrome.deposit}</dt>
+            <dd class="sa-quote-value">
+              {quote.deposit > 0 ? "−" : ""}
+              {formatRM(quote.deposit)}
+            </dd>
           </div>
-        ))}
-        <div class="sa-quote-row">
-          <span>{chrome.loan}</span>
-          <span class="sa-quote-value">{formatRM(quote.carLoan)}</span>
-        </div>
-        {quote.extrasTotal > 0 && (
-          <div class="sa-quote-row">
-            <span>{chrome.extras}</span>
-            <span class="sa-quote-value">{formatRM(quote.extrasTotal)}</span>
+          <div class="sa-quote-row sa-row-subtotal">
+            <dt>{chrome.loan}</dt>
+            <dd class="sa-quote-value">{formatRM(quote.carLoan)}</dd>
           </div>
-        )}
-        {quote.extrasTotal > 0 && (
-          <div class="sa-quote-row">
-            <span>{chrome.totalLoan}</span>
-            <span class="sa-quote-value">{formatRM(quote.loan)}</span>
+          {quote.extrasTotal > 0 && (
+            <>
+              <div class="sa-quote-row sa-row-extras">
+                <dt>{chrome.extras}</dt>
+                <dd class="sa-quote-value">+{formatRM(quote.extrasTotal)}</dd>
+              </div>
+              <div class="sa-quote-row sa-row-subtotal">
+                <dt>{chrome.totalLoan}</dt>
+                <dd class="sa-quote-value">{formatRM(quote.loan)}</dd>
+              </div>
+            </>
+          )}
+          {quote.interest > 0 && (
+            <div class="sa-quote-row sa-row-extras">
+              <dt>Flat-rate interest</dt>
+              <dd class="sa-quote-value">+{formatRM(quote.interest)}</dd>
+            </div>
+          )}
+          <div class="sa-quote-row sa-row-payable">
+            <dt>
+              {chrome.total}{" "}
+              <span>
+                Over {draftSettings.years}{" "}
+                {draftSettings.years === 1 ? "year" : chrome.years}
+              </span>
+            </dt>
+            <dd class="sa-quote-value">{formatRM(quote.payable)}</dd>
           </div>
-        )}
-        <div class="sa-quote-row">
-          <span>{chrome.total}</span>
-          <span class="sa-quote-value">{formatRM(quote.payable)}</span>
-        </div>
+        </dl>
         {quote.warnings.length > 0 && (
           <ul class="sa-warnings">
             {quote.warnings.map((warning) => (
@@ -761,7 +787,7 @@ function QuoteView(props: QuoteViewProps) {
             ))}
           </ul>
         )}
-      </div>
+      </section>
 
       {!paymentVisible && complete && (
         <div class="sa-mobile-bar">
