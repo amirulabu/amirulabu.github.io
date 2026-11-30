@@ -15,7 +15,6 @@ import {
   type Settings,
   type Variant,
 } from "../../lib/sa";
-import EmptyIcon from "./EmptyIcon";
 import { copyText, numberFrom, useSaStore } from "./useStore";
 
 const readVariantParam = (): string | null => {
@@ -289,7 +288,6 @@ function Picker({
   if (cars.length === 0) {
     return (
       <div class="sa-empty">
-        <EmptyIcon />
         <p>{labels.emptyTitle}</p>
         <p>{labels.emptyHint}</p>
         <a class="sa-btn primary" href="/sa/edit/">
@@ -322,17 +320,13 @@ function Picker({
       )}
 
       <div class="sa-model-grid">
-        {visible.map((model, index) => {
+        {visible.map((model) => {
           const variantLabel =
             model.variants.length === 1
               ? labels.variantOne
               : labels.variantsN.replace("{n}", String(model.variants.length));
           return (
             <article class="sa-card" key={model.id}>
-              <div class="sa-card-index" aria-hidden="true">
-                <span>Model</span>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-              </div>
               <header class="sa-card-head">
                 <div>
                   <h2 class="sa-model-name">

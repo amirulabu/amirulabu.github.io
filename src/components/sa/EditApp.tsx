@@ -23,7 +23,6 @@ import {
   type Store,
   type Variant,
 } from "../../lib/sa";
-import EmptyIcon from "./EmptyIcon";
 import ImportDialog from "./ImportDialog";
 import { copyText, numberFrom, useSaStore } from "./useStore";
 
@@ -266,14 +265,8 @@ export default function EditApp() {
 
       {store.cars.length === 0 && (
         <div class="sa-empty">
-          <EmptyIcon />
-          <p>
-            <strong>No cars saved yet.</strong>
-          </p>
-          <p>
-            Start with one model and its first variant — the monthly quote is
-            built from them. Everything stays in this browser.
-          </p>
+          <p>No cars in the catalog</p>
+          <p>Add a car model and set a variant price to start quoting.</p>
           <div class="sa-empty-actions">
             <button class="sa-btn primary" type="button" onClick={addModel}>
               Add first car
@@ -310,7 +303,7 @@ export default function EditApp() {
       {store.cars.length > 0 && (
         <div class="sa-toolbar">
           <button class="sa-btn primary" type="button" onClick={addModel}>
-            + Model
+            Add model
           </button>
         </div>
       )}

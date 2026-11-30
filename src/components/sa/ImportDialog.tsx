@@ -23,9 +23,16 @@ export default function ImportDialog({
       : `This will overwrite the ${currentCars} ${currentCars === 1 ? "car" : "cars"} already saved in this browser.`;
 
   return (
-    <div class="sa-dialog-backdrop" role="dialog" aria-modal="true">
+    <div
+      class="sa-dialog-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sa-import-title"
+    >
       <div class="sa-dialog">
-        <h2>Import catalog from {source === "link" ? "link" : "file"}</h2>
+        <h2 id="sa-import-title">
+          Import catalog from {source === "link" ? "link" : "file"}
+        </h2>
         <p>
           Found {incomingCars} {carWord} with {incomingVariants} {variantWord}.{" "}
           {existing}
