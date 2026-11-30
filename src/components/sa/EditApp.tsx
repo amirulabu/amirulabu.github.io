@@ -18,6 +18,7 @@ import {
   storeJson,
   storeLink,
   type CarModel,
+  type Extra,
   type Settings,
   type Spec,
   type Store,
@@ -130,6 +131,7 @@ export default function EditApp() {
       id: newId(),
       name: `${source.name.trim() || "Variant"} copy`,
       rebates: source.rebates.map((rebate) => ({ ...rebate, id: newId() })),
+      extras: source.extras.map((extra) => ({ ...extra, id: newId() })),
       spec: { ...source.spec },
     };
     patchModel(modelId, (model) => ({
@@ -308,156 +310,61 @@ export default function EditApp() {
         </div>
       )}
 
-      <div class="sa-settings">
-        <div class="sa-panel">
-          <h2 class="sa-panel-title">Loan terms</h2>
-          <label class="sa-field">
-            <span>
-              Interest rate (flat):{" "}
-              <strong>{store.settings.rate.toFixed(2)}%</strong>
-            </span>
-            <input
-              type="range"
-              min={0}
-              max={RATE_MAX}
-              step={0.05}
-              value={store.settings.rate}
-              onInput={(event) =>
-                patchSettings({
-                  rate: numberFrom(event.currentTarget.value),
-                })
-              }
-            />
-          </label>
-          <label class="sa-field">
-            <span>
-              Default tenure (years): <strong>{store.settings.years}</strong>
-            </span>
-            <input
-              type="range"
-              min={1}
-              max={YEARS_MAX}
-              step={1}
-              value={store.settings.years}
-              onInput={(event) =>
-                patchSettings({
-                  years: Math.round(numberFrom(event.currentTarget.value, 9)),
-                })
-              }
-            />
-          </label>
-          <label class="sa-field">
-            <span>Default deposit (RM)</span>
-            <input
-              type="number"
-              min={0}
-              step={500}
-              value={store.settings.deposit}
-              onInput={(event) =>
-                patchSettings({
-                  deposit: Math.max(0, numberFrom(event.currentTarget.value)),
-                })
-              }
-            />
-          </label>
-          <p class="sa-sub">
-            These terms are shared by every car and pre-fill every quote.
-            Negotiating on the quote page starts from them and never changes
-            them.
-          </p>
-        </div>
-
-        <div class="sa-panel">
-          <div class="sa-panel-head">
-            <h2 class="sa-panel-title">Extras</h2>
-            <label class="sa-toggle">
-              <input
-                type="checkbox"
-                checked={store.settings.extrasEnabled}
-                onChange={(event) =>
-                  patchSettings({
-                    extrasEnabled: event.currentTarget.checked,
-                  })
-                }
-              />
-              finance into loan
-            </label>
-          </div>
-          {store.settings.extrasEnabled && (
-            <>
-              {store.settings.extras.map((extra) => (
-                <div class="sa-line-row" key={extra.id}>
-                  <input
-                    type="text"
-                    value={extra.label}
-                    placeholder="Insurance"
-                    onInput={(event) =>
-                      patchSettings({
-                        extras: store.settings.extras.map((entry) =>
-                          entry.id === extra.id
-                            ? { ...entry, label: event.currentTarget.value }
-                            : entry,
-                        ),
-                      })
-                    }
-                  />
-                  <input
-                    type="number"
-                    min={0}
-                    step={100}
-                    value={extra.amount}
-                    onInput={(event) =>
-                      patchSettings({
-                        extras: store.settings.extras.map((entry) =>
-                          entry.id === extra.id
-                            ? {
-                                ...entry,
-                                amount: Math.max(
-                                  0,
-                                  numberFrom(event.currentTarget.value),
-                                ),
-                              }
-                            : entry,
-                        ),
-                      })
-                    }
-                  />
-                  <button
-                    class="sa-icon-btn"
-                    type="button"
-                    aria-label="Remove extra"
-                    onClick={() =>
-                      patchSettings({
-                        extras: store.settings.extras.filter(
-                          (entry) => entry.id !== extra.id,
-                        ),
-                      })
-                    }
-                  >
-                    ×
-                  </button>
-                </div>
-              ))}
-              <button
-                class="sa-btn sm"
-                type="button"
-                onClick={() =>
-                  patchSettings({
-                    extras: [
-                      ...store.settings.extras,
-                      { id: newId(), label: "", amount: 0 },
-                    ],
-                  })
-                }
-              >
-                + Extra
-              </button>
-              <p class="sa-sub">
-                Extras are added to the loan, so they raise the instalment.
-              </p>
-            </>
-          )}
-        </div>
+      <div class="sa-panel">
+        <h2 class="sa-panel-title">Loan terms</h2>
+        <label class="sa-field">
+          <span>
+            Interest rate (flat):{" "}
+            <strong>{store.settings.rate.toFixed(2)}%</strong>
+          </span>
+          <input
+            type="range"
+            min={0}
+            max={RATE_MAX}
+            step={0.05}
+            value={store.settings.rate}
+            onInput={(event) =>
+              patchSettings({
+                rate: numberFrom(event.currentTarget.value),
+              })
+            }
+          />
+        </label>
+        <label class="sa-field">
+          <span>
+            Default tenure (years): <strong>{store.settings.years}</strong>
+          </span>
+          <input
+            type="range"
+            min={1}
+            max={YEARS_MAX}
+            step={1}
+            value={store.settings.years}
+            onInput={(event) =>
+              patchSettings({
+                years: Math.round(numberFrom(event.currentTarget.value, 9)),
+              })
+            }
+          />
+        </label>
+        <label class="sa-field">
+          <span>Default deposit (RM)</span>
+          <input
+            type="number"
+            min={0}
+            step={500}
+            value={store.settings.deposit}
+            onInput={(event) =>
+              patchSettings({
+                deposit: Math.max(0, numberFrom(event.currentTarget.value)),
+              })
+            }
+          />
+        </label>
+        <p class="sa-sub">
+          These terms are shared by every car and pre-fill every quote.
+          Negotiating on the quote page starts from them and never changes them.
+        </p>
       </div>
 
       <details class="sa-backup">
@@ -689,6 +596,13 @@ function VariantEditor({
   const quote = saQuote(variant, settings);
   const complete = isVariantComplete(variant);
   const nameRef = useRef<HTMLInputElement>(null);
+  const editExtras = (update: (extras: Extra[]) => Extra[]) =>
+    patchVariant((current) => ({ ...current, extras: update(current.extras) }));
+  const patchExtra = (id: string, patch: Partial<Extra>) =>
+    editExtras((extras) =>
+      extras.map((extra) => (extra.id === id ? { ...extra, ...patch } : extra)),
+    );
+
   useEffect(() => {
     if (open && freshVariant) nameRef.current?.focus();
   }, [open, freshVariant]);
@@ -838,6 +752,67 @@ function VariantEditor({
               }
             >
               + Rebate
+            </button>
+          </div>
+
+          <div>
+            <p class="sa-field-label">Extras</p>
+            <p class="sa-sub">Extras are added to the loan for this variant.</p>
+            {variant.extras.map((extra, index) => (
+              <div class="sa-line-row" key={extra.id}>
+                <input
+                  type="text"
+                  aria-label={`Extra ${index + 1} name`}
+                  placeholder="Insurance"
+                  value={extra.label}
+                  onInput={(event) =>
+                    patchExtra(extra.id, { label: event.currentTarget.value })
+                  }
+                />
+                <input
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  aria-label={`Extra ${index + 1} amount (RM)`}
+                  value={extra.amount}
+                  onInput={(event) =>
+                    patchExtra(extra.id, {
+                      amount: Math.max(
+                        0,
+                        numberFrom(event.currentTarget.value),
+                      ),
+                    })
+                  }
+                />
+                <button
+                  class="sa-icon-btn"
+                  type="button"
+                  aria-label={
+                    extra.label.trim()
+                      ? `Remove ${extra.label.trim()}`
+                      : `Remove extra ${index + 1}`
+                  }
+                  onClick={() =>
+                    editExtras((extras) =>
+                      extras.filter((entry) => entry.id !== extra.id),
+                    )
+                  }
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+            <button
+              class="sa-btn sm"
+              type="button"
+              onClick={() =>
+                editExtras((extras) => [
+                  ...extras,
+                  { id: newId(), label: "", amount: 0 },
+                ])
+              }
+            >
+              + Extra
             </button>
           </div>
 

@@ -26,8 +26,6 @@ const settings = (overrides: Partial<Settings> = {}): Settings => ({
   rate: 3,
   years: 9,
   deposit: 16000,
-  extras: [],
-  extrasEnabled: false,
   ...overrides,
 });
 
@@ -74,25 +72,41 @@ test("deposit above the net price clamps the loan and warns", () => {
   assert.match(q.warnings.join(" "), /Deposit is larger than the net price/);
 });
 
-test("financed extras join the loan only when enabled", () => {
+test("extras are financed only for the variant they belong to", () => {
   const extras = [
     { id: "e1", label: "Insurance", amount: 3200 },
     { id: "e2", label: "Coating", amount: 1800 },
   ];
-  const on = saQuote(
-    variant(100000),
-    settings({ extras, extrasEnabled: true }),
-  );
+  const withExtras = { ...variant(100000), extras };
+  const on = saQuote(withExtras, settings());
   close(on.extrasTotal, 5000);
   close(on.carLoan, 84000);
   close(on.loan, 89000);
 
-  const off = saQuote(
-    variant(100000),
-    settings({ extras, extrasEnabled: false }),
-  );
+  const off = saQuote(variant(100000), settings());
   close(off.extrasTotal, 0);
   close(off.loan, 84000);
+
+  for (const lang of ["en", "bm"] as const) {
+    const model = newModel("Test model");
+    const text = buildQuoteText({
+      model,
+      variant: withExtras,
+      settings: settings(),
+      lang,
+    });
+    assert.match(text, /Insurance: RM 3,200/);
+    assert.match(text, /Coating: RM 1,800/);
+    assert.doesNotMatch(
+      buildQuoteText({
+        model,
+        variant: variant(100000),
+        settings: settings(),
+        lang,
+      }),
+      /Insurance|Coating/,
+    );
+  }
 });
 
 test("instalment is rounded up, never down", () => {
@@ -154,11 +168,18 @@ test("store round-trips through the link payload", async () => {
   const store: Store = {
     version: 1,
     cars: [
-      { ...newModel("X70 MC3"), brand: "Proton", variants: [variant(108800)] },
+      {
+        ...newModel("X70 MC3"),
+        brand: "Proton",
+        variants: [
+          {
+            ...variant(108800),
+            extras: [{ id: "e1", label: "Insurance", amount: 3200 }],
+          },
+        ],
+      },
     ],
-    settings: settings({
-      extras: [{ id: "e1", label: "Insurance", amount: 3200 }],
-    }),
+    settings: settings(),
   };
   const payload = await encodeStore(store);
   assert.ok(payload.startsWith("z") || payload.startsWith("u"));
@@ -167,7 +188,9 @@ test("store round-trips through the link payload", async () => {
   assert.equal(restored.cars.length, 1);
   assert.equal(restored.cars[0].brand, "Proton");
   assert.equal(restored.cars[0].variants[0].price, 108800);
-  assert.equal(restored.settings.extras[0].amount, 3200);
+  assert.deepEqual(restored.cars[0].variants[0].extras, [
+    { id: "e1", label: "Insurance", amount: 3200 },
+  ]);
 });
 
 test("broken payloads are refused instead of yielding an empty store", async () => {
@@ -193,7 +216,13 @@ test("imported numbers are repaired from strings and clamped", () => {
         ],
       },
     ],
-    settings: { rate: "3.2", years: 12, deposit: "-500" },
+    settings: {
+      rate: "3.2",
+      years: 12,
+      deposit: "-500",
+      extrasEnabled: true,
+      extras: [{ label: "Old shared extra", amount: 500 }],
+    },
   });
   assert.ok(store);
   assert.equal(store.cars[0].variants[0].price, 108800);
@@ -201,7 +230,10 @@ test("imported numbers are repaired from strings and clamped", () => {
   assert.equal(store.settings.rate, 3.2);
   assert.equal(store.settings.years, 9);
   assert.equal(store.settings.deposit, 0);
-  assert.equal(store.settings.extrasEnabled, false);
+  const upgraded = store.cars[0].variants[0];
+  assert.deepEqual(upgraded.extras, []);
+  assert.equal(saQuote(upgraded, store.settings).extrasTotal, 0);
+  assert.ok(!("extras" in store.settings));
 });
 
 test("store links carry the payload as a query parameter", () => {

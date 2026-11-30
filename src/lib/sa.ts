@@ -28,6 +28,7 @@ export interface Variant {
   /** OTR list price in ringgit, before rebates. */
   price: number;
   rebates: Rebate[];
+  extras: Extra[];
   spec: Spec;
   notes: string;
 }
@@ -46,8 +47,6 @@ export interface Settings {
   years: number;
   /** Deposit typed in ringgit, capped at the net price per quote. */
   deposit: number;
-  extras: Extra[];
-  extrasEnabled: boolean;
 }
 
 export interface Store {
@@ -71,8 +70,6 @@ export const DEFAULT_SETTINGS: Settings = {
   rate: 3,
   years: 9,
   deposit: 16000,
-  extras: [],
-  extrasEnabled: false,
 };
 
 export function newId(): string {
@@ -91,6 +88,7 @@ export function newVariant(name = "New variant"): Variant {
     name,
     price: 0,
     rebates: [],
+    extras: [],
     spec: emptySpec(),
     notes: "",
   };
@@ -111,7 +109,7 @@ export function emptyStore(): Store {
   return {
     version: 1,
     cars: [],
-    settings: { ...DEFAULT_SETTINGS, extras: [] },
+    settings: { ...DEFAULT_SETTINGS },
   };
 }
 
@@ -151,6 +149,15 @@ function normaliseVariant(raw: unknown): Variant {
     name: toText(source.name),
     price: Math.max(0, toNumber(source.price)),
     rebates: toArray(source.rebates).map(normaliseRebate),
+    // Older catalogs kept extras in settings. Do not carry those onto variants.
+    extras: toArray(source.extras).map((item) => {
+      const entry = (item ?? {}) as Record<string, unknown>;
+      return {
+        id: toText(entry.id) || newId(),
+        label: toText(entry.label),
+        amount: Math.max(0, toNumber(entry.amount)),
+      };
+    }),
     spec: {
       engine: toText(spec.engine),
       transmission: toText(spec.transmission),
@@ -185,15 +192,6 @@ export function normaliseSettings(raw: unknown): Settings {
       ),
     ),
     deposit: Math.max(0, toNumber(source.deposit, DEFAULT_SETTINGS.deposit)),
-    extras: toArray(source.extras).map((item) => {
-      const entry = (item ?? {}) as Record<string, unknown>;
-      return {
-        id: toText(entry.id) || newId(),
-        label: toText(entry.label),
-        amount: Math.max(0, toNumber(entry.amount)),
-      };
-    }),
-    extrasEnabled: source.extrasEnabled === true,
   };
 }
 
@@ -229,9 +227,10 @@ export function saQuote(variant: Variant, settings: Settings): SaQuote {
     (sum, rebate) => sum + Math.max(0, rebate.amount),
     0,
   );
-  const extrasTotal = settings.extrasEnabled
-    ? settings.extras.reduce((sum, extra) => sum + Math.max(0, extra.amount), 0)
-    : 0;
+  const extrasTotal = variant.extras.reduce(
+    (sum, extra) => sum + Math.max(0, extra.amount),
+    0,
+  );
 
   const quote = flatRateDepositQuote({
     price: variant.price,
@@ -487,7 +486,7 @@ export function buildQuoteText({
   lines.push(`${labels.loan}: ${formatRM(quote.carLoan)}`);
   if (quote.extrasTotal > 0) {
     lines.push(`${labels.extras}:`);
-    for (const extra of settings.extras) {
+    for (const extra of variant.extras) {
       if (extra.amount <= 0) continue;
       lines.push(
         `- ${extra.label.trim() || labels.extra}: ${formatRM(extra.amount)}`,

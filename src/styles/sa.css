@@ -244,15 +244,10 @@ body.sa-page > main {
   background: transparent;
 }
 .sa-field-grid,
-.sa-settings,
 .sa-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.85rem;
-}
-.sa-settings {
-  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
-  align-items: start;
 }
 .sa-line-row {
   display: grid;
@@ -260,12 +255,6 @@ body.sa-page > main {
   gap: 0.4rem;
   align-items: center;
   margin-block: 0.5rem;
-}
-.sa-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  cursor: pointer;
 }
 
 /* Model cards, pricing and editing panels */
@@ -557,8 +546,7 @@ body.sa-page > main {
 }
 
 @media (max-width: 800px) {
-  .sa-model-grid,
-  .sa-settings {
+  .sa-model-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

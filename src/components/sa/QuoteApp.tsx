@@ -753,10 +753,14 @@ function QuoteView(props: QuoteViewProps) {
           </div>
           {quote.extrasTotal > 0 && (
             <>
-              <div class="sa-quote-row sa-row-extras">
-                <dt>{chrome.extras}</dt>
-                <dd class="sa-quote-value">+{formatRM(quote.extrasTotal)}</dd>
-              </div>
+              {variant.extras
+                .filter((extra) => extra.amount > 0)
+                .map((extra) => (
+                  <div class="sa-quote-row sa-row-extras" key={extra.id}>
+                    <dt>{extra.label.trim() || chrome.extra}</dt>
+                    <dd class="sa-quote-value">+{formatRM(extra.amount)}</dd>
+                  </div>
+                ))}
               <div class="sa-quote-row sa-row-subtotal">
                 <dt>{chrome.totalLoan}</dt>
                 <dd class="sa-quote-value">{formatRM(quote.loan)}</dd>
