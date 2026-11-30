@@ -1,0 +1,93 @@
+---
+import ToolLayout from "./ToolLayout.astro";
+import SaNav from "../components/sa/SaNav.astro";
+import "../styles/sa.css";
+
+/** @type {{ current: "quotes" | "catalog", description: string }} */
+const { current, description } = Astro.props;
+const isEditor = current === "catalog";
+const title = isEditor ? "Car Sales Advisor — Editor" : "Car Sales Advisor";
+---
+
+<ToolLayout
+  title={title}
+  description={description}
+  maxWidth="1280px"
+  bodyClass={`sa-page sa-${current}-page`}
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=JetBrains+Mono:wght@400;600&family=Nunito:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+  </Fragment>
+  <div slot="masthead" class="sa-masthead">
+    <div class="sa-hero">
+      <div class="sa-hero-copy">
+        <p class="sa-kicker">{isEditor ? "02 / Catalog" : "01 / Quotes"}</p>
+        <h1>{isEditor ? "Catalog editor" : title}</h1>
+        <p class="sa-hero-intro">
+          {isEditor
+            ? "Set up models, variants and loan terms for your quotes. Changes save in this browser."
+            : "Pick a variant and work out a monthly instalment using Malaysian flat-rate hire purchase."}
+        </p>
+      </div>
+      <div class="sa-hero-art" aria-hidden="true">
+        <svg
+          viewBox="0 0 420 232"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+        >
+          <g
+            stroke="var(--sa-art-ink)"
+            stroke-width="4"
+            stroke-linejoin="round"
+          >
+            <circle cx="295" cy="85" r="58" fill="var(--sa-yellow)" />
+            <path d="M251 48h88m-97 15h106m-111 15h116m-115 15h114" />
+            <path
+              d="M0 191c63-57 131-41 208-19 77 22 143 29 212-14v74H0Z"
+              fill="var(--sa-orange)"
+            />
+            <path
+              d="M0 221c72-32 119-28 200-8 71 18 155 18 220-10"
+              stroke-dasharray="13 12"
+            />
+            <path
+              d="M58 58c5 13 10 18 23 23-13 5-18 10-23 23-5-13-10-18-23-23 13-5 18-10 23-23Z"
+              fill="var(--sa-pink)"
+            />
+            <path
+              d="M366 103c4 11 8 15 19 19-11 4-15 8-19 19-4-11-8-15-19-19 11-4 15-8 19-19Z"
+              fill="var(--sa-yellow)"
+            />
+            <path
+              d="m87 152 26-15 28-35q9-12 25-12h100q14 0 24 11l36 41 18 5q12 4 12 16v17H77v-13q0-10 10-15Z"
+              fill="var(--sa-car)"
+            />
+            <path
+              d="m128 137 24-30q5-6 15-6h40v36Zm92-36h44q10 0 17 8l24 28h-85Z"
+              fill="var(--sa-windows)"
+            />
+            <path
+              d="M89 155h17v10H80m274-10h-17v10h19m-156-17h-14m54 0h-14"
+              stroke-linecap="round"
+            />
+            <circle cx="134" cy="179" r="22" fill="var(--sa-art-ink)" />
+            <circle cx="300" cy="179" r="22" fill="var(--sa-art-ink)" />
+            <circle cx="134" cy="179" r="9" fill="var(--sa-yellow)" />
+            <circle cx="300" cy="179" r="9" fill="var(--sa-yellow)" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <SaNav current={current} />
+  </div>
+  <slot />
+</ToolLayout>

@@ -5,19 +5,23 @@ import Footer from "../shared/Footer.astro";
 import "../styles/tool-form.css";
 import "../styles/article-prose.css";
 
-const { title, subtitle, description } = Astro.props;
+const { title, subtitle, description, bodyClass } = Astro.props;
 const maxWidth = Astro.props.maxWidth ?? "640px";
 ---
 
 <html lang="en">
   <head>
-    <Head title={title} description={description} />
+    <Head title={title} description={description}>
+      <slot name="head" />
+    </Head>
   </head>
-  <body>
+  <body class={bodyClass}>
     <Header />
     <main style={`--tool-max-width: ${maxWidth}`}>
-      <h1>{title}</h1>
-      {subtitle && <p class="subtitle">{subtitle}</p>}
+      <slot name="masthead">
+        <h1>{title}</h1>
+        {subtitle && <p class="subtitle">{subtitle}</p>}
+      </slot>
       <slot />
     </main>
     <Footer />

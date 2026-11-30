@@ -1,16 +1,11 @@
 ---
-import ToolLayout from "../../layouts/ToolLayout.astro";
+import SaLayout from "../../layouts/SaLayout.astro";
 import EditApp from "../../components/sa/EditApp";
-import SaNav from "../../components/sa/SaNav.astro";
-import "../../styles/sa.css";
 ---
 
-<ToolLayout
-  title="Car Sales Advisor — Editor"
-  description="Add car models, variants, rebates, the loan rate and financed extras. Share links and backups land here too; everything is saved in this browser."
-  subtitle="Data entry · Saved in this browser"
-  maxWidth="760px"
+<SaLayout
+  current="catalog"
+  description="Manage car models, variants, rebates and loan settings in your browser catalog."
 >
-  <SaNav current="catalog" />
   <EditApp client:only="preact" />
-</ToolLayout>
+</SaLayout>

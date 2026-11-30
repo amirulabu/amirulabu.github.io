@@ -1,16 +1,11 @@
 ---
-import ToolLayout from "../layouts/ToolLayout.astro";
+import SaLayout from "../layouts/SaLayout.astro";
 import QuoteApp from "../components/sa/QuoteApp";
-import SaNav from "../components/sa/SaNav.astro";
-import "../styles/sa.css";
 ---
 
-<ToolLayout
-  title="Car Sales Advisor"
-  description="Store car models and variants in your browser, then show the customer the monthly hire purchase instalment and copy it out."
-  subtitle="Saved in this browser · Malaysian hire purchase, flat rate"
-  maxWidth="760px"
+<SaLayout
+  current="quotes"
+  description="Calculate and copy Malaysian hire purchase quotes for cars in your browser catalog."
 >
-  <SaNav current="quotes" />
   <QuoteApp client:only="preact" />
-</ToolLayout>
+</SaLayout>

@@ -15,6 +15,7 @@ import {
   type Settings,
   type Variant,
 } from "../../lib/sa";
+import EmptyIcon from "./EmptyIcon";
 import { copyText, numberFrom, useSaStore } from "./useStore";
 
 const readVariantParam = (): string | null => {
@@ -288,6 +289,7 @@ function Picker({
   if (cars.length === 0) {
     return (
       <div class="sa-empty">
+        <EmptyIcon />
         <p>{labels.emptyTitle}</p>
         <p>{labels.emptyHint}</p>
         <a class="sa-btn primary" href="/sa/edit/">
@@ -303,6 +305,7 @@ function Picker({
         <input
           class="sa-search"
           type="search"
+          aria-label={labels.search}
           placeholder={labels.search}
           value={query}
           onInput={(event) => onQueryChange(event.currentTarget.value)}
