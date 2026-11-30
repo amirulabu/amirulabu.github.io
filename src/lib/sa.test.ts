@@ -211,6 +211,54 @@ test("store links carry the payload as a query parameter", () => {
   );
 });
 
+test("withRebate marks the new row as negotiated and leaves existing rebates alone", () => {
+  const car = variant(108800, [{ label: "Year-end", amount: 3000 }]);
+  const withExtra = withRebate(car, "Rebat tambahan", 2000);
+  assert.equal(withExtra.rebates[0].label, "Year-end");
+  assert.ok(!("negotiated" in withExtra.rebates[0]));
+  assert.equal(withExtra.rebates[1].negotiated, true);
+});
+
+test("a negotiated rebate survives the store repair path, a plain one stays flagless", () => {
+  const car = withRebate(
+    variant(108800, [{ label: "Year-end", amount: 3000 }]),
+    "Rebat tambahan",
+    2000,
+  );
+  const store = normaliseStore({
+    version: 1,
+    cars: [{ ...newModel("X70"), variants: [car] }],
+    settings: settings(),
+  });
+  assert.ok(store);
+  const rebates = store.cars[0].variants[0].rebates;
+  assert.equal(rebates[0].negotiated, undefined);
+  assert.equal(rebates[1].negotiated, true);
+});
+
+test("a plain campaign rebate carries no negotiated flag", () => {
+  const store = normaliseStore({
+    version: 1,
+    cars: [
+      {
+        name: "X70",
+        variants: [
+          {
+            name: "Premium",
+            price: 108800,
+            rebates: [{ label: "Campaign", amount: 3000 }],
+          },
+        ],
+      },
+    ],
+    settings: settings(),
+  });
+  assert.ok(store);
+  const rebate = store.cars[0].variants[0].rebates[0];
+  assert.equal(rebate.label, "Campaign");
+  assert.ok(!("negotiated" in rebate));
+});
+
 test("an extra rebate appended from the quote page lowers the monthly", () => {
   const car = variant(108800, [{ label: "Year-end", amount: 3000 }]);
   const before = saQuote(car, settings());

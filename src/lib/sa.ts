@@ -4,6 +4,8 @@ export interface Rebate {
   id: string;
   label: string;
   amount: number;
+  /** True only for rebates added on the quote page; only those are removable there. */
+  negotiated?: boolean;
 }
 
 /** Extra cost line, financed into the loan (insurance, coating, accessories). */
@@ -136,6 +138,8 @@ function normaliseRebate(raw: unknown): Rebate {
     id: toText(source.id) || newId(),
     label: toText(source.label),
     amount: Math.max(0, toNumber(source.amount)),
+    // Keep the quote-page marker, but never let a falsey value linger.
+    ...(source.negotiated === true ? { negotiated: true } : {}),
   };
 }
 
@@ -282,7 +286,7 @@ export function withRebate(
     ...variant,
     rebates: [
       ...variant.rebates,
-      { id: newId(), label, amount: Math.max(0, amount) },
+      { id: newId(), label, amount: Math.max(0, amount), negotiated: true },
     ],
   };
 }
@@ -326,6 +330,34 @@ const LABELS = {
     total: "Jumlah bayaran balik",
     seats: "tempat duduk",
     extraRebate: "Rebat tambahan",
+    allCars: "Semua kereta",
+    edit: "Sunting",
+    copyText: "Salin teks",
+    negotiate: "Rundingan",
+    depositRM: "Deposit (RM)",
+    amountRM: "Jumlah (RM)",
+    save: "Simpan",
+    cancel: "Batal",
+    search: "Cari model atau varian",
+    emptyTitle: "Belum ada kereta disimpan.",
+    emptyHint:
+      "Tambah model dan varian dahulu — sebut harga bulanan dibina daripadanya.",
+    emptyLink: "Tambah model di editor",
+    noMatch: "Tiada padanan",
+    noVariants: "Belum ada varian.",
+    loading: "Memuatkan kereta anda…",
+    copied: "Sebut harga disalin.",
+    copyFailed: "Tidak dapat menyalin teks.",
+    untitledModel: "Model tanpa nama",
+    untitledVariant: "Varian tanpa nama",
+    variantFallback: "Varian",
+    variantOne: "1 varian",
+    variantsN: "{n} varian",
+    setPrice: "Tetapkan harga",
+    perMonth: "/bulan",
+    removeRebate: "Buang rebat",
+    negotiateNote:
+      "Kadar, rebat dan kos tambahan ditetapkan di editor. Deposit dikira daripada harga bersih selepas rebat.",
   },
   en: {
     price: "OTR price",
@@ -346,6 +378,34 @@ const LABELS = {
     total: "Total payable",
     seats: "seats",
     extraRebate: "Extra rebate",
+    allCars: "All cars",
+    edit: "Edit",
+    copyText: "Copy text",
+    negotiate: "Negotiate",
+    depositRM: "Deposit (RM)",
+    amountRM: "Amount (RM)",
+    save: "Save",
+    cancel: "Cancel",
+    search: "Search model or variant",
+    emptyTitle: "No cars saved yet.",
+    emptyHint:
+      "Add a model and its variants first — the monthly quote is built from them.",
+    emptyLink: "Add a model in the editor",
+    noMatch: "Nothing matches “{query}”.",
+    noVariants: "No variants yet.",
+    loading: "Loading your cars…",
+    copied: "Quote copied to the clipboard.",
+    copyFailed: "Could not copy the text.",
+    untitledModel: "Untitled model",
+    untitledVariant: "Untitled variant",
+    variantFallback: "Variant",
+    variantOne: "1 variant",
+    variantsN: "{n} variants",
+    setPrice: "set price",
+    perMonth: "/mo",
+    removeRebate: "Remove rebate",
+    negotiateNote:
+      "Rate, rebates and extras are set in the editor. Deposit applies to the net price after rebates.",
   },
 } as const;
 
@@ -362,7 +422,6 @@ export interface QuoteTextInput {
   lang: Lang;
 }
 
-/** Plain text for WhatsApp: no markdown, no emoji, one fact per line. */
 /** Brand + model, without repeating a brand the name already carries. */
 export function modelHeading(model: Pick<CarModel, "brand" | "name">): string {
   const brand = model.brand.trim();
@@ -372,6 +431,7 @@ export function modelHeading(model: Pick<CarModel, "brand" | "name">): string {
   return [brand, name].filter(Boolean).join(" ");
 }
 
+/** Plain text for WhatsApp: no markdown, no emoji, one fact per line. */
 export function buildQuoteText({
   model,
   variant,

@@ -89,6 +89,7 @@ export default function QuoteApp() {
 
   const copyQuote = async () => {
     if (!selected || !store) return;
+    const labels = quoteLabels(lang);
     const text = buildQuoteText({
       model: selected.model,
       variant: selected.variant,
@@ -96,15 +97,13 @@ export default function QuoteApp() {
       lang,
     });
     const ok = await copyText(text);
-    setStatus(
-      ok ? "Quote copied to the clipboard." : "Could not copy the text.",
-    );
+    setStatus(ok ? labels.copied : labels.copyFailed);
   };
 
   if (!store) {
     return (
       <div class="sa-shell">
-        <p class="sa-loading">Loading your cars…</p>
+        <p class="sa-loading">{quoteLabels(lang).loading}</p>
       </div>
     );
   }
@@ -146,6 +145,7 @@ export default function QuoteApp() {
         <Picker
           cars={store.cars}
           settings={store.settings}
+          lang={lang}
           onOpen={openVariant}
         />
       )}
@@ -156,10 +156,12 @@ export default function QuoteApp() {
 interface PickerProps {
   cars: CarModel[];
   settings: Settings;
+  lang: Lang;
   onOpen: (variantId: string) => void;
 }
 
-function Picker({ cars, settings, onOpen }: PickerProps) {
+function Picker({ cars, settings, lang, onOpen }: PickerProps) {
+  const labels = quoteLabels(lang);
   const [query, setQuery] = useState("");
   const needle = query.trim().toLowerCase();
 
@@ -175,13 +177,10 @@ function Picker({ cars, settings, onOpen }: PickerProps) {
   if (cars.length === 0) {
     return (
       <div class="sa-empty">
-        <p>No cars saved yet.</p>
-        <p>
-          Add a model and its variants first — the monthly quote is built from
-          them.
-        </p>
+        <p>{labels.emptyTitle}</p>
+        <p>{labels.emptyHint}</p>
         <a class="sa-btn primary" href="/sa/edit/">
-          Add a model in the editor
+          {labels.emptyLink}
         </a>
       </div>
     );
@@ -193,27 +192,27 @@ function Picker({ cars, settings, onOpen }: PickerProps) {
         <input
           class="sa-search"
           type="search"
-          placeholder="Search model or variant"
+          placeholder={labels.search}
           value={query}
           onInput={(event) => setQuery(event.currentTarget.value)}
         />
       </div>
 
       {visible.length === 0 && (
-        <div class="sa-empty">Nothing matches “{query}”.</div>
+        <div class="sa-empty">{labels.noMatch.replace("{query}", query)}</div>
       )}
 
       {visible.map((model) => {
         const variantLabel =
           model.variants.length === 1
-            ? "1 variant"
-            : `${model.variants.length} variants`;
+            ? labels.variantOne
+            : labels.variantsN.replace("{n}", String(model.variants.length));
         return (
           <article class="sa-card" key={model.id}>
             <header class="sa-card-head">
               <div>
                 <h2 class="sa-model-name">
-                  {model.name.trim() || "Untitled model"}
+                  {model.name.trim() || labels.untitledModel}
                 </h2>
                 <p class="sa-model-meta">
                   {[model.brand.trim(), variantLabel]
@@ -235,7 +234,7 @@ function Picker({ cars, settings, onOpen }: PickerProps) {
                       onClick={() => onOpen(variant.id)}
                     >
                       <span class="sa-variant-name">
-                        {variant.name.trim() || "Untitled variant"}
+                        {variant.name.trim() || labels.untitledVariant}
                       </span>
                       <span class="sa-variant-price">
                         {variant.price > 0 ? formatRM(variant.price) : "—"}
@@ -248,15 +247,15 @@ function Picker({ cars, settings, onOpen }: PickerProps) {
                         }
                       >
                         {complete
-                          ? `${formatRM(quote.monthlyRounded)}/mo`
-                          : "set price"}
+                          ? `${formatRM(quote.monthlyRounded)}${labels.perMonth}`
+                          : labels.setPrice}
                       </span>
                     </button>
                   </li>
                 );
               })}
               {model.variants.length === 0 && (
-                <li class="sa-variant-empty">No variants yet.</li>
+                <li class="sa-variant-empty">{labels.noVariants}</li>
               )}
             </ul>
           </article>
@@ -313,7 +312,7 @@ function QuoteView(props: QuoteViewProps) {
     <section class="sa-shell">
       <div class="sa-detail-head">
         <button class="sa-btn sm" type="button" onClick={props.onBack}>
-          ← All cars
+          ← {labels.allCars}
         </button>
         <div class="sa-card-actions">
           <div class="sa-lang">
@@ -333,17 +332,19 @@ function QuoteView(props: QuoteViewProps) {
             </button>
           </div>
           <button class="sa-btn" type="button" onClick={props.onCopy}>
-            Copy text
+            {labels.copyText}
           </button>
           <a class="sa-btn primary" href={`/sa/edit/?v=${variant.id}`}>
-            Edit
+            {labels.edit}
           </a>
         </div>
       </div>
 
       <div class="sa-quote-hero">
-        <h2 class="sa-quote-heading">{heading || "Untitled model"}</h2>
-        <p class="sa-quote-variant">{variant.name.trim() || "Variant"}</p>
+        <h2 class="sa-quote-heading">{heading || labels.untitledModel}</h2>
+        <p class="sa-quote-variant">
+          {variant.name.trim() || labels.variantFallback}
+        </p>
         {specLine && <p class="sa-quote-spec">{specLine}</p>}
         <p class="sa-quote-hero-number">
           <span class="sa-quote-hero-label">{labels.monthly}</span>
@@ -373,10 +374,13 @@ function QuoteView(props: QuoteViewProps) {
       </div>
 
       <div class="sa-panel">
-        <h3 class="sa-panel-title">Negotiate</h3>
+        <h3 class="sa-panel-title">{labels.negotiate}</h3>
         <label class="sa-field">
           <span>
-            Tenure: <strong>{settings.years} years</strong>
+            {labels.tenure}:{" "}
+            <strong>
+              {settings.years} {labels.years}
+            </strong>
           </span>
           <input
             type="range"
@@ -392,7 +396,7 @@ function QuoteView(props: QuoteViewProps) {
           />
         </label>
         <label class="sa-field">
-          <span>Deposit (RM)</span>
+          <span>{labels.depositRM}</span>
           <input
             type="number"
             min={0}
@@ -405,10 +409,7 @@ function QuoteView(props: QuoteViewProps) {
             }
           />
         </label>
-        <p class="sa-sub">
-          Rate, rebates and extras are set in the editor. Deposit applies to the
-          net price after rebates.
-        </p>
+        <p class="sa-sub">{labels.negotiateNote}</p>
       </div>
 
       <div class="sa-quote">
@@ -420,14 +421,16 @@ function QuoteView(props: QuoteViewProps) {
           <div class="sa-quote-row rebate" key={rebate.id}>
             <span>{rebate.label.trim() || labels.rebate}</span>
             <span class="sa-quote-value">-{formatRM(rebate.amount)}</span>
-            <button
-              class="sa-icon-btn"
-              type="button"
-              aria-label="Remove rebate"
-              onClick={() => props.onRemoveRebate(rebate.id)}
-            >
-              ×
-            </button>
+            {rebate.negotiated === true && (
+              <button
+                class="sa-icon-btn"
+                type="button"
+                aria-label={labels.removeRebate}
+                onClick={() => props.onRemoveRebate(rebate.id)}
+              >
+                ×
+              </button>
+            )}
           </div>
         ))}
         {reveal ? (
@@ -443,7 +446,7 @@ function QuoteView(props: QuoteViewProps) {
                 />
               </label>
               <label class="sa-field">
-                <span>Amount (RM)</span>
+                <span>{labels.amountRM}</span>
                 <input
                   type="number"
                   min={0}
@@ -462,14 +465,14 @@ function QuoteView(props: QuoteViewProps) {
                 type="button"
                 onClick={saveRebate}
               >
-                Save
+                {labels.save}
               </button>
               <button
                 class="sa-btn sm"
                 type="button"
                 onClick={() => setReveal(false)}
               >
-                Cancel
+                {labels.cancel}
               </button>
             </div>
           </div>
