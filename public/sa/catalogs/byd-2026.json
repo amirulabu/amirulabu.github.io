@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "byd-atto-2",
+      "name": "Atto 2",
+      "brand": "BYD",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/byd/atto-2/",
+      "variants": [
+        {
+          "id": "byd-atto-2-premium",
+          "name": "Premium",
+          "price": 100000,
+          "insurance": {
+            "premium": 2848,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "51.1 kWh · 174 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "byd-seal-6",
+      "name": "Seal 6",
+      "brand": "BYD",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/byd/seal-6/",
+      "variants": [
+        {
+          "id": "byd-seal-6-dynamic",
+          "name": "Dynamic",
+          "price": 100000,
+          "insurance": {
+            "premium": 2848,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "56.64 kWh · 129 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "byd-seal-6-premium",
+          "name": "Premium",
+          "price": 115800,
+          "insurance": {
+            "premium": 3298,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "56.64 kWh · 215 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

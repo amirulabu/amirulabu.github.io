@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "toyota-veloz",
+      "name": "Veloz",
+      "brand": "Toyota",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/toyota/veloz/",
+      "variants": [
+        {
+          "id": "toyota-veloz-1-5",
+          "name": "1.5",
+          "price": 95000,
+          "insurance": {
+            "premium": 2750,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "toyota-vios",
+      "name": "Vios",
+      "brand": "Toyota",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/toyota/vios/",
+      "variants": [
+        {
+          "id": "toyota-vios-1-5e",
+          "name": "1.5E",
+          "price": 90600,
+          "insurance": {
+            "premium": 2635,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 104 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "toyota-vios-1-5g",
+          "name": "1.5G",
+          "price": 96600,
+          "insurance": {
+            "premium": 2810,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 104 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "toyota-vios-hybrid",
+          "name": "Hybrid",
+          "price": 103900,
+          "insurance": {
+            "premium": 3022,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 169 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Petrol Hybrid/REV",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "toyota-vios-hybrid-gr-sport",
+          "name": "Hybrid GR Sport",
+          "price": 109900,
+          "insurance": {
+            "premium": 3196,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 169 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Petrol Hybrid/REV",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "toyota-yaris",
+      "name": "Yaris",
+      "brand": "Toyota",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/toyota/yaris/",
+      "variants": [
+        {
+          "id": "toyota-yaris-1-5-e",
+          "name": "1.5 E",
+          "price": 90400,
+          "insurance": {
+            "premium": 2630,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "toyota-yaris-1-5-g",
+          "name": "1.5 G",
+          "price": 96400,
+          "insurance": {
+            "premium": 2805,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "toyota-yaris-cross",
+      "name": "Yaris Cross",
+      "brand": "Toyota",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/toyota/yaris-cross/",
+      "variants": [
+        {
+          "id": "toyota-yaris-cross-1-5s",
+          "name": "1.5S",
+          "price": 99900,
+          "insurance": {
+            "premium": 2877,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "toyota-yaris-cross-1-5s-hybrid",
+          "name": "1.5S Hybrid",
+          "price": 109900,
+          "insurance": {
+            "premium": 3165,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 169 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Petrol Hybrid/REV",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "chery-tiggo-cross",
+      "name": "Tiggo Cross",
+      "brand": "Chery",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/chery/tiggo-cross/",
+      "variants": [
+        {
+          "id": "chery-tiggo-cross-turbo",
+          "name": "Turbo",
+          "price": 88800,
+          "insurance": {
+            "premium": 2588,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 145 hp",
+            "transmission": "Dual-clutch Automatic (Wet)",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "chery-tiggo-cross-hybrid",
+          "name": "Hybrid",
+          "price": 99800,
+          "insurance": {
+            "premium": 2909,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 295 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Hybrid",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

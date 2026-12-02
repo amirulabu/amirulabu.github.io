@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import {
+  DEFAULT_COVER,
   LINK_PARAM,
+  NCD_OPTIONS,
+  RATE_MAX,
+  YEARS_MAX,
   buildQuoteText,
   findVariant,
   formatRM,
@@ -10,6 +14,7 @@ import {
   quoteLabels,
   saQuote,
   type CarModel,
+  type CoverOptions,
   type Lang,
   type Rebate,
   type Settings,
@@ -92,14 +97,24 @@ const readPickerScroll = (): number => {
  */
 interface NegotiationDraft {
   years: number;
+  rate: number;
   deposit: number;
   rebates: Rebate[];
+  ncd: number;
+  windscreen: boolean;
+  perils: boolean;
+  tradeIn: number;
 }
 
-const draftFrom = (settings: Settings): NegotiationDraft => ({
+const draftFrom = (settings: Settings, variant: Variant): NegotiationDraft => ({
   years: settings.years,
+  rate: settings.rate,
   deposit: settings.deposit,
   rebates: [],
+  ncd: DEFAULT_COVER.ncd,
+  windscreen: variant.insurance.windscreen > 0,
+  perils: false,
+  tradeIn: 0,
 });
 
 export default function QuoteApp() {
@@ -207,6 +222,14 @@ export default function QuoteApp() {
     setVariantId(null);
   };
 
+  /** Swap variants from the sheet's dropdown without touching the picker. */
+  const swapVariant = (id: string) => {
+    if (id === variantId) return;
+    pushUrlParam(id);
+    setVariantId(id);
+    window.scrollTo(0, 0);
+  };
+
   // Back on the picker: restore the search and the scroll offset (even a
   // zero offset, since we scrolled to the top when opening the quote).
   useEffect(() => {
@@ -234,12 +257,14 @@ export default function QuoteApp() {
       {selected ? (
         <QuoteView
           key={`${selected.variant.id}:${storeEpoch}`}
+          cars={store.cars}
           model={selected.model}
           variant={selected.variant}
           settings={store.settings}
           lang={lang}
           onLangChange={changeLang}
           onBack={closeVariant}
+          onOpenVariant={swapVariant}
           onStatus={setStatus}
         />
       ) : (
@@ -385,6 +410,7 @@ function Picker({
 }
 
 interface QuoteViewProps {
+  cars: CarModel[];
   model: CarModel;
   variant: Variant;
   /** The catalog defaults; negotiation drafts on top of these. */
@@ -392,14 +418,15 @@ interface QuoteViewProps {
   lang: Lang;
   onLangChange: (lang: Lang) => void;
   onBack: () => void;
+  onOpenVariant: (variantId: string) => void;
   onStatus: (message: string) => void;
 }
 
 function QuoteView(props: QuoteViewProps) {
-  const { model, variant, settings, lang } = props;
+  const { cars, model, variant, settings, lang } = props;
   const chrome = quoteLabels("en");
   const [draft, setDraft] = useState<NegotiationDraft>(() =>
-    draftFrom(settings),
+    draftFrom(settings, variant),
   );
   const [revealRebate, setRevealRebate] = useState(false);
   const [rebateLabel, setRebateLabel] = useState("");
@@ -416,13 +443,25 @@ function QuoteView(props: QuoteViewProps) {
   const draftSettings: Settings = {
     ...settings,
     years: draft.years,
+    rate: draft.rate,
     deposit: draft.deposit,
   };
-  const quote = saQuote(draftVariant, draftSettings);
+  const cover: CoverOptions = {
+    ncd: draft.ncd,
+    windscreen: draft.windscreen,
+    perils: draft.perils,
+    tradeIn: draft.tradeIn,
+  };
+  const quote = saQuote(draftVariant, draftSettings, cover);
   const dirty =
     draft.rebates.length > 0 ||
     draft.years !== settings.years ||
-    draft.deposit !== settings.deposit;
+    draft.rate !== settings.rate ||
+    draft.deposit !== settings.deposit ||
+    draft.ncd !== DEFAULT_COVER.ncd ||
+    draft.windscreen !== variant.insurance.windscreen > 0 ||
+    draft.perils ||
+    draft.tradeIn > 0;
 
   const heading = modelHeading(model);
   const specLine = [
@@ -458,7 +497,7 @@ function QuoteView(props: QuoteViewProps) {
   );
 
   const resetDraft = () => {
-    setDraft(draftFrom(settings));
+    setDraft(draftFrom(settings, variant));
     // A pending rebate form is part of the draft: drop it too.
     setRevealRebate(false);
     setRebateLabel("");
@@ -506,6 +545,7 @@ function QuoteView(props: QuoteViewProps) {
       variant: draftVariant,
       settings: draftSettings,
       lang,
+      cover,
     });
     const ok = await copyText(text);
     props.onStatus(ok ? chrome.copied : chrome.copyFailed);
@@ -516,6 +556,9 @@ function QuoteView(props: QuoteViewProps) {
     }
   };
 
+  const patchDraft = (patch: Partial<NegotiationDraft>) =>
+    setDraft((current) => ({ ...current, ...patch }));
+
   return (
     <section class="sa-shell sa-detail">
       <div class="sa-detail-head">
@@ -523,275 +566,402 @@ function QuoteView(props: QuoteViewProps) {
           ← {chrome.allQuotes}
         </button>
         <div class="sa-card-actions">
+          <button
+            class="sa-btn sm"
+            type="button"
+            disabled={!dirty}
+            onClick={resetDraft}
+          >
+            {chrome.resetDefaults}
+          </button>
           <a class="sa-btn sm" href={`/sa/edit/?v=${variant.id}`}>
             {chrome.editVariant}
           </a>
         </div>
       </div>
 
-      <div class="sa-quote-hero">
-        <h2 class="sa-quote-heading">{heading || chrome.untitledModel}</h2>
-        <p class="sa-quote-variant">
-          {variant.name.trim() || chrome.variantFallback}
-        </p>
-        {specLine && <p class="sa-quote-spec">{specLine}</p>}
-        <p class="sa-quote-hero-number" ref={paymentRef}>
-          <span class="sa-quote-hero-label">{chrome.monthly}</span>
-          <span class="sa-quote-hero-value">
-            {complete ? formatRM(quote.monthlyRounded) : "—"}
-          </span>
-          <span class="sa-quote-hero-sub">
-            {draftSettings.rate.toFixed(2)}% {chrome.perYear}
-          </span>
-        </p>
-        <dl class="sa-facts">
-          <div>
-            <dt>{chrome.net}</dt>
-            <dd>{formatRM(quote.priceAfterRebate)}</dd>
-          </div>
-          <div>
-            <dt>{chrome.deposit}</dt>
-            <dd>{formatRM(quote.deposit)}</dd>
-          </div>
-          <div>
-            <dt>{chrome.tenure}</dt>
-            <dd>
-              {draftSettings.years} {chrome.years}
-            </dd>
-          </div>
-        </dl>
-      </div>
-
-      {complete ? (
-        <div class="sa-copy-row">
-          <div class="sa-lang" role="group" aria-label={chrome.quoteLang}>
-            <span class="sa-lang-label">{chrome.quoteLang}</span>
-            <button
-              class={lang === "bm" ? "sa-btn sm active" : "sa-btn sm"}
-              type="button"
-              aria-pressed={lang === "bm"}
-              onClick={() => props.onLangChange("bm")}
+      <article class="sa-sheet">
+        <div class="sa-sheet-head">
+          <label class="sa-vehicle">
+            <span class="sa-vehicle-label">{chrome.vehicle}</span>
+            <select
+              class="sa-vehicle-select"
+              value={variant.id}
+              onChange={(event) =>
+                props.onOpenVariant(event.currentTarget.value)
+              }
             >
-              BM
-            </button>
-            <button
-              class={lang === "en" ? "sa-btn sm active" : "sa-btn sm"}
-              type="button"
-              aria-pressed={lang === "en"}
-              onClick={() => props.onLangChange("en")}
-            >
-              EN
-            </button>
-          </div>
-          <button
-            class="sa-btn primary"
-            type="button"
-            onClick={() => void copyQuote()}
-          >
-            {copied ? chrome.copiedShort : chrome.copyQuote}
-          </button>
+              {cars.flatMap((entry) =>
+                entry.variants.map((option) => (
+                  <option value={option.id} key={option.id}>
+                    {[
+                      modelHeading(entry) || chrome.untitledModel,
+                      option.name.trim() || chrome.untitledVariant,
+                    ].join(" · ")}
+                  </option>
+                )),
+              )}
+            </select>
+          </label>
         </div>
-      ) : (
-        <div class="sa-empty">
-          <p>{chrome.incompleteHint}</p>
-          <a class="sa-btn" href={`/sa/edit/?v=${variant.id}`}>
-            {chrome.editVariant}
-          </a>
-        </div>
-      )}
 
-      {complete && (
-        <div class="sa-panel">
-          <div class="sa-panel-head">
-            <h3 class="sa-panel-title">{chrome.negotiate}</h3>
-            <button
-              class="sa-btn sm"
-              type="button"
-              disabled={!dirty}
-              onClick={resetDraft}
-            >
-              {chrome.resetDefaults}
-            </button>
-          </div>
-          <label class="sa-field">
-            <span>
-              {chrome.tenure}:{" "}
-              <strong>
-                {draft.years} {chrome.years}
-              </strong>
+        <header class="sa-sheet-hero">
+          <h2 class="sa-quote-heading">{heading || chrome.untitledModel}</h2>
+          <p class="sa-quote-variant">
+            {variant.name.trim() || chrome.variantFallback}
+          </p>
+          {specLine && <p class="sa-quote-spec">{specLine}</p>}
+        </header>
+
+        <div class="sa-instalment">
+          <p class="sa-instalment-label">{chrome.monthly}</p>
+          <p class="sa-instalment-bar" ref={paymentRef}>
+            <span class="sa-instalment-value">
+              {complete ? formatRM(quote.monthlyRounded) : "—"}
             </span>
-            <input
-              type="range"
-              min={1}
-              max={9}
-              step={1}
-              value={draft.years}
-              onInput={(event) =>
-                setDraft((current) => ({
-                  ...current,
-                  years: Math.round(
-                    numberFrom(event.currentTarget.value, settings.years),
+            {complete && (
+              <span class="sa-instalment-per">{chrome.perMonth}</span>
+            )}
+          </p>
+          <div class="sa-terms">
+            <label class="sa-term">
+              <span class="sa-term-label">{chrome.tenure}</span>
+              <select
+                class="sa-term-select"
+                value={draft.years}
+                onChange={(event) =>
+                  patchDraft({
+                    years: Math.round(
+                      numberFrom(event.currentTarget.value, settings.years),
+                    ),
+                  })
+                }
+              >
+                {Array.from({ length: YEARS_MAX }, (_, index) => index + 1).map(
+                  (years) => (
+                    <option value={years} key={years}>
+                      {years} {years === 1 ? "year" : chrome.years}
+                    </option>
                   ),
-                }))
-              }
-            />
-          </label>
-          <label class="sa-field">
-            <span>{chrome.depositRM}</span>
-            <input
-              type="number"
-              min={0}
-              step={500}
-              value={draft.deposit}
-              onInput={(event) =>
-                setDraft((current) => ({
-                  ...current,
-                  deposit: Math.max(0, numberFrom(event.currentTarget.value)),
-                }))
-              }
-            />
-          </label>
-          {revealRebate ? (
-            <div class="sa-extra-rebate">
-              <div class="sa-field-grid">
-                <label class="sa-field">
-                  <span>{chrome.extraRebate}</span>
+                )}
+              </select>
+            </label>
+            <label class="sa-term">
+              <span class="sa-term-label">{chrome.rate}</span>
+              <span class="sa-term-field">
+                <input
+                  class="sa-term-input"
+                  type="number"
+                  min={0}
+                  max={RATE_MAX}
+                  step={0.05}
+                  value={draft.rate}
+                  onInput={(event) =>
+                    patchDraft({
+                      rate: Math.min(
+                        RATE_MAX,
+                        Math.max(0, numberFrom(event.currentTarget.value)),
+                      ),
+                    })
+                  }
+                />
+                <span class="sa-term-unit">%</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        {complete ? (
+          <section class="sa-quote" aria-labelledby="sa-breakdown-title">
+            <h2 id="sa-breakdown-title">{chrome.priceDetails}</h2>
+            <dl class="sa-quote-ledger">
+              <div class="sa-quote-row sa-row-retail">
+                <dt>{chrome.price}</dt>
+                <dd class="sa-quote-value">{formatRM(variant.price)}</dd>
+              </div>
+              {variant.insurance.premium > 0 && (
+                <div class="sa-quote-row sa-row-cover">
+                  <dt>{chrome.insurance}</dt>
+                  <dd class="sa-quote-value">
+                    <span>{formatRM(quote.insurance)}</span>
+                    <select
+                      class="sa-inline-select"
+                      aria-label={chrome.ncd}
+                      value={draft.ncd}
+                      onChange={(event) =>
+                        patchDraft({
+                          ncd: numberFrom(event.currentTarget.value),
+                        })
+                      }
+                    >
+                      {NCD_OPTIONS.map((ncd) => (
+                        <option value={ncd} key={ncd}>
+                          {ncd.toFixed(2)}%
+                        </option>
+                      ))}
+                    </select>
+                  </dd>
+                </div>
+              )}
+              {variant.insurance.windscreen > 0 && (
+                <div class="sa-quote-row sa-row-cover">
+                  <dt>{chrome.windscreen}</dt>
+                  <dd class="sa-quote-value">
+                    <select
+                      class="sa-inline-select"
+                      aria-label={chrome.windscreen}
+                      value={draft.windscreen ? "yes" : "no"}
+                      onChange={(event) =>
+                        patchDraft({
+                          windscreen: event.currentTarget.value === "yes",
+                        })
+                      }
+                    >
+                      <option value="yes">{chrome.yes}</option>
+                      <option value="no">{chrome.no}</option>
+                    </select>
+                    <span>{formatRM(quote.windscreen)}</span>
+                  </dd>
+                </div>
+              )}
+              {variant.insurance.perils > 0 && (
+                <div class="sa-quote-row sa-row-cover">
+                  <dt>{chrome.perils}</dt>
+                  <dd class="sa-quote-value">
+                    <select
+                      class="sa-inline-select"
+                      aria-label={chrome.perils}
+                      value={draft.perils ? "yes" : "no"}
+                      onChange={(event) =>
+                        patchDraft({
+                          perils: event.currentTarget.value === "yes",
+                        })
+                      }
+                    >
+                      <option value="yes">{chrome.yes}</option>
+                      <option value="no">{chrome.no}</option>
+                    </select>
+                    <span>{formatRM(quote.perils)}</span>
+                  </dd>
+                </div>
+              )}
+              {[...variant.rebates, ...draft.rebates].map((rebate, index) => (
+                <div class="sa-quote-row sa-row-rebate" key={rebate.id}>
+                  <dt>{rebate.label.trim() || chrome.rebate}</dt>
+                  <dd class="sa-quote-value">
+                    {index >= variant.rebates.length && (
+                      <button
+                        class="sa-icon-btn"
+                        type="button"
+                        aria-label={`${chrome.removeRebate}: ${rebate.label.trim() || chrome.rebate}`}
+                        onClick={() => removeDraftRebate(rebate.id)}
+                      >
+                        ×
+                      </button>
+                    )}
+                    <span>−{formatRM(rebate.amount)}</span>
+                  </dd>
+                </div>
+              ))}
+              <div class="sa-quote-row sa-row-tradein">
+                <dt>{chrome.tradeIn}</dt>
+                <dd class="sa-quote-value">
+                  <span class="sa-minus">−</span>
                   <input
-                    type="text"
-                    value={rebateLabel}
-                    placeholder={chrome.extraRebate}
-                    onInput={(event) =>
-                      setRebateLabel(event.currentTarget.value)
-                    }
-                  />
-                </label>
-                <label class="sa-field">
-                  <span>{chrome.amountRM}</span>
-                  <input
+                    class="sa-inline-input"
                     type="number"
                     min={0}
                     step={100}
-                    value={rebateAmount}
-                    placeholder="2000"
+                    aria-label={chrome.tradeIn}
+                    value={draft.tradeIn || ""}
+                    placeholder="0"
                     onInput={(event) =>
-                      setRebateAmount(event.currentTarget.value)
+                      patchDraft({
+                        tradeIn: Math.max(
+                          0,
+                          numberFrom(event.currentTarget.value),
+                        ),
+                      })
                     }
                   />
-                </label>
+                </dd>
               </div>
-              <div class="sa-file-actions">
-                <button
-                  class="sa-btn sm primary"
-                  type="button"
-                  onClick={saveRebate}
-                >
-                  {chrome.save}
-                </button>
-                <button
-                  class="sa-btn sm"
-                  type="button"
-                  onClick={() => setRevealRebate(false)}
-                >
-                  {chrome.cancel}
-                </button>
-              </div>
-            </div>
-          ) : (
-            <button
-              class="sa-btn sm"
-              type="button"
-              onClick={() => setRevealRebate(true)}
-            >
-              + {chrome.extraRebate}
-            </button>
-          )}
-          <p class="sa-sub">{chrome.negotiateNote}</p>
-        </div>
-      )}
-
-      <section class="sa-quote" aria-labelledby="sa-breakdown-title">
-        <h2 id="sa-breakdown-title">Price breakdown</h2>
-        <dl class="sa-quote-ledger">
-          <div class="sa-quote-row sa-row-otr">
-            <dt>{chrome.price}</dt>
-            <dd class="sa-quote-value">{formatRM(variant.price)}</dd>
-          </div>
-          {[...variant.rebates, ...draft.rebates].map((rebate, index) => (
-            <div class="sa-quote-row sa-row-rebate" key={rebate.id}>
-              <dt>{rebate.label.trim() || chrome.rebate}</dt>
-              <dd class="sa-quote-value">
-                {index >= variant.rebates.length && (
-                  <button
-                    class="sa-icon-btn"
-                    type="button"
-                    aria-label={`${chrome.removeRebate}: ${rebate.label.trim() || chrome.rebate}`}
-                    onClick={() => removeDraftRebate(rebate.id)}
-                  >
-                    ×
-                  </button>
-                )}
-                <span>−{formatRM(rebate.amount)}</span>
-              </dd>
-            </div>
-          ))}
-          {draftVariant.rebates.length > 0 && (
-            <div class="sa-quote-row sa-row-subtotal">
-              <dt>{chrome.net}</dt>
-              <dd class="sa-quote-value">{formatRM(quote.priceAfterRebate)}</dd>
-            </div>
-          )}
-          <div class="sa-quote-row sa-row-deposit">
-            <dt>{chrome.deposit}</dt>
-            <dd class="sa-quote-value">
-              {quote.deposit > 0 ? "−" : ""}
-              {formatRM(quote.deposit)}
-            </dd>
-          </div>
-          <div class="sa-quote-row sa-row-subtotal">
-            <dt>{chrome.loan}</dt>
-            <dd class="sa-quote-value">{formatRM(quote.carLoan)}</dd>
-          </div>
-          {quote.extrasTotal > 0 && (
-            <>
-              {variant.extras
-                .filter((extra) => extra.amount > 0)
-                .map((extra) => (
-                  <div class="sa-quote-row sa-row-extras" key={extra.id}>
-                    <dt>{extra.label.trim() || chrome.extra}</dt>
-                    <dd class="sa-quote-value">+{formatRM(extra.amount)}</dd>
-                  </div>
-                ))}
               <div class="sa-quote-row sa-row-subtotal">
-                <dt>{chrome.totalLoan}</dt>
-                <dd class="sa-quote-value">{formatRM(quote.loan)}</dd>
+                <dt>{chrome.otr}</dt>
+                <dd class="sa-quote-value">
+                  {formatRM(quote.priceAfterRebate)}
+                </dd>
               </div>
-            </>
-          )}
-          {quote.interest > 0 && (
-            <div class="sa-quote-row sa-row-extras">
-              <dt>Flat-rate interest</dt>
-              <dd class="sa-quote-value">+{formatRM(quote.interest)}</dd>
+              <div class="sa-quote-row sa-row-deposit">
+                <dt>
+                  {chrome.downPayment}
+                  <span class="sa-row-note">
+                    {quote.depositPercent.toFixed(1)}%
+                  </span>
+                </dt>
+                <dd class="sa-quote-value">
+                  <span class="sa-minus">−</span>
+                  <input
+                    class="sa-inline-input"
+                    type="number"
+                    min={0}
+                    step={500}
+                    aria-label={chrome.downPayment}
+                    value={draft.deposit || ""}
+                    placeholder="0"
+                    onInput={(event) =>
+                      patchDraft({
+                        deposit: Math.max(
+                          0,
+                          numberFrom(event.currentTarget.value),
+                        ),
+                      })
+                    }
+                  />
+                </dd>
+              </div>
+              <div class="sa-quote-row sa-row-subtotal">
+                <dt>{chrome.loanAmount}</dt>
+                <dd class="sa-quote-value">{formatRM(quote.carLoan)}</dd>
+              </div>
+              {quote.extrasTotal > 0 && (
+                <>
+                  {variant.extras
+                    .filter((extra) => extra.amount > 0)
+                    .map((extra) => (
+                      <div class="sa-quote-row sa-row-extras" key={extra.id}>
+                        <dt>{extra.label.trim() || chrome.extra}</dt>
+                        <dd class="sa-quote-value">
+                          +{formatRM(extra.amount)}
+                        </dd>
+                      </div>
+                    ))}
+                  <div class="sa-quote-row sa-row-subtotal">
+                    <dt>{chrome.totalLoan}</dt>
+                    <dd class="sa-quote-value">{formatRM(quote.loan)}</dd>
+                  </div>
+                </>
+              )}
+              {quote.interest > 0 && (
+                <div class="sa-quote-row sa-row-extras">
+                  <dt>{chrome.interest}</dt>
+                  <dd class="sa-quote-value">+{formatRM(quote.interest)}</dd>
+                </div>
+              )}
+              <div class="sa-quote-row sa-row-payable">
+                <dt>
+                  {chrome.total}{" "}
+                  <span>
+                    Over {draftSettings.years}{" "}
+                    {draftSettings.years === 1 ? "year" : chrome.years}
+                  </span>
+                </dt>
+                <dd class="sa-quote-value">{formatRM(quote.payable)}</dd>
+              </div>
+            </dl>
+
+            {revealRebate ? (
+              <div class="sa-extra-rebate">
+                <div class="sa-field-grid">
+                  <label class="sa-field">
+                    <span>{chrome.extraRebate}</span>
+                    <input
+                      type="text"
+                      value={rebateLabel}
+                      placeholder={chrome.extraRebate}
+                      onInput={(event) =>
+                        setRebateLabel(event.currentTarget.value)
+                      }
+                    />
+                  </label>
+                  <label class="sa-field">
+                    <span>{chrome.amountRM}</span>
+                    <input
+                      type="number"
+                      min={0}
+                      step={100}
+                      value={rebateAmount}
+                      placeholder="2000"
+                      onInput={(event) =>
+                        setRebateAmount(event.currentTarget.value)
+                      }
+                    />
+                  </label>
+                </div>
+                <div class="sa-file-actions">
+                  <button
+                    class="sa-btn sm primary"
+                    type="button"
+                    onClick={saveRebate}
+                  >
+                    {chrome.save}
+                  </button>
+                  <button
+                    class="sa-btn sm"
+                    type="button"
+                    onClick={() => setRevealRebate(false)}
+                  >
+                    {chrome.cancel}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                class="sa-btn sm"
+                type="button"
+                onClick={() => setRevealRebate(true)}
+              >
+                + {chrome.extraRebate}
+              </button>
+            )}
+
+            {quote.warnings.length > 0 && (
+              <ul class="sa-warnings">
+                {quote.warnings.map((warning) => (
+                  <li key={warning}>{warning}</li>
+                ))}
+              </ul>
+            )}
+
+            <div class="sa-copy-row">
+              <div class="sa-lang" role="group" aria-label={chrome.quoteLang}>
+                <span class="sa-lang-label">{chrome.quoteLang}</span>
+                <button
+                  class={lang === "bm" ? "sa-btn sm active" : "sa-btn sm"}
+                  type="button"
+                  aria-pressed={lang === "bm"}
+                  onClick={() => props.onLangChange("bm")}
+                >
+                  BM
+                </button>
+                <button
+                  class={lang === "en" ? "sa-btn sm active" : "sa-btn sm"}
+                  type="button"
+                  aria-pressed={lang === "en"}
+                  onClick={() => props.onLangChange("en")}
+                >
+                  EN
+                </button>
+              </div>
+              <button
+                class="sa-btn primary"
+                type="button"
+                onClick={() => void copyQuote()}
+              >
+                {copied ? chrome.copiedShort : chrome.copyQuote}
+              </button>
             </div>
-          )}
-          <div class="sa-quote-row sa-row-payable">
-            <dt>
-              {chrome.total}{" "}
-              <span>
-                Over {draftSettings.years}{" "}
-                {draftSettings.years === 1 ? "year" : chrome.years}
-              </span>
-            </dt>
-            <dd class="sa-quote-value">{formatRM(quote.payable)}</dd>
+            <p class="sa-sub">{chrome.negotiateNote}</p>
+          </section>
+        ) : (
+          <div class="sa-empty">
+            <p>{chrome.incompleteHint}</p>
+            <a class="sa-btn" href={`/sa/edit/?v=${variant.id}`}>
+              {chrome.editVariant}
+            </a>
           </div>
-        </dl>
-        {quote.warnings.length > 0 && (
-          <ul class="sa-warnings">
-            {quote.warnings.map((warning) => (
-              <li key={warning}>{warning}</li>
-            ))}
-          </ul>
         )}
-      </section>
+      </article>
 
       {!paymentVisible && complete && (
         <div class="sa-mobile-bar">

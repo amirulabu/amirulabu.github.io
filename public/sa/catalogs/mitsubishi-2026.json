@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "mitsubishi-xpander",
+      "name": "Xpander",
+      "brand": "Mitsubishi",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/mitsubishi/xpander/",
+      "variants": [
+        {
+          "id": "mitsubishi-xpander-base",
+          "name": "Base",
+          "price": 99980,
+          "insurance": {
+            "premium": 2879,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 104 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "mitsubishi-xpander-plus",
+          "name": "Plus",
+          "price": 109980,
+          "insurance": {
+            "premium": 3167,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 104 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

@@ -22,11 +22,42 @@ export interface Spec {
   seats: string;
 }
 
+/** Insurance premiums quoted on top of the retail price. */
+export interface Insurance {
+  /** Basic premium in ringgit, before any no-claim discount. */
+  premium: number;
+  /** Windscreen cover premium in ringgit, charged only when cover is on. */
+  windscreen: number;
+  /** Special perils premium in ringgit, charged only when cover is on. */
+  perils: number;
+}
+
+/** No-claim discount steps used by Malaysian comprehensive cover. */
+export const NCD_OPTIONS = [0, 25, 38.33, 45, 55] as const;
+
+/** Per-quote cover choices; the catalog supplies the premiums. */
+export interface CoverOptions {
+  /** No-claim discount in percent, applied to the basic premium. */
+  ncd: number;
+  windscreen: boolean;
+  perils: boolean;
+  /** Trade-in rebate in ringgit, deducted from the OTR price. */
+  tradeIn: number;
+}
+
+export const DEFAULT_COVER: CoverOptions = {
+  ncd: 0,
+  windscreen: false,
+  perils: false,
+  tradeIn: 0,
+};
+
 export interface Variant {
   id: string;
   name: string;
-  /** OTR list price in ringgit, before rebates. */
+  /** Retail list price in ringgit, before insurance and rebates. */
   price: number;
+  insurance: Insurance;
   rebates: Rebate[];
   extras: Extra[];
   spec: Spec;
@@ -82,11 +113,16 @@ export function emptySpec(): Spec {
   return { engine: "", transmission: "", fuel: "", seats: "" };
 }
 
+export function emptyInsurance(): Insurance {
+  return { premium: 0, windscreen: 0, perils: 0 };
+}
+
 export function newVariant(name = "New variant"): Variant {
   return {
     id: newId(),
     name,
     price: 0,
+    insurance: emptyInsurance(),
     rebates: [],
     extras: [],
     spec: emptySpec(),
@@ -144,10 +180,16 @@ function normaliseRebate(raw: unknown): Rebate {
 function normaliseVariant(raw: unknown): Variant {
   const source = (raw ?? {}) as Record<string, unknown>;
   const spec = (source.spec ?? {}) as Record<string, unknown>;
+  const insurance = (source.insurance ?? {}) as Record<string, unknown>;
   return {
     id: toText(source.id) || newId(),
     name: toText(source.name),
     price: Math.max(0, toNumber(source.price)),
+    insurance: {
+      premium: Math.max(0, toNumber(insurance.premium)),
+      windscreen: Math.max(0, toNumber(insurance.windscreen)),
+      perils: Math.max(0, toNumber(insurance.perils)),
+    },
     rebates: toArray(source.rebates).map(normaliseRebate),
     // Older catalogs kept extras in settings. Do not carry those onto variants.
     extras: toArray(source.extras).map((item) => {
@@ -213,16 +255,27 @@ export function normaliseStore(raw: unknown): Store | null {
 
 export interface SaQuote extends LoanQuote {
   rebateTotal: number;
+  tradeIn: number;
   extrasTotal: number;
   /** Car loan only, before financed extras. */
   carLoan: number;
   /** Instalment rounded up to the next ringgit, the way it is quoted. */
   monthlyRounded: number;
   depositPercent: number;
+  /** Basic premium after the no-claim discount. */
+  insurance: number;
+  windscreen: number;
+  perils: number;
+  /** Retail price plus the cover premiums, before rebates. */
+  grossPrice: number;
   warnings: string[];
 }
 
-export function saQuote(variant: Variant, settings: Settings): SaQuote {
+export function saQuote(
+  variant: Variant,
+  settings: Settings,
+  cover: Partial<CoverOptions> = {},
+): SaQuote {
   const rebateTotal = variant.rebates.reduce(
     (sum, rebate) => sum + Math.max(0, rebate.amount),
     0,
@@ -232,9 +285,21 @@ export function saQuote(variant: Variant, settings: Settings): SaQuote {
     0,
   );
 
+  // Windscreen is on whenever the variant prices it, unless the quote says no.
+  const insurance =
+    variant.insurance.premium *
+    (1 - clamp(cover.ncd ?? DEFAULT_COVER.ncd, 0, 100) / 100);
+  const windscreen =
+    (cover.windscreen ?? variant.insurance.windscreen > 0)
+      ? variant.insurance.windscreen
+      : 0;
+  const perils = cover.perils ? variant.insurance.perils : 0;
+  const tradeIn = Math.max(0, cover.tradeIn ?? 0);
+  const grossPrice = variant.price + insurance + windscreen + perils;
+
   const quote = flatRateDepositQuote({
-    price: variant.price,
-    rebate: rebateTotal,
+    price: grossPrice,
+    rebate: rebateTotal + tradeIn,
     deposit: settings.deposit,
     annualRate: settings.rate,
     years: settings.years,
@@ -242,7 +307,7 @@ export function saQuote(variant: Variant, settings: Settings): SaQuote {
   });
 
   const warnings: string[] = [];
-  if (variant.price > 0 && rebateTotal > variant.price) {
+  if (variant.price > 0 && rebateTotal + tradeIn > grossPrice) {
     warnings.push("Rebates exceed the list price, so the net price is RM 0.");
   }
   if (quote.priceAfterRebate > 0 && settings.deposit > quote.priceAfterRebate) {
@@ -257,6 +322,7 @@ export function saQuote(variant: Variant, settings: Settings): SaQuote {
   return {
     ...quote,
     rebateTotal,
+    tradeIn,
     extrasTotal,
     carLoan: quote.loan - extrasTotal,
     monthlyRounded: Math.max(0, Math.ceil(quote.monthly - 1e-9)),
@@ -264,6 +330,10 @@ export function saQuote(variant: Variant, settings: Settings): SaQuote {
       quote.priceAfterRebate > 0
         ? (quote.deposit / quote.priceAfterRebate) * 100
         : 0,
+    insurance,
+    windscreen,
+    perils,
+    grossPrice,
     warnings,
   };
 }
@@ -311,12 +381,22 @@ export function formatRM(value: number): string {
 
 const LABELS = {
   bm: {
-    price: "Harga OTR",
+    price: "Harga runcit",
+    priceDetails: "Butiran harga",
+    insurance: "Insurans asas",
+    ncd: "NCD",
+    windscreen: "Cermin depan",
+    perils: "Bencana khas",
+    tradeIn: "Rebat tukar beli",
+    otr: "Anggaran harga OTR",
+    downPayment: "Bayaran pendahuluan",
+    loanAmount: "Jumlah pinjaman",
+    interest: "Faedah kadar rata",
+    yes: "Ya",
+    no: "Tidak",
+    vehicle: "Kenderaan",
     rebates: "Rebat",
     rebate: "Rebat",
-    net: "Harga bersih",
-    deposit: "Deposit",
-    loan: "Pinjaman",
     extras: "Kos tambahan (dibiayai)",
     extra: "Kos tambahan",
     totalLoan: "Jumlah pinjaman",
@@ -330,10 +410,6 @@ const LABELS = {
     seats: "tempat duduk",
     extraRebate: "Rebat tambahan",
     allCars: "Semua kereta",
-    edit: "Sunting",
-    copyText: "Salin teks",
-    negotiate: "Rundingan",
-    depositRM: "Deposit (RM)",
     amountRM: "Jumlah (RM)",
     save: "Simpan",
     cancel: "Batal",
@@ -367,12 +443,22 @@ const LABELS = {
       "Rundingan hanya untuk sebut harga ini. Katalog kekal dengan rebatnya, dan pelanggan seterusnya bermula dengan nilai lalai.",
   },
   en: {
-    price: "OTR price",
+    price: "Retail price",
+    priceDetails: "Price details",
+    insurance: "Basic insurance",
+    ncd: "NCD",
+    windscreen: "Windscreen",
+    perils: "Special perils",
+    tradeIn: "Trade-in rebate",
+    otr: "Est. OTR price",
+    downPayment: "Down payment",
+    loanAmount: "Loan amount",
+    interest: "Flat-rate interest",
+    yes: "Yes",
+    no: "No",
+    vehicle: "Vehicle",
     rebates: "Rebates",
     rebate: "Rebate",
-    net: "Net price",
-    deposit: "Deposit",
-    loan: "Loan",
     extras: "Financed extras",
     extra: "Extra",
     totalLoan: "Total loan",
@@ -386,10 +472,6 @@ const LABELS = {
     seats: "seats",
     extraRebate: "Extra rebate",
     allCars: "All cars",
-    edit: "Edit",
-    copyText: "Copy text",
-    negotiate: "Negotiate",
-    depositRM: "Deposit (RM)",
     amountRM: "Amount (RM)",
     save: "Save",
     cancel: "Cancel",
@@ -434,6 +516,7 @@ export interface QuoteTextInput {
   variant: Variant;
   settings: Settings;
   lang: Lang;
+  cover?: Partial<CoverOptions>;
 }
 
 /** Brand + model, without repeating a brand the name already carries. */
@@ -451,9 +534,10 @@ export function buildQuoteText({
   variant,
   settings,
   lang,
+  cover = {},
 }: QuoteTextInput): string {
   const labels = LABELS[lang];
-  const quote = saQuote(variant, settings);
+  const quote = saQuote(variant, settings, cover);
   const heading = modelHeading(model);
   const lines: string[] = [
     variant.name.trim() ? `${heading} - ${variant.name.trim()}` : heading,
@@ -471,6 +555,20 @@ export function buildQuoteText({
 
   lines.push("");
   lines.push(`${labels.price}: ${formatRM(variant.price)}`);
+  if (variant.insurance.premium > 0) {
+    const ncd = labelNcd(cover.ncd ?? DEFAULT_COVER.ncd);
+    lines.push(`${labels.insurance}: ${formatRM(quote.insurance)} (${ncd})`);
+  }
+  if (variant.insurance.windscreen > 0) {
+    lines.push(
+      `${labels.windscreen}: ${coverageWord(cover, variant, "windscreen", labels)} (${formatRM(quote.windscreen)})`,
+    );
+  }
+  if (variant.insurance.perils > 0) {
+    lines.push(
+      `${labels.perils}: ${coverageWord(cover, variant, "perils", labels)} (${formatRM(quote.perils)})`,
+    );
+  }
   if (variant.rebates.length) {
     lines.push(`${labels.rebates}:`);
     for (const rebate of variant.rebates) {
@@ -479,11 +577,14 @@ export function buildQuoteText({
       );
     }
   }
-  lines.push(`${labels.net}: ${formatRM(quote.priceAfterRebate)}`);
+  if (quote.tradeIn > 0) {
+    lines.push(`${labels.tradeIn}: ${formatRM(quote.tradeIn)}`);
+  }
+  lines.push(`${labels.otr}: ${formatRM(quote.priceAfterRebate)}`);
   lines.push(
-    `${labels.deposit}: ${formatRM(quote.deposit)} (${quote.depositPercent.toFixed(1)}%)`,
+    `${labels.downPayment}: ${formatRM(quote.deposit)} (${quote.depositPercent.toFixed(1)}%)`,
   );
-  lines.push(`${labels.loan}: ${formatRM(quote.carLoan)}`);
+  lines.push(`${labels.loanAmount}: ${formatRM(quote.carLoan)}`);
   if (quote.extrasTotal > 0) {
     lines.push(`${labels.extras}:`);
     for (const extra of variant.extras) {
@@ -501,6 +602,23 @@ export function buildQuoteText({
   lines.push(`${labels.monthly}: ${formatRM(quote.monthlyRounded)}`);
   lines.push(`${labels.total}: ${formatRM(quote.payable)}`);
   return lines.join("\n");
+}
+
+function labelNcd(ncd: number): string {
+  return `${Number(ncd.toFixed(2))}%`;
+}
+
+function coverageWord(
+  cover: Partial<CoverOptions>,
+  variant: Variant,
+  kind: "windscreen" | "perils",
+  labels: QuoteLabels,
+): string {
+  const on =
+    kind === "windscreen"
+      ? (cover.windscreen ?? variant.insurance.windscreen > 0)
+      : (cover.perils ?? false);
+  return on ? labels.yes : labels.no;
 }
 
 function bytesToBase64Url(bytes: Uint8Array): string {

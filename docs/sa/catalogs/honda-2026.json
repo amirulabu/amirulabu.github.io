@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "honda-city",
+      "name": "City",
+      "brand": "Honda",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/honda/city/",
+      "variants": [
+        {
+          "id": "honda-city-1-5-e",
+          "name": "1.5 E",
+          "price": 89900,
+          "insurance": {
+            "premium": 2617,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-city-1-5-v",
+          "name": "1.5 V",
+          "price": 94900,
+          "insurance": {
+            "premium": 2763,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-city-1-5-rs",
+          "name": "1.5 RS",
+          "price": 99900,
+          "insurance": {
+            "premium": 2908,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-city-1-5-e-hev-rs",
+          "name": "1.5 e:HEV RS",
+          "price": 111900,
+          "insurance": {
+            "premium": 3257,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 205 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Petrol Hybrid/REV",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "honda-city-hatchback",
+      "name": "City Hatchback",
+      "brand": "Honda",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/honda/city-hatchback/",
+      "variants": [
+        {
+          "id": "honda-city-hatchback-1-5-v",
+          "name": "1.5 V",
+          "price": 95900,
+          "insurance": {
+            "premium": 2773,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-city-hatchback-1-5-rs-petrol",
+          "name": "1.5 RS Petrol",
+          "price": 100900,
+          "insurance": {
+            "premium": 2918,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-city-hatchback-1-5-e-hev-rs",
+          "name": "1.5 e:HEV RS",
+          "price": 112900,
+          "insurance": {
+            "premium": 3265,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 205 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Petrol Hybrid/REV",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "honda-wr-v",
+      "name": "WR-V",
+      "brand": "Honda",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/honda/wr-v/",
+      "variants": [
+        {
+          "id": "honda-wr-v-e",
+          "name": "E",
+          "price": 94900,
+          "insurance": {
+            "premium": 2747,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-wr-v-v",
+          "name": "V",
+          "price": 98900,
+          "insurance": {
+            "premium": 2863,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-wr-v-rs",
+          "name": "RS",
+          "price": 104900,
+          "insurance": {
+            "premium": 3036,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

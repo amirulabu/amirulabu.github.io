@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "nissan-almera",
+      "name": "Almera",
+      "brand": "Nissan",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/nissan/almera/",
+      "variants": [
+        {
+          "id": "nissan-almera-turbo-1-0-vl",
+          "name": "Turbo 1.0 VL",
+          "price": 83888,
+          "insurance": {
+            "premium": 2429,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "999 cc · 99 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-almera-turbo-1-0-vlp",
+          "name": "Turbo 1.0 VLP",
+          "price": 89888,
+          "insurance": {
+            "premium": 2603,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "999 cc · 99 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-almera-turbo-1-0-vlt",
+          "name": "Turbo 1.0 VLT",
+          "price": 95888,
+          "insurance": {
+            "premium": 2776,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "999 cc · 99 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "nissan-navara",
+      "name": "Navara",
+      "brand": "Nissan",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/nissan/navara/",
+      "variants": [
+        {
+          "id": "nissan-navara-single-cab-2-5-mt",
+          "name": "Single Cab 2.5 MT",
+          "price": 98600,
+          "insurance": {
+            "premium": 2910,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "2,488 cc · 161 hp",
+            "transmission": "Manual",
+            "fuel": "Diesel",
+            "seats": "2"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-navara-se-2-5-at",
+          "name": "SE 2.5 AT",
+          "price": 123600,
+          "insurance": {
+            "premium": 3648,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "2,488 cc · 187 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Diesel",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-navara-v-2-5-at",
+          "name": "V 2.5 AT",
+          "price": 134800,
+          "insurance": {
+            "premium": 3978,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "2,488 cc · 187 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Diesel",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-navara-vl-2-5-at",
+          "name": "VL 2.5 AT",
+          "price": 146900,
+          "insurance": {
+            "premium": 4335,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "2,488 cc · 187 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Diesel",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-navara-pro-4x-2-5-at",
+          "name": "Pro-4X 2.5 AT",
+          "price": 154800,
+          "insurance": {
+            "premium": 4569,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "2,488 cc · 187 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Diesel",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "nissan-nv200",
+      "name": "NV200",
+      "brand": "Nissan",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/nissan/nv200/",
+      "variants": [
+        {
+          "id": "nissan-nv200-panel-van-1-6l",
+          "name": "Panel Van 1.6L",
+          "price": 82888,
+          "insurance": {
+            "premium": 2435,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,598 cc · 108 hp",
+            "transmission": "Manual",
+            "fuel": "Petrol",
+            "seats": "2"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-nv200-semi-panel-van-1-6l",
+          "name": "Semi-Panel Van 1.6L",
+          "price": 91888,
+          "insurance": {
+            "premium": 2699,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,598 cc · 108 hp",
+            "transmission": "Manual",
+            "fuel": "Petrol",
+            "seats": "2"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

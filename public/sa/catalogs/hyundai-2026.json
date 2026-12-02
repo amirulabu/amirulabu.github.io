@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "hyundai-stargazer",
+      "name": "Stargazer",
+      "brand": "Hyundai",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/hyundai/stargazer/",
+      "variants": [
+        {
+          "id": "hyundai-stargazer-style",
+          "name": "Style",
+          "price": 99800,
+          "insurance": {
+            "premium": 2874,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,497 cc · 113 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "hyundai-stargazer-prime",
+          "name": "Prime",
+          "price": 109800,
+          "insurance": {
+            "premium": 3162,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,497 cc · 113 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "hyundai-stargazer-x",
+          "name": "X",
+          "price": 121800,
+          "insurance": {
+            "premium": 3508,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,497 cc · 113 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "6"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

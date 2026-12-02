@@ -338,3 +338,103 @@ test("findVariant locates a variant across models and rejects unknown ids", () =
   assert.equal(findVariant(store, other.id)?.model.name, "City");
   assert.equal(findVariant(store, "nope"), null);
 });
+
+const insured = (
+  price: number,
+  insurance: { premium?: number; windscreen?: number; perils?: number } = {},
+) => ({
+  ...variant(price, [{ label: "REBATE (DEC 2026)", amount: 5000 }]),
+  insurance: {
+    premium: insurance.premium ?? 0,
+    windscreen: insurance.windscreen ?? 0,
+    perils: insurance.perils ?? 0,
+  },
+});
+
+test("insurance and windscreen fold into the OTR price", () => {
+  const car = insured(84800, { premium: 2484.3, windscreen: 450 });
+  const q = saQuote(car, settings({ rate: 2.3, years: 9, deposit: 0 }), {
+    windscreen: true,
+  });
+  close(q.insurance, 2484.3);
+  close(q.windscreen, 450);
+  close(q.grossPrice, 87734.3);
+  close(q.priceAfterRebate, 82734.3);
+  close(q.loan, 82734.3);
+  // 924.63 in the reference sheet, rounded up the way we quote.
+  assert.equal(q.monthlyRounded, 925);
+});
+
+test("windscreen is quoted by default when the variant prices it", () => {
+  const car = insured(84800, { windscreen: 450 });
+  close(saQuote(car, settings()).windscreen, 450);
+  close(saQuote(car, settings(), { windscreen: false }).windscreen, 0);
+});
+
+test("no-claim discount cuts the basic premium only", () => {
+  const car = insured(100000, { premium: 1000, windscreen: 450 });
+  const q = saQuote(car, settings(), { ncd: 38.33, windscreen: true });
+  close(q.insurance, 616.7);
+  close(q.windscreen, 450);
+  close(saQuote(car, settings(), { ncd: 150 }).insurance, 0);
+});
+
+test("trade-in rebate reduces the OTR price and the loan", () => {
+  const car = insured(84800);
+  const plain = saQuote(car, settings({ deposit: 0 }));
+  const traded = saQuote(car, settings({ deposit: 0 }), { tradeIn: 3000 });
+  close(traded.tradeIn, 3000);
+  close(traded.priceAfterRebate, plain.priceAfterRebate - 3000);
+  close(traded.loan, plain.loan - 3000);
+});
+
+test("windscreen and perils lines only print when the variant prices them", () => {
+  const model = newModel("S70");
+  const car = insured(84800, { premium: 2484.3, windscreen: 450 });
+  const text = buildQuoteText({
+    model,
+    variant: car,
+    settings: settings({ rate: 2.3, deposit: 0 }),
+    lang: "en",
+    cover: { ncd: 38.33, windscreen: true },
+  });
+  assert.match(text, /Basic insurance: RM 1,532\.07/);
+  assert.match(text, /\(38\.33%\)/);
+  assert.match(text, /Windscreen: Yes \(RM 450\)/);
+  assert.doesNotMatch(text, /Special perils/);
+
+  assert.doesNotMatch(
+    buildQuoteText({
+      model,
+      variant: variant(84800),
+      settings: settings(),
+      lang: "en",
+    }),
+    /Basic insurance|Windscreen/,
+  );
+});
+
+test("insurance survives the store repair path", () => {
+  const store = normaliseStore({
+    version: 1,
+    cars: [
+      {
+        name: "S70",
+        variants: [
+          {
+            name: "RS",
+            price: "84,800",
+            insurance: { premium: "2484.30", windscreen: 450, perils: -5 },
+          },
+        ],
+      },
+    ],
+    settings: settings(),
+  });
+  assert.ok(store);
+  assert.deepEqual(store.cars[0].variants[0].insurance, {
+    premium: 2484.3,
+    windscreen: 450,
+    perils: 0,
+  });
+});

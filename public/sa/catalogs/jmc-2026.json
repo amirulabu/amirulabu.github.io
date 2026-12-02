@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "jmc-vigus-pro",
+      "name": "Vigus Pro",
+      "brand": "JMC",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/jmc/vigus-pro/",
+      "variants": [
+        {
+          "id": "jmc-vigus-pro-2-0-tdci-4x4",
+          "name": "2.0 TDCi 4x4",
+          "price": 98888,
+          "insurance": {
+            "premium": 2884,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,998 cc · 139 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Diesel",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

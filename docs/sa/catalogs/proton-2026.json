@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "proton-emas-5",
+      "name": "eMas 5",
+      "brand": "Proton",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/proton/emas-5/",
+      "variants": [
+        {
+          "id": "proton-emas-5-prime",
+          "name": "Prime",
+          "price": 59800,
+          "insurance": {
+            "premium": 1803,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "30.12 kWh · 77 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-emas-5-premium",
+          "name": "Premium",
+          "price": 72800,
+          "insurance": {
+            "premium": 2195,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "40.16 kWh · 114 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "proton-s70",
+      "name": "S70",
+      "brand": "Proton",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/proton/s70/",
+      "variants": [
+        {
+          "id": "proton-s70-1-5-lite",
+          "name": "1.5 Lite",
+          "price": 59800,
+          "insurance": {
+            "premium": 1834,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 118 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-s70-1-5-prime",
+          "name": "1.5 Prime",
+          "price": 62800,
+          "insurance": {
+            "premium": 1926,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 118 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-s70-1-5t-rs-premium",
+          "name": "1.5T RS Premium",
+          "price": 80800,
+          "insurance": {
+            "premium": 2478,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,477 cc · 181 PS · 290 Nm",
+            "transmission": "7-speed DCT",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-s70-1-5t-rs-sportline",
+          "name": "1.5T RS Sportline",
+          "price": 84800,
+          "insurance": {
+            "premium": 2601,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,477 cc · 181 PS · 290 Nm",
+            "transmission": "7-speed DCT",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "proton-saga",
+      "name": "Saga",
+      "brand": "Proton",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/proton/saga/",
+      "variants": [
+        {
+          "id": "proton-saga-standard",
+          "name": "Standard",
+          "price": 38990,
+          "insurance": {
+            "premium": 1293,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 118 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-saga-executive",
+          "name": "Executive",
+          "price": 44990,
+          "insurance": {
+            "premium": 1492,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 118 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-saga-premium",
+          "name": "Premium",
+          "price": 49990,
+          "insurance": {
+            "premium": 1658,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 118 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "proton-x50",
+      "name": "X50",
+      "brand": "Proton",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/proton/x50/",
+      "variants": [
+        {
+          "id": "proton-x50-executive",
+          "name": "Executive",
+          "price": 89800,
+          "insurance": {
+            "premium": 2614,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 178 hp",
+            "transmission": "Dual-clutch Automatic (Wet)",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-x50-premium",
+          "name": "Premium",
+          "price": 101800,
+          "insurance": {
+            "premium": 2963,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 178 hp",
+            "transmission": "Dual-clutch Automatic (Wet)",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-x50-flagship",
+          "name": "Flagship",
+          "price": 113300,
+          "insurance": {
+            "premium": 3298,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 178 hp",
+            "transmission": "Dual-clutch Automatic (Wet)",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

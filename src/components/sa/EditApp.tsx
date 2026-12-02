@@ -130,6 +130,7 @@ export default function EditApp() {
       ...source,
       id: newId(),
       name: `${source.name.trim() || "Variant"} copy`,
+      insurance: { ...source.insurance },
       rebates: source.rebates.map((rebate) => ({ ...rebate, id: newId() })),
       extras: source.extras.map((extra) => ({ ...extra, id: newId() })),
       spec: { ...source.spec },
@@ -672,6 +673,80 @@ function VariantEditor({
                 }
               />
             </label>
+          </div>
+
+          <div>
+            <p class="sa-field-label">Insurance &amp; cover</p>
+            <div class="sa-field-grid">
+              <label class="sa-field">
+                <span>Basic premium (RM)</span>
+                <input
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  value={variant.insurance.premium}
+                  onInput={(event) =>
+                    patchVariant((current) => ({
+                      ...current,
+                      insurance: {
+                        ...current.insurance,
+                        premium: Math.max(
+                          0,
+                          numberFrom(event.currentTarget.value),
+                        ),
+                      },
+                    }))
+                  }
+                />
+              </label>
+              <label class="sa-field">
+                <span>Windscreen cover (RM)</span>
+                <input
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  value={variant.insurance.windscreen}
+                  placeholder="450"
+                  onInput={(event) =>
+                    patchVariant((current) => ({
+                      ...current,
+                      insurance: {
+                        ...current.insurance,
+                        windscreen: Math.max(
+                          0,
+                          numberFrom(event.currentTarget.value),
+                        ),
+                      },
+                    }))
+                  }
+                />
+              </label>
+              <label class="sa-field">
+                <span>Special perils (RM)</span>
+                <input
+                  type="number"
+                  min={0}
+                  step="0.01"
+                  value={variant.insurance.perils}
+                  onInput={(event) =>
+                    patchVariant((current) => ({
+                      ...current,
+                      insurance: {
+                        ...current.insurance,
+                        perils: Math.max(
+                          0,
+                          numberFrom(event.currentTarget.value),
+                        ),
+                      },
+                    }))
+                  }
+                />
+              </label>
+            </div>
+            <p class="sa-sub">
+              Premiums are added to the OTR price. Windscreen and perils can be
+              switched off per quote.
+            </p>
           </div>
 
           {quoteReady && (

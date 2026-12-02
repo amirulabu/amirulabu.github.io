@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "mg-5",
+      "name": "5",
+      "brand": "MG",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/mg/5/",
+      "variants": [
+        {
+          "id": "mg-5-1-5-na",
+          "name": "1.5 NA",
+          "price": 93800,
+          "insurance": {
+            "premium": 2718,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 112 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

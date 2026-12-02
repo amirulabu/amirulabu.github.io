@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "proton-s70-rs-2027",
+      "name": "S70 RS",
+      "brand": "Proton",
+      "notes": "2027 facelift, launched 1 December 2026 at Sepang. OTR prices exclude insurance. Launch rebate RM5,000 for bookings until 31 December 2026. Colours: Quartz Black, Space Grey, Snow White, Marine Blue, Armour Silver. Source: paultan.org/2026/12/01/2027-proton-s70-rs-launched-facelift-new-dash-for-1-5l-turbo-model-premium-sportline-from-rm76k/",
+      "variants": [
+        {
+          "id": "s70-rs-2027-premium",
+          "name": "1.5T RS Premium",
+          "price": 80800,
+          "insurance": { "premium": 0, "windscreen": 0, "perils": 0 },
+          "rebates": [
+            {
+              "id": "s70-rs-2027-rebate-premium",
+              "label": "Launch rebate (until 31 Dec 2026)",
+              "amount": 5000
+            }
+          ],
+          "extras": [],
+          "spec": {
+            "engine": "1.5L i-GT turbo 4-cyl · 181 PS · 290 Nm",
+            "transmission": "7-speed DCT",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": "0-100 km/h 7.5s. ADAS standard, all-black interior, 8.88-inch digital meter, 14.6-inch infotainment, 540-degree camera, wireless Apple CarPlay/Android Auto, six speakers, six-way powered driver seat, TPMS, auto wipers, walk-away lock, 17-inch Geostar wheels."
+        },
+        {
+          "id": "s70-rs-2027-sportline",
+          "name": "1.5T RS Sportline",
+          "price": 84800,
+          "insurance": { "premium": 0, "windscreen": 0, "perils": 0 },
+          "rebates": [
+            {
+              "id": "s70-rs-2027-rebate-sportline",
+              "label": "Launch rebate (until 31 Dec 2026)",
+              "amount": 5000
+            }
+          ],
+          "extras": [],
+          "spec": {
+            "engine": "1.5L i-GT turbo 4-cyl · 181 PS · 290 Nm",
+            "transmission": "7-speed DCT",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": "Range-topper. Adds Redline Cockpit red trim, red seatbelts and stitching, 256-colour ambient lighting, centre console illumination, S scuff plates, security and solar tint, front dashcam, red brake calipers, gloss black roof/mirrors/handles/side skirts, quad tailpipe finishers."
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": { "rate": 2.25, "years": 9, "deposit": 0 }
+}

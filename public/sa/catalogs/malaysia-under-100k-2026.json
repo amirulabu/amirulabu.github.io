@@ -1,0 +1,1903 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "byd-atto-2",
+      "name": "Atto 2",
+      "brand": "BYD",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/byd/atto-2/",
+      "variants": [
+        {
+          "id": "byd-atto-2-premium",
+          "name": "Premium",
+          "price": 100000,
+          "insurance": {
+            "premium": 2848,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "51.1 kWh · 174 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "byd-seal-6",
+      "name": "Seal 6",
+      "brand": "BYD",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/byd/seal-6/",
+      "variants": [
+        {
+          "id": "byd-seal-6-dynamic",
+          "name": "Dynamic",
+          "price": 100000,
+          "insurance": {
+            "premium": 2848,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "56.64 kWh · 129 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "byd-seal-6-premium",
+          "name": "Premium",
+          "price": 115800,
+          "insurance": {
+            "premium": 3298,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "56.64 kWh · 215 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "chery-tiggo-cross",
+      "name": "Tiggo Cross",
+      "brand": "Chery",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/chery/tiggo-cross/",
+      "variants": [
+        {
+          "id": "chery-tiggo-cross-turbo",
+          "name": "Turbo",
+          "price": 88800,
+          "insurance": {
+            "premium": 2588,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 145 hp",
+            "transmission": "Dual-clutch Automatic (Wet)",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "chery-tiggo-cross-hybrid",
+          "name": "Hybrid",
+          "price": 99800,
+          "insurance": {
+            "premium": 2909,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 295 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Hybrid",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "dongfeng-box",
+      "name": "Box",
+      "brand": "Dongfeng",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/dongfeng/box/",
+      "variants": [
+        {
+          "id": "dongfeng-box-standard",
+          "name": "Standard",
+          "price": 100000,
+          "insurance": {
+            "premium": 2848,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "42.3 kWh · 94 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "honda-city",
+      "name": "City",
+      "brand": "Honda",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/honda/city/",
+      "variants": [
+        {
+          "id": "honda-city-1-5-e",
+          "name": "1.5 E",
+          "price": 89900,
+          "insurance": {
+            "premium": 2617,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-city-1-5-v",
+          "name": "1.5 V",
+          "price": 94900,
+          "insurance": {
+            "premium": 2763,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-city-1-5-rs",
+          "name": "1.5 RS",
+          "price": 99900,
+          "insurance": {
+            "premium": 2908,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-city-1-5-e-hev-rs",
+          "name": "1.5 e:HEV RS",
+          "price": 111900,
+          "insurance": {
+            "premium": 3257,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 205 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Petrol Hybrid/REV",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "honda-city-hatchback",
+      "name": "City Hatchback",
+      "brand": "Honda",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/honda/city-hatchback/",
+      "variants": [
+        {
+          "id": "honda-city-hatchback-1-5-v",
+          "name": "1.5 V",
+          "price": 95900,
+          "insurance": {
+            "premium": 2773,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-city-hatchback-1-5-rs-petrol",
+          "name": "1.5 RS Petrol",
+          "price": 100900,
+          "insurance": {
+            "premium": 2918,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-city-hatchback-1-5-e-hev-rs",
+          "name": "1.5 e:HEV RS",
+          "price": 112900,
+          "insurance": {
+            "premium": 3265,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 205 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Petrol Hybrid/REV",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "honda-wr-v",
+      "name": "WR-V",
+      "brand": "Honda",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/honda/wr-v/",
+      "variants": [
+        {
+          "id": "honda-wr-v-e",
+          "name": "E",
+          "price": 94900,
+          "insurance": {
+            "premium": 2747,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-wr-v-v",
+          "name": "V",
+          "price": 98900,
+          "insurance": {
+            "premium": 2863,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "honda-wr-v-rs",
+          "name": "RS",
+          "price": 104900,
+          "insurance": {
+            "premium": 3036,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 119 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "hyundai-stargazer",
+      "name": "Stargazer",
+      "brand": "Hyundai",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/hyundai/stargazer/",
+      "variants": [
+        {
+          "id": "hyundai-stargazer-style",
+          "name": "Style",
+          "price": 99800,
+          "insurance": {
+            "premium": 2874,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,497 cc · 113 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "hyundai-stargazer-prime",
+          "name": "Prime",
+          "price": 109800,
+          "insurance": {
+            "premium": 3162,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,497 cc · 113 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "hyundai-stargazer-x",
+          "name": "X",
+          "price": 121800,
+          "insurance": {
+            "premium": 3508,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,497 cc · 113 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "6"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "jmc-vigus-pro",
+      "name": "Vigus Pro",
+      "brand": "JMC",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/jmc/vigus-pro/",
+      "variants": [
+        {
+          "id": "jmc-vigus-pro-2-0-tdci-4x4",
+          "name": "2.0 TDCi 4x4",
+          "price": 98888,
+          "insurance": {
+            "premium": 2884,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,998 cc · 139 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Diesel",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "mg-5",
+      "name": "5",
+      "brand": "MG",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/mg/5/",
+      "variants": [
+        {
+          "id": "mg-5-1-5-na",
+          "name": "1.5 NA",
+          "price": 93800,
+          "insurance": {
+            "premium": 2718,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,498 cc · 112 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "mitsubishi-xpander",
+      "name": "Xpander",
+      "brand": "Mitsubishi",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/mitsubishi/xpander/",
+      "variants": [
+        {
+          "id": "mitsubishi-xpander-base",
+          "name": "Base",
+          "price": 99980,
+          "insurance": {
+            "premium": 2879,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 104 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "mitsubishi-xpander-plus",
+          "name": "Plus",
+          "price": 109980,
+          "insurance": {
+            "premium": 3167,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 104 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "nissan-almera",
+      "name": "Almera",
+      "brand": "Nissan",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/nissan/almera/",
+      "variants": [
+        {
+          "id": "nissan-almera-turbo-1-0-vl",
+          "name": "Turbo 1.0 VL",
+          "price": 83888,
+          "insurance": {
+            "premium": 2429,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "999 cc · 99 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-almera-turbo-1-0-vlp",
+          "name": "Turbo 1.0 VLP",
+          "price": 89888,
+          "insurance": {
+            "premium": 2603,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "999 cc · 99 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-almera-turbo-1-0-vlt",
+          "name": "Turbo 1.0 VLT",
+          "price": 95888,
+          "insurance": {
+            "premium": 2776,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "999 cc · 99 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "nissan-navara",
+      "name": "Navara",
+      "brand": "Nissan",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/nissan/navara/",
+      "variants": [
+        {
+          "id": "nissan-navara-single-cab-2-5-mt",
+          "name": "Single Cab 2.5 MT",
+          "price": 98600,
+          "insurance": {
+            "premium": 2910,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "2,488 cc · 161 hp",
+            "transmission": "Manual",
+            "fuel": "Diesel",
+            "seats": "2"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-navara-se-2-5-at",
+          "name": "SE 2.5 AT",
+          "price": 123600,
+          "insurance": {
+            "premium": 3648,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "2,488 cc · 187 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Diesel",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-navara-v-2-5-at",
+          "name": "V 2.5 AT",
+          "price": 134800,
+          "insurance": {
+            "premium": 3978,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "2,488 cc · 187 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Diesel",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-navara-vl-2-5-at",
+          "name": "VL 2.5 AT",
+          "price": 146900,
+          "insurance": {
+            "premium": 4335,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "2,488 cc · 187 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Diesel",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-navara-pro-4x-2-5-at",
+          "name": "Pro-4X 2.5 AT",
+          "price": 154800,
+          "insurance": {
+            "premium": 4569,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "2,488 cc · 187 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Diesel",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "nissan-nv200",
+      "name": "NV200",
+      "brand": "Nissan",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/nissan/nv200/",
+      "variants": [
+        {
+          "id": "nissan-nv200-panel-van-1-6l",
+          "name": "Panel Van 1.6L",
+          "price": 82888,
+          "insurance": {
+            "premium": 2435,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,598 cc · 108 hp",
+            "transmission": "Manual",
+            "fuel": "Petrol",
+            "seats": "2"
+          },
+          "notes": ""
+        },
+        {
+          "id": "nissan-nv200-semi-panel-van-1-6l",
+          "name": "Semi-Panel Van 1.6L",
+          "price": 91888,
+          "insurance": {
+            "premium": 2699,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,598 cc · 108 hp",
+            "transmission": "Manual",
+            "fuel": "Petrol",
+            "seats": "2"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-alza",
+      "name": "Alza",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/alza/",
+      "variants": [
+        {
+          "id": "perodua-alza-x",
+          "name": "X",
+          "price": 62500,
+          "insurance": {
+            "premium": 1905,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-alza-h",
+          "name": "H",
+          "price": 68000,
+          "insurance": {
+            "premium": 2073,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-alza-av",
+          "name": "AV",
+          "price": 75500,
+          "insurance": {
+            "premium": 2301,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-aruz",
+      "name": "Aruz",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/aruz/",
+      "variants": [
+        {
+          "id": "perodua-aruz-1-5-x",
+          "name": "1.5 X",
+          "price": 68900,
+          "insurance": {
+            "premium": 2071,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 101 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-aruz-1-5-av",
+          "name": "1.5 AV",
+          "price": 73900,
+          "insurance": {
+            "premium": 2221,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 101 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-ativa",
+      "name": "Ativa",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/ativa/",
+      "variants": [
+        {
+          "id": "perodua-ativa-1-0-x-cvt",
+          "name": "1.0 X CVT",
+          "price": 62500,
+          "insurance": {
+            "premium": 1873,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "996 cc · 97 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-ativa-1-0-h-cvt",
+          "name": "1.0 H CVT",
+          "price": 67300,
+          "insurance": {
+            "premium": 2017,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "996 cc · 97 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-ativa-1-0-av-cvt",
+          "name": "1.0 AV CVT",
+          "price": 72600,
+          "insurance": {
+            "premium": 2176,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "996 cc · 97 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-axia",
+      "name": "Axia",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/axia/",
+      "variants": [
+        {
+          "id": "perodua-axia-g",
+          "name": "G",
+          "price": 33900,
+          "insurance": {
+            "premium": 1129,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-axia-x",
+          "name": "X",
+          "price": 38500,
+          "insurance": {
+            "premium": 1282,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-axia-se",
+          "name": "SE",
+          "price": 43000,
+          "insurance": {
+            "premium": 1432,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-axia-av",
+          "name": "AV",
+          "price": 49000,
+          "insurance": {
+            "premium": 1632,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-bezza",
+      "name": "Bezza",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/bezza/",
+      "variants": [
+        {
+          "id": "perodua-bezza-1-0-g-mt",
+          "name": "1.0 G MT",
+          "price": 34580,
+          "insurance": {
+            "premium": 1147,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "Manual",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-bezza-1-0-g-at",
+          "name": "1.0 G AT",
+          "price": 36580,
+          "insurance": {
+            "premium": 1213,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-bezza-1-3-x",
+          "name": "1.3 X",
+          "price": 43980,
+          "insurance": {
+            "premium": 1459,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,329 cc · 94 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-bezza-1-3-advance",
+          "name": "1.3 Advance",
+          "price": 49980,
+          "insurance": {
+            "premium": 1658,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,329 cc · 94 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-myvi",
+      "name": "Myvi",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/myvi/",
+      "variants": [
+        {
+          "id": "perodua-myvi-1-3-g-without-psda",
+          "name": "1.3 G without PSDA",
+          "price": 46500,
+          "insurance": {
+            "premium": 1457,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,329 cc · 94 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-myvi-1-3-g",
+          "name": "1.3 G",
+          "price": 48500,
+          "insurance": {
+            "premium": 1520,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,329 cc · 94 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-myvi-1-5-x",
+          "name": "1.5 X",
+          "price": 50900,
+          "insurance": {
+            "premium": 1595,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 102 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-myvi-1-5-h",
+          "name": "1.5 H",
+          "price": 54900,
+          "insurance": {
+            "premium": 1720,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 102 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-myvi-1-5-av",
+          "name": "1.5 AV",
+          "price": 59900,
+          "insurance": {
+            "premium": 1877,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 102 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-qv-e",
+      "name": "QV-E",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/qv-e/",
+      "variants": [
+        {
+          "id": "perodua-qv-e-fwd-baas",
+          "name": "FWD (BAAS)",
+          "price": 69999,
+          "insurance": {
+            "premium": 2068,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "52.5 kWh · 201 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-qv-e-fwd-with-battery",
+          "name": "FWD (with battery)",
+          "price": 93999,
+          "insurance": {
+            "premium": 2777,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "52.5 kWh · 201 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-traz",
+      "name": "Traz",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/traz/",
+      "variants": [
+        {
+          "id": "perodua-traz-x",
+          "name": "X",
+          "price": 76100,
+          "insurance": {
+            "premium": 2258,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-traz-h",
+          "name": "H",
+          "price": 81100,
+          "insurance": {
+            "premium": 2406,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "proton-emas-5",
+      "name": "eMas 5",
+      "brand": "Proton",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/proton/emas-5/",
+      "variants": [
+        {
+          "id": "proton-emas-5-prime",
+          "name": "Prime",
+          "price": 59800,
+          "insurance": {
+            "premium": 1803,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "30.12 kWh · 77 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-emas-5-premium",
+          "name": "Premium",
+          "price": 72800,
+          "insurance": {
+            "premium": 2195,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "40.16 kWh · 114 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "proton-s70",
+      "name": "S70",
+      "brand": "Proton",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/proton/s70/",
+      "variants": [
+        {
+          "id": "proton-s70-1-5-lite",
+          "name": "1.5 Lite",
+          "price": 59800,
+          "insurance": {
+            "premium": 1834,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 118 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-s70-1-5-prime",
+          "name": "1.5 Prime",
+          "price": 62800,
+          "insurance": {
+            "premium": 1926,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 118 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-s70-1-5t-rs-premium",
+          "name": "1.5T RS Premium",
+          "price": 80800,
+          "insurance": {
+            "premium": 2478,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,477 cc · 181 PS · 290 Nm",
+            "transmission": "7-speed DCT",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-s70-1-5t-rs-sportline",
+          "name": "1.5T RS Sportline",
+          "price": 84800,
+          "insurance": {
+            "premium": 2601,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,477 cc · 181 PS · 290 Nm",
+            "transmission": "7-speed DCT",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "proton-saga",
+      "name": "Saga",
+      "brand": "Proton",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/proton/saga/",
+      "variants": [
+        {
+          "id": "proton-saga-standard",
+          "name": "Standard",
+          "price": 38990,
+          "insurance": {
+            "premium": 1293,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 118 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-saga-executive",
+          "name": "Executive",
+          "price": 44990,
+          "insurance": {
+            "premium": 1492,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 118 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-saga-premium",
+          "name": "Premium",
+          "price": 49990,
+          "insurance": {
+            "premium": 1658,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 118 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "proton-x50",
+      "name": "X50",
+      "brand": "Proton",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/proton/x50/",
+      "variants": [
+        {
+          "id": "proton-x50-executive",
+          "name": "Executive",
+          "price": 89800,
+          "insurance": {
+            "premium": 2614,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 178 hp",
+            "transmission": "Dual-clutch Automatic (Wet)",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-x50-premium",
+          "name": "Premium",
+          "price": 101800,
+          "insurance": {
+            "premium": 2963,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 178 hp",
+            "transmission": "Dual-clutch Automatic (Wet)",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "proton-x50-flagship",
+          "name": "Flagship",
+          "price": 113300,
+          "insurance": {
+            "premium": 3298,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,499 cc · 178 hp",
+            "transmission": "Dual-clutch Automatic (Wet)",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "seres-3",
+      "name": "3",
+      "brand": "Seres",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/seres/3/",
+      "variants": [
+        {
+          "id": "seres-3-ev",
+          "name": "EV",
+          "price": 95000,
+          "insurance": {
+            "premium": 2718,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "53.6 kWh · 161 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "toyota-veloz",
+      "name": "Veloz",
+      "brand": "Toyota",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/toyota/veloz/",
+      "variants": [
+        {
+          "id": "toyota-veloz-1-5",
+          "name": "1.5",
+          "price": 95000,
+          "insurance": {
+            "premium": 2750,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "toyota-vios",
+      "name": "Vios",
+      "brand": "Toyota",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/toyota/vios/",
+      "variants": [
+        {
+          "id": "toyota-vios-1-5e",
+          "name": "1.5E",
+          "price": 90600,
+          "insurance": {
+            "premium": 2635,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 104 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "toyota-vios-1-5g",
+          "name": "1.5G",
+          "price": 96600,
+          "insurance": {
+            "premium": 2810,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 104 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "toyota-vios-hybrid",
+          "name": "Hybrid",
+          "price": 103900,
+          "insurance": {
+            "premium": 3022,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 169 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Petrol Hybrid/REV",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "toyota-vios-hybrid-gr-sport",
+          "name": "Hybrid GR Sport",
+          "price": 109900,
+          "insurance": {
+            "premium": 3196,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 169 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Petrol Hybrid/REV",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "toyota-yaris",
+      "name": "Yaris",
+      "brand": "Toyota",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/toyota/yaris/",
+      "variants": [
+        {
+          "id": "toyota-yaris-1-5-e",
+          "name": "1.5 E",
+          "price": 90400,
+          "insurance": {
+            "premium": 2630,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "toyota-yaris-1-5-g",
+          "name": "1.5 G",
+          "price": 96400,
+          "insurance": {
+            "premium": 2805,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "toyota-yaris-cross",
+      "name": "Yaris Cross",
+      "brand": "Toyota",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/toyota/yaris-cross/",
+      "variants": [
+        {
+          "id": "toyota-yaris-cross-1-5s",
+          "name": "1.5S",
+          "price": 99900,
+          "insurance": {
+            "premium": 2877,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "toyota-yaris-cross-1-5s-hybrid",
+          "name": "1.5S Hybrid",
+          "price": 109900,
+          "insurance": {
+            "premium": 3165,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 169 hp",
+            "transmission": "eCVT Automatic",
+            "fuel": "Petrol Hybrid/REV",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "wuling-bingo",
+      "name": "Bingo",
+      "brand": "Wuling",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/wuling/bingo/",
+      "variants": [
+        {
+          "id": "wuling-bingo-pro",
+          "name": "Pro",
+          "price": 67800,
+          "insurance": {
+            "premium": 2011,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "31.9 kWh · 67 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "4"
+          },
+          "notes": ""
+        },
+        {
+          "id": "wuling-bingo-max",
+          "name": "Max",
+          "price": 72800,
+          "insurance": {
+            "premium": 2159,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "37.9 kWh · 67 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "4"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "wuling-porta-ev",
+      "name": "Porta EV",
+      "brand": "Wuling",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/wuling/porta-ev/",
+      "variants": [
+        {
+          "id": "wuling-porta-ev-300km",
+          "name": "300KM",
+          "price": 99800,
+          "insurance": {
+            "premium": 2843,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "41.9 kWh · 101 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "2"
+          },
+          "notes": ""
+        },
+        {
+          "id": "wuling-porta-ev-400km",
+          "name": "400KM",
+          "price": 105800,
+          "insurance": {
+            "premium": 3014,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "56.2 kWh · 101 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "2"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

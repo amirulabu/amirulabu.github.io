@@ -1,0 +1,557 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "perodua-alza",
+      "name": "Alza",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/alza/",
+      "variants": [
+        {
+          "id": "perodua-alza-x",
+          "name": "X",
+          "price": 62500,
+          "insurance": {
+            "premium": 1905,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-alza-h",
+          "name": "H",
+          "price": 68000,
+          "insurance": {
+            "premium": 2073,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-alza-av",
+          "name": "AV",
+          "price": 75500,
+          "insurance": {
+            "premium": 2301,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-aruz",
+      "name": "Aruz",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/aruz/",
+      "variants": [
+        {
+          "id": "perodua-aruz-1-5-x",
+          "name": "1.5 X",
+          "price": 68900,
+          "insurance": {
+            "premium": 2071,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 101 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-aruz-1-5-av",
+          "name": "1.5 AV",
+          "price": 73900,
+          "insurance": {
+            "premium": 2221,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 101 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "7"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-ativa",
+      "name": "Ativa",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/ativa/",
+      "variants": [
+        {
+          "id": "perodua-ativa-1-0-x-cvt",
+          "name": "1.0 X CVT",
+          "price": 62500,
+          "insurance": {
+            "premium": 1873,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "996 cc · 97 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-ativa-1-0-h-cvt",
+          "name": "1.0 H CVT",
+          "price": 67300,
+          "insurance": {
+            "premium": 2017,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "996 cc · 97 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-ativa-1-0-av-cvt",
+          "name": "1.0 AV CVT",
+          "price": 72600,
+          "insurance": {
+            "premium": 2176,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "996 cc · 97 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-axia",
+      "name": "Axia",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/axia/",
+      "variants": [
+        {
+          "id": "perodua-axia-g",
+          "name": "G",
+          "price": 33900,
+          "insurance": {
+            "premium": 1129,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-axia-x",
+          "name": "X",
+          "price": 38500,
+          "insurance": {
+            "premium": 1282,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-axia-se",
+          "name": "SE",
+          "price": 43000,
+          "insurance": {
+            "premium": 1432,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-axia-av",
+          "name": "AV",
+          "price": 49000,
+          "insurance": {
+            "premium": 1632,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-bezza",
+      "name": "Bezza",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/bezza/",
+      "variants": [
+        {
+          "id": "perodua-bezza-1-0-g-mt",
+          "name": "1.0 G MT",
+          "price": 34580,
+          "insurance": {
+            "premium": 1147,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "Manual",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-bezza-1-0-g-at",
+          "name": "1.0 G AT",
+          "price": 36580,
+          "insurance": {
+            "premium": 1213,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "998 cc · 67 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-bezza-1-3-x",
+          "name": "1.3 X",
+          "price": 43980,
+          "insurance": {
+            "premium": 1459,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,329 cc · 94 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-bezza-1-3-advance",
+          "name": "1.3 Advance",
+          "price": 49980,
+          "insurance": {
+            "premium": 1658,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,329 cc · 94 hp",
+            "transmission": "Conventional Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-myvi",
+      "name": "Myvi",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/myvi/",
+      "variants": [
+        {
+          "id": "perodua-myvi-1-3-g-without-psda",
+          "name": "1.3 G without PSDA",
+          "price": 46500,
+          "insurance": {
+            "premium": 1457,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,329 cc · 94 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-myvi-1-3-g",
+          "name": "1.3 G",
+          "price": 48500,
+          "insurance": {
+            "premium": 1520,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,329 cc · 94 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-myvi-1-5-x",
+          "name": "1.5 X",
+          "price": 50900,
+          "insurance": {
+            "premium": 1595,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 102 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-myvi-1-5-h",
+          "name": "1.5 H",
+          "price": 54900,
+          "insurance": {
+            "premium": 1720,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 102 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-myvi-1-5-av",
+          "name": "1.5 AV",
+          "price": 59900,
+          "insurance": {
+            "premium": 1877,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 102 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-qv-e",
+      "name": "QV-E",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/qv-e/",
+      "variants": [
+        {
+          "id": "perodua-qv-e-fwd-baas",
+          "name": "FWD (BAAS)",
+          "price": 69999,
+          "insurance": {
+            "premium": 2068,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "52.5 kWh · 201 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-qv-e-fwd-with-battery",
+          "name": "FWD (with battery)",
+          "price": 93999,
+          "insurance": {
+            "premium": 2777,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "52.5 kWh · 201 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "perodua-traz",
+      "name": "Traz",
+      "brand": "Perodua",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/perodua/traz/",
+      "variants": [
+        {
+          "id": "perodua-traz-x",
+          "name": "X",
+          "price": 76100,
+          "insurance": {
+            "premium": 2258,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        },
+        {
+          "id": "perodua-traz-h",
+          "name": "H",
+          "price": 81100,
+          "insurance": {
+            "premium": 2406,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "1,496 cc · 105 hp",
+            "transmission": "CVT Automatic",
+            "fuel": "Petrol",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

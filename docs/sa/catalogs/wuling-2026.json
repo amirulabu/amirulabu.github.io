@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "wuling-bingo",
+      "name": "Bingo",
+      "brand": "Wuling",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/wuling/bingo/",
+      "variants": [
+        {
+          "id": "wuling-bingo-pro",
+          "name": "Pro",
+          "price": 67800,
+          "insurance": {
+            "premium": 2011,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "31.9 kWh · 67 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "4"
+          },
+          "notes": ""
+        },
+        {
+          "id": "wuling-bingo-max",
+          "name": "Max",
+          "price": 72800,
+          "insurance": {
+            "premium": 2159,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "37.9 kWh · 67 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "4"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    },
+    {
+      "id": "wuling-porta-ev",
+      "name": "Porta EV",
+      "brand": "Wuling",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/wuling/porta-ev/",
+      "variants": [
+        {
+          "id": "wuling-porta-ev-300km",
+          "name": "300KM",
+          "price": 99800,
+          "insurance": {
+            "premium": 2843,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "41.9 kWh · 101 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "2"
+          },
+          "notes": ""
+        },
+        {
+          "id": "wuling-porta-ev-400km",
+          "name": "400KM",
+          "price": 105800,
+          "insurance": {
+            "premium": 3014,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "56.2 kWh · 101 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "2"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

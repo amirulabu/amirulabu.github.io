@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "cars": [
+    {
+      "id": "dongfeng-box",
+      "name": "Box",
+      "brand": "Dongfeng",
+      "notes": "Prices OTR without insurance, from paultan.org research (retrieved 2 December 2026). No rebates applied. Source: https://paultan.org/research/dongfeng/box/",
+      "variants": [
+        {
+          "id": "dongfeng-box-standard",
+          "name": "Standard",
+          "price": 100000,
+          "insurance": {
+            "premium": 2848,
+            "windscreen": 0,
+            "perils": 0
+          },
+          "rebates": [],
+          "extras": [],
+          "spec": {
+            "engine": "42.3 kWh · 94 hp",
+            "transmission": "Single Ratio Automatic",
+            "fuel": "Electric",
+            "seats": "5"
+          },
+          "notes": ""
+        }
+      ],
+      "updatedAt": "2026-12-02T00:00:00.000Z"
+    }
+  ],
+  "settings": {
+    "rate": 3,
+    "years": 9,
+    "deposit": 0
+  }
+}

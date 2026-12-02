@@ -18,6 +18,11 @@ Please do this:
 - **Shared components**: `src/shared/Header.astro`, `src/shared/Footer.astro`, `src/shared/Head.astro` are used by all pages.
 - **Design system**: colors, typography, spacing, and component specs are in `DESIGN.md`. The single accent color is Dependable Blue (`#3573C6`). Never use indigo (`#4F46E5`) or violet (`#7C3AED`).
 
+## Car Sales Advisor (`/sa`)
+
+- Full store exports (the JSON behind the editor's Export/Import) live in `public/sa/catalogs/`, one file per catalog. Name single-model catalogs `<model>-<year>.json` (e.g. `s70-rs-2027.json`), multi-model ones `<scope>-<year>.json` (e.g. `malaysia-under-100k-2026.json`), and brand splits `<brand>-<year>.json` (e.g. `perodua-2026.json`). Served at `/sa/catalogs/<file>.json`; import with Catalog → Import file.
+- Quote maths, labels and the store schema: `src/lib/sa.ts`. UI state and localStorage: `src/components/sa/useStore.ts`. Pages are Preact islands in `src/components/sa/` styled by `src/styles/sa.css`.
+
 Attention for coding agents:
 
 - Codex will review your output once you are done
