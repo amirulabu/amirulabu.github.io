@@ -1,11 +1,17 @@
 interface ImportDialogProps {
-  source: "link" | "file";
+  source: "link" | "file" | "catalog";
   incomingCars: number;
   incomingVariants: number;
   currentCars: number;
   onCancel: () => void;
   onConfirm: () => void;
 }
+
+const SOURCE_WORD = {
+  link: "link",
+  file: "file",
+  catalog: "saved catalog",
+} as const;
 
 export default function ImportDialog({
   source,
@@ -30,9 +36,7 @@ export default function ImportDialog({
       aria-labelledby="sa-import-title"
     >
       <div class="sa-dialog">
-        <h2 id="sa-import-title">
-          Import catalog from {source === "link" ? "link" : "file"}
-        </h2>
+        <h2 id="sa-import-title">Import catalog from {SOURCE_WORD[source]}</h2>
         <p>
           Found {incomingCars} {carWord} with {incomingVariants} {variantWord}.{" "}
           {existing}

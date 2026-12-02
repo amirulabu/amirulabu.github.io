@@ -1,5 +1,5 @@
 /* Offline shell for /sa pages. Served from /sa/sw.js, so its scope is /sa/. */
-const CACHE = "sa-shell-v2";
+const CACHE = "sa-shell-v3";
 const QUOTE_SHELL = "/sa/";
 const EDIT_SHELL = "/sa/edit/";
 const HASHED_ASSET = "/_astro/";
@@ -58,6 +58,25 @@ self.addEventListener("fetch", (event) => {
           const cached =
             (await cache.match(request)) ||
             (await cache.match(shellFor(url.pathname)));
+          return cached || Response.error();
+        }
+      })(),
+    );
+    return;
+  }
+
+  // Catalog JSON keeps its URL across edits, so it is network first with an
+  // offline fallback rather than cache first like the hashed assets.
+  if (url.pathname.startsWith("/sa/catalogs/")) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        try {
+          const fresh = await fetch(request);
+          if (fresh.ok) await cache.put(request, fresh.clone());
+          return fresh;
+        } catch {
+          const cached = await cache.match(request);
           return cached || Response.error();
         }
       })(),

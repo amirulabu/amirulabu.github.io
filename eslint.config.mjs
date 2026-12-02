@@ -18,6 +18,16 @@ export default [
     },
   },
   {
+    // Build scripts run under Node.
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        process: "readonly",
+      },
+    },
+  },
+  {
     ignores: ["dist/**", "docs/**", ".astro/**", "node_modules/**"],
   },
 ];

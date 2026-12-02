@@ -379,6 +379,18 @@ body.sa-page > main {
 .sa-backup .sa-sub {
   margin-top: 0.5rem;
 }
+.sa-catalog-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--sa-line);
+}
+.sa-catalog-picker .sa-field {
+  flex: 1 1 18rem;
+}
 .sa-status,
 .sa-return-strip {
   background: var(--sa-beige);

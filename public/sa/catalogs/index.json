@@ -1,0 +1,100 @@
+{
+  "catalogs": [
+    {
+      "file": "malaysia-under-100k-2026.json",
+      "label": "Malaysia under 100k (2026)",
+      "cars": 33,
+      "variants": 84
+    },
+    {
+      "file": "perodua-2026.json",
+      "label": "Perodua (2026)",
+      "cars": 8,
+      "variants": 25
+    },
+    {
+      "file": "proton-2026.json",
+      "label": "Proton (2026)",
+      "cars": 4,
+      "variants": 12
+    },
+    {
+      "file": "toyota-2026.json",
+      "label": "Toyota (2026)",
+      "cars": 4,
+      "variants": 9
+    },
+    {
+      "file": "honda-2026.json",
+      "label": "Honda (2026)",
+      "cars": 3,
+      "variants": 10
+    },
+    {
+      "file": "nissan-2026.json",
+      "label": "Nissan (2026)",
+      "cars": 3,
+      "variants": 10
+    },
+    {
+      "file": "byd-2026.json",
+      "label": "BYD (2026)",
+      "cars": 2,
+      "variants": 3
+    },
+    {
+      "file": "wuling-2026.json",
+      "label": "Wuling (2026)",
+      "cars": 2,
+      "variants": 4
+    },
+    {
+      "file": "chery-2026.json",
+      "label": "Chery Tiggo Cross (2026)",
+      "cars": 1,
+      "variants": 2
+    },
+    {
+      "file": "dongfeng-2026.json",
+      "label": "Dongfeng Box (2026)",
+      "cars": 1,
+      "variants": 1
+    },
+    {
+      "file": "hyundai-2026.json",
+      "label": "Hyundai Stargazer (2026)",
+      "cars": 1,
+      "variants": 3
+    },
+    {
+      "file": "jmc-2026.json",
+      "label": "JMC Vigus Pro (2026)",
+      "cars": 1,
+      "variants": 1
+    },
+    {
+      "file": "mg-2026.json",
+      "label": "MG 5 (2026)",
+      "cars": 1,
+      "variants": 1
+    },
+    {
+      "file": "mitsubishi-2026.json",
+      "label": "Mitsubishi Xpander (2026)",
+      "cars": 1,
+      "variants": 2
+    },
+    {
+      "file": "s70-rs-2027.json",
+      "label": "Proton S70 RS (2027)",
+      "cars": 1,
+      "variants": 2
+    },
+    {
+      "file": "seres-2026.json",
+      "label": "Seres 3 (2026)",
+      "cars": 1,
+      "variants": 1
+    }
+  ]
+}

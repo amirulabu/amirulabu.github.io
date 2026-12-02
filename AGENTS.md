@@ -21,6 +21,7 @@ Please do this:
 ## Car Sales Advisor (`/sa`)
 
 - Full store exports (the JSON behind the editor's Export/Import) live in `public/sa/catalogs/`, one file per catalog. Name single-model catalogs `<model>-<year>.json` (e.g. `s70-rs-2027.json`), multi-model ones `<scope>-<year>.json` (e.g. `malaysia-under-100k-2026.json`), and brand splits `<brand>-<year>.json` (e.g. `perodua-2026.json`). Served at `/sa/catalogs/<file>.json`; import with Catalog → Import file.
+- `scripts/build-catalog-index.mjs` writes `public/sa/catalogs/index.json` from those files; it runs automatically on `npm run build` (prebuild) and feeds the editor's ready-made catalog picker. Run `npm run catalogs:index` to refresh it without a full build.
 - Quote maths, labels and the store schema: `src/lib/sa.ts`. UI state and localStorage: `src/components/sa/useStore.ts`. Pages are Preact islands in `src/components/sa/` styled by `src/styles/sa.css`.
 
 Attention for coding agents:

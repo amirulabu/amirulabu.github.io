@@ -29,7 +29,15 @@ import { copyText, numberFrom, useSaStore } from "./useStore";
 
 interface PendingImport {
   store: Store;
-  source: "link" | "file";
+  source: "link" | "file" | "catalog";
+}
+
+/** An entry from the generated /sa/catalogs/index.json manifest. */
+interface CatalogEntry {
+  file: string;
+  label: string;
+  cars: number;
+  variants: number;
 }
 
 const readVariantParam = (): string | null => {
@@ -55,6 +63,10 @@ export default function EditApp() {
   );
   const [pending, setPending] = useState<PendingImport | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  // Catalogs shipped with the site, listed by the build-time manifest.
+  const [catalogs, setCatalogs] = useState<CatalogEntry[]>([]);
+  const [catalogChoice, setCatalogChoice] = useState("");
+  const [catalogBusy, setCatalogBusy] = useState(false);
   // The variant the editor was opened with (?v=…), for the return-to-quote strip.
   const [returnVariantId] = useState<string | null>(() => readVariantParam());
   // Freshly added model/variant: opens their fields in guided order.
@@ -218,6 +230,61 @@ export default function EditApp() {
         ? `Catalog link copied (${link.length.toLocaleString()} characters).`
         : "Could not copy the link.",
     );
+  };
+
+  // The manifest is generated at build time, so a missing one simply hides the
+  // ready-made picker instead of breaking the editor.
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/sa/catalogs/index.json")
+      .then((response) =>
+        response.ok
+          ? response.json()
+          : Promise.reject(new Error(String(response.status))),
+      )
+      .then((payload: unknown) => {
+        if (cancelled) return;
+        const list = (payload as { catalogs?: unknown })?.catalogs;
+        if (!Array.isArray(list)) return;
+        setCatalogs(
+          list.filter(
+            (entry): entry is CatalogEntry =>
+              typeof entry === "object" &&
+              entry !== null &&
+              typeof (entry as CatalogEntry).file === "string" &&
+              typeof (entry as CatalogEntry).label === "string" &&
+              typeof (entry as CatalogEntry).cars === "number" &&
+              typeof (entry as CatalogEntry).variants === "number",
+          ),
+        );
+      })
+      .catch(() => {
+        // Offline or not generated: keep the manual import paths.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const loadReadyCatalog = async () => {
+    if (!catalogChoice || catalogBusy) return;
+    setCatalogBusy(true);
+    try {
+      const response = await fetch(
+        `/sa/catalogs/${encodeURIComponent(catalogChoice)}`,
+      );
+      if (!response.ok) throw new Error(String(response.status));
+      const incoming = parseStoreJson(await response.text());
+      if (!incoming) {
+        setStatus("That catalog could not be read.");
+        return;
+      }
+      setPending({ store: incoming, source: "catalog" });
+    } catch {
+      setStatus("Could not load that catalog.");
+    } finally {
+      setCatalogBusy(false);
+    }
   };
 
   const confirmImport = () => {
@@ -389,6 +456,35 @@ export default function EditApp() {
             Copy catalog link
           </button>
         </div>
+        {catalogs.length > 0 && (
+          <div class="sa-catalog-picker">
+            <label class="sa-field">
+              <span>Ready-made catalogs</span>
+              <select
+                value={catalogChoice}
+                onChange={(event) =>
+                  setCatalogChoice(event.currentTarget.value)
+                }
+              >
+                <option value="">Choose a catalog…</option>
+                {catalogs.map((entry) => (
+                  <option value={entry.file} key={entry.file}>
+                    {`${entry.label} — ${entry.cars} ${entry.cars === 1 ? "car" : "cars"}, ${entry.variants} ${entry.variants === 1 ? "variant" : "variants"}`}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <button
+              class="sa-btn sm"
+              type="button"
+              disabled={!catalogChoice || catalogBusy}
+              onClick={() => void loadReadyCatalog()}
+            >
+              {catalogBusy ? "Loading…" : "Load catalog"}
+            </button>
+          </div>
+        )}
+
         <p class="sa-sub">
           Export saves a JSON backup. The catalog link carries your whole
           catalog for another salesperson — importing it replaces what they
