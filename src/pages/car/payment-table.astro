@@ -18,8 +18,8 @@ import CarPaymentTable from "../../components/CarPaymentTable";
   .toolbar {
     margin-bottom: 1rem;
     padding: 0 1.1rem;
-    background: #fff;
-    border: 1px solid #e8e6e2;
+    background: var(--m-surface);
+    border: 1px solid var(--m-border);
     border-radius: 8px;
   }
   .control-row {
@@ -30,16 +30,16 @@ import CarPaymentTable from "../../components/CarPaymentTable";
     padding: 1rem 0;
   }
   .price-control {
-    border-top: 1px solid #f0efed;
+    border-top: 1px solid var(--m-border);
   }
   .eyebrow {
     display: block;
-    color: #1a1a1a;
+    color: var(--m-text);
     font-size: 0.85rem;
     font-weight: 600;
   }
   .rate-note {
-    color: #888;
+    color: var(--m-text-muted);
     font-size: 0.78rem;
     margin-top: 0.1rem;
   }
@@ -47,16 +47,16 @@ import CarPaymentTable from "../../components/CarPaymentTable";
     display: grid;
     grid-template-columns: 44px 92px 44px;
     align-items: stretch;
-    border: 1px solid #d0cdc7;
+    border: 1px solid var(--m-border-strong);
     border-radius: 8px;
     overflow: hidden;
-    background: #fff;
+    background: var(--m-surface);
   }
   .stepper button {
     min-height: 44px;
     border: 0;
-    background: #fff;
-    color: #3573c6;
+    background: var(--m-surface);
+    color: var(--m-primary);
     font-size: 1.25rem;
     cursor: pointer;
     transition:
@@ -64,18 +64,18 @@ import CarPaymentTable from "../../components/CarPaymentTable";
       color 0.15s ease;
   }
   .stepper button:first-child {
-    border-right: 1px solid #e8e6e2;
+    border-right: 1px solid var(--m-border);
   }
   .stepper button:last-child {
-    border-left: 1px solid #e8e6e2;
+    border-left: 1px solid var(--m-border);
   }
   .stepper button:hover {
-    background: #ebf2fa;
-    color: #2960ad;
+    background: var(--site-accent-soft);
+    color: var(--m-primary-hover);
   }
   .stepper button:focus-visible,
   td:focus-visible {
-    outline: 2px solid #3573c6;
+    outline: 2px solid var(--m-primary);
     outline-offset: -2px;
   }
   .stepper output {
@@ -84,7 +84,7 @@ import CarPaymentTable from "../../components/CarPaymentTable";
     justify-content: center;
     gap: 2px;
     padding-top: 8px;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
   .stepper output strong {
     font-size: 1.1rem;
@@ -92,7 +92,7 @@ import CarPaymentTable from "../../components/CarPaymentTable";
     font-variant-numeric: tabular-nums;
   }
   .stepper output span {
-    color: #555;
+    color: var(--m-text-muted);
     font-size: 0.75rem;
   }
   .range-selects {
@@ -101,17 +101,17 @@ import CarPaymentTable from "../../components/CarPaymentTable";
     gap: 0.55rem;
   }
   .range-selects > span {
-    color: #888;
+    color: var(--m-text-muted);
     font-size: 0.75rem;
   }
   .range-selects select,
   .single-select select {
     min-height: 44px;
     padding: 0 2rem 0 0.75rem;
-    border: 1px solid #d0cdc7;
+    border: 1px solid var(--m-border-strong);
     border-radius: 6px;
-    background: #fff;
-    color: #1a1a1a;
+    background: var(--m-surface);
+    color: var(--m-text);
     font: inherit;
     cursor: pointer;
   }
@@ -122,17 +122,17 @@ import CarPaymentTable from "../../components/CarPaymentTable";
   .single-select select:focus-visible {
     outline: 2px solid rgba(53, 115, 198, 0.35);
     outline-offset: 2px;
-    border-color: #3573c6;
+    border-color: var(--m-primary);
   }
   .table-frame {
     overflow: hidden;
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 8px;
-    background: #fff;
+    background: var(--m-surface);
   }
   .table-scroll {
     overflow-x: auto;
-    scrollbar-color: #d0cdc7 #faf9f7;
+    scrollbar-color: var(--m-border-strong) var(--m-bg);
   }
   table {
     width: max-content;
@@ -149,15 +149,15 @@ import CarPaymentTable from "../../components/CarPaymentTable";
     padding: 0.65rem 0.75rem;
     text-align: right;
     white-space: nowrap;
-    border-right: 1px solid #f0efed;
-    border-bottom: 1px solid #f0efed;
+    border-right: 1px solid var(--m-border);
+    border-bottom: 1px solid var(--m-border);
   }
   thead th {
     position: sticky;
     top: 0;
     z-index: 2;
-    background: #faf9f7;
-    color: #555;
+    background: var(--m-bg);
+    color: var(--m-text-muted);
     font-size: 0.72rem;
     font-weight: 600;
   }
@@ -166,13 +166,13 @@ import CarPaymentTable from "../../components/CarPaymentTable";
     left: 0;
     z-index: 1;
     min-width: 100px;
-    background: #faf9f7;
-    color: #555;
+    background: var(--m-bg);
+    color: var(--m-text-muted);
     text-align: left;
     font-weight: 400;
   }
   tbody th strong {
-    color: #1a1a1a;
+    color: var(--m-text);
     font-size: 0.92rem;
   }
   .corner {
@@ -185,13 +185,13 @@ import CarPaymentTable from "../../components/CarPaymentTable";
     display: block;
   }
   .corner span:first-child {
-    color: #8b6d4f;
+    color: var(--site-brown);
     font-size: 0.65rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
   td {
-    color: #1a1a1a;
+    color: var(--m-text);
     cursor: crosshair;
     font-size: 0.92rem;
     font-weight: 500;
@@ -201,7 +201,7 @@ import CarPaymentTable from "../../components/CarPaymentTable";
   }
   td span {
     margin-right: 3px;
-    color: #999;
+    color: var(--m-text-muted);
     font-size: 0.65rem;
   }
   tr:last-child th,
@@ -213,12 +213,12 @@ import CarPaymentTable from "../../components/CarPaymentTable";
     border-right: 0;
   }
   .axis-active {
-    background: #ebf2fa !important;
-    color: #2960ad !important;
+    background: var(--site-accent-soft) !important;
+    color: var(--m-primary-hover) !important;
   }
   td.cell-active {
-    background: #3573c6;
-    color: #fff;
+    background: var(--m-primary);
+    color: var(--m-primary-contrast);
     font-weight: 600;
   }
   td.cell-active span {
@@ -229,7 +229,7 @@ import CarPaymentTable from "../../components/CarPaymentTable";
     justify-content: space-between;
     gap: 1rem;
     margin-top: 0.75rem;
-    color: #555;
+    color: var(--m-text-muted);
     font-size: 0.75rem;
   }
   .legend span:first-child {
@@ -240,13 +240,13 @@ import CarPaymentTable from "../../components/CarPaymentTable";
   .legend i {
     width: 9px;
     height: 9px;
-    background: #3573c6;
+    background: var(--m-primary);
     border-radius: 2px;
   }
   .disclaimer {
     max-width: 70ch;
     margin-top: 1.5rem;
-    color: #888;
+    color: var(--m-text-muted);
     font-size: 0.72rem;
     line-height: 1.6;
   }

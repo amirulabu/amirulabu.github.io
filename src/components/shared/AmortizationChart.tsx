@@ -208,7 +208,7 @@ export default function AmortizationChart({
 
       <div class="amort-legend">
         <span class="amort-legend-item">
-          <span class="amort-legend-dot" style="background:#3573C6" />
+          <span class="amort-legend-dot" style="background:var(--m-primary)" />
           Principal
         </span>
         <span class="amort-legend-item">
@@ -225,7 +225,10 @@ export default function AmortizationChart({
         <div class="amort-tooltip">
           <strong>Year {hover.year}</strong>
           <div class="amort-tooltip-row">
-            <span class="amort-tooltip-dot" style="background:#3573C6" />
+            <span
+              class="amort-tooltip-dot"
+              style="background:var(--m-primary)"
+            />
             <span>Principal paid</span>
             <span class="amort-tooltip-val">
               {formatRM(point.cumPrincipal)}
@@ -243,7 +246,10 @@ export default function AmortizationChart({
             </span>
           </div>
           <div class="amort-tooltip-row">
-            <span class="amort-tooltip-dot" style="background:#2E7D32" />
+            <span
+              class="amort-tooltip-dot"
+              style="background:var(--m-success)"
+            />
             <span>Balance left</span>
             <span class="amort-tooltip-val">{formatRM(hover.balance)}</span>
           </div>

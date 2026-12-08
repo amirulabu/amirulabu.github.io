@@ -28,6 +28,13 @@ export default [
     },
   },
   {
-    ignores: ["dist/**", "docs/**", ".astro/**", "node_modules/**"],
+    ignores: [
+      "dist/**",
+      "docs/**",
+      ".astro/**",
+      "node_modules/**",
+      "public/css/**",
+      "public/js/mirul.js",
+    ],
   },
 ];

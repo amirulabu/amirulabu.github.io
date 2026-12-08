@@ -12,7 +12,7 @@ import BudgetCalculator from "../components/BudgetCalculator";
 
 <style is:global>
   .budget-section {
-    background: white;
+    background: var(--m-surface);
     border-radius: 8px;
     padding: 1.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -32,16 +32,16 @@ import BudgetCalculator from "../components/BudgetCalculator";
   }
 
   .income-title {
-    color: #059669;
+    color: var(--m-success);
   }
 
   .expense-title {
-    color: #dc2626;
+    color: var(--m-danger);
   }
 
   .section-total {
     font-size: 0.9rem;
-    color: #888888;
+    color: var(--m-text-muted);
     font-weight: 500;
   }
 
@@ -52,41 +52,10 @@ import BudgetCalculator from "../components/BudgetCalculator";
     margin-bottom: 0.5rem;
   }
 
-  .budget-label-input {
-    flex: 1;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-family: inherit;
-  }
-
-  .budget-label-input:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
-  }
-
-  .budget-amount-input {
-    width: 120px;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    font-family: inherit;
-    text-align: right;
-  }
-
-  .budget-amount-input:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
-  }
-
   .remove-btn {
     background: none;
     border: none;
-    color: #ccc;
+    color: var(--m-border);
     font-size: 1.3rem;
     cursor: pointer;
     padding: 0 0.25rem;
@@ -96,7 +65,7 @@ import BudgetCalculator from "../components/BudgetCalculator";
   }
 
   .remove-btn:hover {
-    color: #dc2626;
+    color: var(--m-danger);
   }
 
   .add-btn {
@@ -105,9 +74,9 @@ import BudgetCalculator from "../components/BudgetCalculator";
     padding: 0.5rem;
     margin-top: 0.25rem;
     background: none;
-    border: 1px dashed #d0cdc7;
+    border: 1px dashed var(--m-border-strong);
     border-radius: 6px;
-    color: #888888;
+    color: var(--m-text-muted);
     font-size: 0.85rem;
     font-family: inherit;
     cursor: pointer;
@@ -117,12 +86,12 @@ import BudgetCalculator from "../components/BudgetCalculator";
   }
 
   .add-btn:hover {
-    border-color: #3573c6;
-    color: #3573c6;
+    border-color: var(--m-primary);
+    color: var(--m-primary);
   }
 
   .budget-summary {
-    background: white;
+    background: var(--m-surface);
     border-radius: 8px;
     padding: 1.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -135,13 +104,13 @@ import BudgetCalculator from "../components/BudgetCalculator";
     align-items: center;
     padding: 0.4rem 0;
     font-size: 0.9rem;
-    color: #555555;
+    color: var(--m-text-muted);
   }
 
   .summary-row.remaining {
     font-size: 1.15rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--m-text);
     padding: 0.6rem 0 0;
   }
 
@@ -150,16 +119,16 @@ import BudgetCalculator from "../components/BudgetCalculator";
   }
 
   .income-color {
-    color: #059669;
+    color: var(--m-success);
   }
 
   .expense-color {
-    color: #dc2626;
+    color: var(--m-danger);
   }
 
   .summary-divider {
     height: 1px;
-    background: #d6e2f2;
+    background: var(--site-accent-line);
     margin: 0.5rem 0;
   }
 
@@ -168,9 +137,9 @@ import BudgetCalculator from "../components/BudgetCalculator";
     width: 100%;
     padding: 0.6rem;
     background: none;
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 6px;
-    color: #888888;
+    color: var(--m-text-muted);
     font-size: 0.85rem;
     font-family: inherit;
     cursor: pointer;
@@ -180,7 +149,7 @@ import BudgetCalculator from "../components/BudgetCalculator";
   }
 
   .reset-btn:hover {
-    border-color: #dc2626;
-    color: #dc2626;
+    border-color: var(--m-danger);
+    color: var(--m-danger);
   }
 </style>

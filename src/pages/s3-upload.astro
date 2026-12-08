@@ -324,7 +324,7 @@ const corsPolicy = JSON.stringify(
 
 <style is:global>
   .card {
-    background: white;
+    background: var(--m-surface);
     border-radius: 8px;
     padding: 1.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -332,55 +332,6 @@ const corsPolicy = JSON.stringify(
 
   .field:last-of-type {
     margin-bottom: 1.5rem;
-  }
-
-  .field input[type="text"],
-  .field input[type="password"] {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    font-family: inherit;
-    background: #fafafa;
-    transition:
-      border-color 0.15s ease,
-      box-shadow 0.15s ease;
-  }
-
-  .field input[type="text"]:focus,
-  .field input[type="password"]:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
-    background: white;
-  }
-
-  .field input[type="file"] {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 8px 0;
-    font-size: 0.9rem;
-    font-family: inherit;
-    color: #555555;
-    cursor: pointer;
-  }
-
-  .field input[type="file"]::file-selector-button {
-    padding: 8px 16px;
-    border: 1px solid #d0cdc7;
-    border-radius: 6px;
-    background: #f5f5f4;
-    font-size: 0.85rem;
-    font-family: inherit;
-    cursor: pointer;
-    margin-right: 0.75rem;
-    transition: background 0.15s ease;
-  }
-
-  .field input[type="file"]::file-selector-button:hover {
-    background: #e8e6e2;
   }
 
   .field-row {
@@ -403,8 +354,8 @@ const corsPolicy = JSON.stringify(
     gap: 0.4rem;
     width: 100%;
     padding: 12px 20px;
-    background: #3573c6;
-    color: white;
+    background: var(--m-primary);
+    color: var(--m-primary-contrast);
     border: none;
     border-radius: 8px;
     font-size: 1rem;
@@ -415,7 +366,7 @@ const corsPolicy = JSON.stringify(
   }
 
   button#upload-btn:hover:not(:disabled) {
-    background: #2960ad;
+    background: var(--m-primary-hover);
   }
 
   button#upload-btn:disabled {
@@ -438,7 +389,7 @@ const corsPolicy = JSON.stringify(
   .progress-bar {
     flex: 1;
     height: 6px;
-    background: #f0efed;
+    background: var(--m-border);
     border-radius: 4px;
     overflow: hidden;
   }
@@ -446,14 +397,14 @@ const corsPolicy = JSON.stringify(
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: #3573c6;
+    background: var(--m-primary);
     border-radius: 4px;
     transition: width 0.3s ease;
   }
 
   #progress-text {
     font-size: 0.85rem;
-    color: #555555;
+    color: var(--m-text-muted);
     white-space: nowrap;
   }
 
@@ -466,25 +417,25 @@ const corsPolicy = JSON.stringify(
   }
 
   .status.success {
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    color: #065f46;
+    background: var(--site-success-soft);
+    border: 1px solid var(--site-success-line);
+    color: var(--m-success);
   }
 
   .status.error {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #991b1b;
+    background: var(--site-danger-soft);
+    border: 1px solid var(--site-danger-line);
+    color: var(--m-danger);
   }
 
   .cors-note {
     margin-top: 1.5rem;
     padding: 0.75rem 1rem;
-    background: #fff9e5;
-    border: 1px solid #f5d98e;
+    background: var(--site-warning-soft);
+    border: 1px solid var(--site-warning-line);
     border-radius: 8px;
     font-size: 0.8rem;
-    color: #7c5c0a;
+    color: var(--m-warning);
     line-height: 1.6;
   }
 

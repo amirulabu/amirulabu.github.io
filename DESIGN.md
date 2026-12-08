@@ -102,6 +102,8 @@ components:
 
 # Design System: random
 
+> **Note:** The site now uses [Mirul CSS](https://github.com/amirulabu/mirulcss) as its design system. Its default tokens control type, spacing, and color; only the `--site-*` aliases remain custom. This document records the original brand exploration that Mirul now replaces.
+
 ## 1. Overview
 
 **Creative North Star: "The Daylight Desk"**

@@ -1,0 +1,50 @@
+/* Brand aliases used by page styles. Values follow Mirul CSS defaults. */
+:root {
+  --site-accent-soft: var(--m-primary-soft);
+  --site-accent-tint: color-mix(
+    in oklch,
+    var(--m-primary) 18%,
+    var(--m-surface)
+  );
+  --site-accent-line: color-mix(
+    in oklch,
+    var(--m-primary) 30%,
+    var(--m-surface)
+  );
+  --site-accent-strong: color-mix(
+    in oklch,
+    var(--m-primary) 60%,
+    var(--m-surface)
+  );
+  --site-danger-soft: color-mix(
+    in oklch,
+    var(--m-danger) 10%,
+    var(--m-surface)
+  );
+  --site-danger-line: color-mix(
+    in oklch,
+    var(--m-danger) 35%,
+    var(--m-surface)
+  );
+  --site-success-soft: color-mix(
+    in oklch,
+    var(--m-success) 12%,
+    var(--m-surface)
+  );
+  --site-success-line: color-mix(
+    in oklch,
+    var(--m-success) 35%,
+    var(--m-surface)
+  );
+  --site-warning-soft: color-mix(
+    in oklch,
+    var(--m-warning) 14%,
+    var(--m-surface)
+  );
+  --site-warning-line: color-mix(
+    in oklch,
+    var(--m-warning) 40%,
+    var(--m-surface)
+  );
+  --site-brown: var(--m-text-muted);
+}

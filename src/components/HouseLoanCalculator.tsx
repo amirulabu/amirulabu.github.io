@@ -217,7 +217,7 @@ export function PriceToMonthlyCalc() {
         </div>
         <div
           class="result-row"
-          style="border-top: 1px solid #d6e2f2; padding-top: 0.5rem; font-style: italic;"
+          style="border-top: 1px solid var(--site-accent-line); padding-top: 0.5rem; font-style: italic;"
         >
           <span>Upfront cost</span>
           <span class="value">{formatRM(depositAmount + stampDuty)}</span>

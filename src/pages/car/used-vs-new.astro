@@ -14,7 +14,7 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
 
 <style is:global>
   .calc {
-    background: white;
+    background: var(--m-surface);
     border-radius: 8px;
     padding: 1.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -33,10 +33,10 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
   }
 
   .car-card {
-    background: #fafaf9;
+    background: var(--m-bg-subtle);
     border-radius: 8px;
     padding: 1rem;
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
   }
 
   .tenure-field {
@@ -44,14 +44,14 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
   }
 
   .advanced {
-    border-top: 1px solid #f0efed;
+    border-top: 1px solid var(--m-border);
     padding-top: 1rem;
   }
 
   .advanced summary {
     font-size: 0.85rem;
     font-weight: 600;
-    color: #3573c6;
+    color: var(--m-primary);
     cursor: pointer;
     min-height: 44px;
     display: flex;
@@ -60,7 +60,7 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
 
   .advanced-hint {
     font-size: 0.78rem;
-    color: #888888;
+    color: var(--m-text-muted);
     margin: 0.25rem 0 1rem;
   }
 
@@ -80,21 +80,21 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
   }
 
   .verdict.used {
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    color: #065f46;
+    background: var(--site-success-soft);
+    border: 1px solid var(--site-success-line);
+    color: var(--m-success);
   }
 
   .verdict.new {
-    background: #ebf2fa;
-    border: 1px solid #b8d4f0;
-    color: #1e4f8f;
+    background: var(--site-accent-soft);
+    border: 1px solid var(--site-accent-strong);
+    color: var(--m-primary-hover);
   }
 
   .verdict.tie {
-    background: #fafaf9;
-    border: 1px solid #e8e6e2;
-    color: #555555;
+    background: var(--m-bg-subtle);
+    border: 1px solid var(--m-border);
+    color: var(--m-text-muted);
   }
 
   .bar-chart {
@@ -112,13 +112,13 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
     width: 48px;
     font-size: 0.85rem;
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .bar-track {
     flex: 1;
     height: 28px;
-    background: #f0f0f0;
+    background: var(--m-bg-subtle);
     border-radius: 4px;
     overflow: hidden;
   }
@@ -130,31 +130,31 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
   }
 
   .bar-fill.car-a {
-    background: #3573c6;
+    background: var(--m-primary);
   }
 
   .bar-fill.car-b {
-    background: #059669;
+    background: var(--m-success);
   }
 
   .bar-value {
     width: 130px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--m-text);
     text-align: right;
     white-space: nowrap;
   }
 
   .bar-caption {
     font-size: 0.75rem;
-    color: #999999;
+    color: var(--m-text-muted);
     text-align: center;
     margin-top: 0.25rem;
   }
 
   .results-table {
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -164,11 +164,11 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
     grid-template-columns: 1fr 1fr 1fr;
     padding: 0.6rem 0.85rem;
     font-size: 0.72rem;
-    color: #999999;
+    color: var(--m-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    background: #fafaf9;
-    border-bottom: 1px solid #e8e6e2;
+    background: var(--m-bg-subtle);
+    border-bottom: 1px solid var(--m-border);
     font-weight: 600;
   }
 
@@ -188,17 +188,17 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
   }
 
   .results-row + .results-row {
-    border-top: 1px solid #f0efed;
+    border-top: 1px solid var(--m-border);
   }
 
   .results-row .period {
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .table-note {
     font-size: 0.75rem;
-    color: #999999;
+    color: var(--m-text-muted);
     margin-top: 0.5rem;
     margin-bottom: 0;
   }
@@ -210,12 +210,12 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
   .break-text {
     font-size: 0.85rem;
     line-height: 1.6;
-    color: #1a1a1a;
+    color: var(--m-text);
     margin-bottom: 1rem;
   }
 
   .threshold-table {
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -230,30 +230,30 @@ import UsedVsNewCalculator from "../../components/UsedVsNewCalculator";
   .threshold-row span:last-child {
     text-align: right;
     font-weight: 600;
-    color: #3573c6;
+    color: var(--m-primary);
   }
 
   .threshold-row + .threshold-row {
-    border-top: 1px solid #f0efed;
+    border-top: 1px solid var(--m-border);
   }
 
   .threshold-head {
-    background: #fafaf9;
+    background: var(--m-bg-subtle);
     font-size: 0.72rem;
-    color: #999999;
+    color: var(--m-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
     font-weight: 600;
   }
 
   .threshold-head span:last-child {
-    color: #999999;
+    color: var(--m-text-muted);
     font-weight: 600;
   }
 
   .note {
     font-size: 0.72rem;
-    color: #999999;
+    color: var(--m-text-muted);
     margin-top: 0.25rem;
     line-height: 1.6;
   }

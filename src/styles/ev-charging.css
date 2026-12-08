@@ -4,17 +4,17 @@
     width: 100%;
     box-sizing: border-box;
     padding: 10px 13px;
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 6px;
     font-size: 0.95rem;
     font-family: inherit;
-    background: white;
+    background: var(--m-surface);
     cursor: pointer;
   }
 
   .select-input:focus {
     outline: none;
-    border-color: #3573c6;
+    border-color: var(--m-primary);
     box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
   }
 
@@ -30,12 +30,12 @@
 
   .comparison-subtitle {
     font-size: 0.75rem;
-    color: #999999;
+    color: var(--m-text-muted);
     margin-bottom: 0.75rem;
   }
 
   .comparison-table {
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -50,28 +50,28 @@
   }
 
   .comparison-row + .comparison-row {
-    border-top: 1px solid #f0efed;
+    border-top: 1px solid var(--m-border);
   }
 
   .comparison-row.selected {
-    background: #ebf2fa;
+    background: var(--site-accent-soft);
   }
 
   .comparison-name {
-    color: #555555;
+    color: var(--m-text-muted);
   }
 
   .comparison-row.selected .comparison-name {
-    color: #1a1a1a;
+    color: var(--m-text);
     font-weight: 600;
   }
 
   .comparison-cost {
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .comparison-row.selected .comparison-cost {
-    color: #3573c6;
+    color: var(--m-primary);
   }
 }

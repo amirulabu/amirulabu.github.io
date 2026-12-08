@@ -11,20 +11,10 @@ import AgeCalculator from "../components/AgeCalculator";
 </ToolLayout>
 
 <style is:global>
-  .field input[type="number"] {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 1.1rem;
-    font-family: inherit;
-  }
-
   .save-section {
     margin-top: 1.5rem;
     padding-top: 1.25rem;
-    border-top: 1px solid #f0efed;
+    border-top: 1px solid var(--m-border);
   }
 
   .save-title {
@@ -38,25 +28,10 @@ import AgeCalculator from "../components/AgeCalculator";
     gap: 0.5rem;
   }
 
-  .name-input {
-    flex: 1;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    font-family: inherit;
-  }
-
-  .name-input:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
-  }
-
   .save-btn {
     padding: 12px 24px;
-    background: #3573c6;
-    color: white;
+    background: var(--m-primary);
+    color: var(--m-primary-contrast);
     border: none;
     border-radius: 8px;
     font-size: 0.9rem;
@@ -66,7 +41,7 @@ import AgeCalculator from "../components/AgeCalculator";
   }
 
   .save-btn:hover:not(:disabled) {
-    background: #2960ad;
+    background: var(--m-primary-hover);
   }
 
   .save-btn:disabled {
@@ -76,7 +51,7 @@ import AgeCalculator from "../components/AgeCalculator";
 
   .saved-list {
     margin-top: 1.5rem;
-    background: white;
+    background: var(--m-surface);
     border-radius: 8px;
     padding: 1.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -97,8 +72,8 @@ import AgeCalculator from "../components/AgeCalculator";
   .clear-btn {
     padding: 0.3rem 0.75rem;
     background: none;
-    color: #dc2626;
-    border: 1px solid #fca5a5;
+    color: var(--m-danger);
+    border: 1px solid var(--site-danger-line);
     border-radius: 6px;
     font-size: 0.75rem;
     font-family: inherit;
@@ -109,11 +84,11 @@ import AgeCalculator from "../components/AgeCalculator";
   }
 
   .clear-btn:hover {
-    background: #fef2f2;
+    background: var(--site-danger-soft);
   }
 
   .saved-table {
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -123,11 +98,11 @@ import AgeCalculator from "../components/AgeCalculator";
     grid-template-columns: 1fr 6rem 4rem 2rem;
     padding: 0.5rem 0.85rem;
     font-size: 0.72rem;
-    color: #999999;
+    color: var(--m-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    background: #fafaf9;
-    border-bottom: 1px solid #e8e6e2;
+    background: var(--m-bg-subtle);
+    border-bottom: 1px solid var(--m-border);
   }
 
   .saved-row {
@@ -139,27 +114,27 @@ import AgeCalculator from "../components/AgeCalculator";
   }
 
   .saved-row + .saved-row {
-    border-top: 1px solid #f0efed;
+    border-top: 1px solid var(--m-border);
   }
 
   .saved-name {
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .saved-year {
-    color: #555555;
+    color: var(--m-text-muted);
   }
 
   .saved-age {
     font-weight: 600;
-    color: #3573c6;
+    color: var(--m-primary);
   }
 
   .delete-btn {
     background: none;
     border: none;
-    color: #ccc;
+    color: var(--m-border);
     font-size: 1.1rem;
     cursor: pointer;
     padding: 0;
@@ -168,6 +143,6 @@ import AgeCalculator from "../components/AgeCalculator";
   }
 
   .delete-btn:hover {
-    color: #dc2626;
+    color: var(--m-danger);
   }
 </style>

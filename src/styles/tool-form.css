@@ -4,83 +4,49 @@
   padding: 0.5rem 0.75rem;
   border: none;
   background: transparent;
-  border-radius: 4px;
+  border-radius: calc(var(--m-border-radius) - 0.125rem);
   font-size: 0.9rem;
   font-family: inherit;
   cursor: pointer;
-  color: #555555;
+  color: var(--m-text-muted);
   transition:
     background 0.15s ease,
     color 0.15s ease;
 }
 
 .unit-toggle button.active {
-  background: white;
-  color: #1a1a1a;
+  background: var(--m-surface);
+  color: var(--m-text);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 2px var(--m-shadow-color);
 }
 
 @layer tool-form {
   .calc {
-    background: white;
-    border-radius: 8px;
-    padding: 1.5rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: var(--m-card-padding);
+    border: var(--m-border-width) solid var(--m-border);
+    border-radius: var(--m-border-radius-lg);
+    background: var(--m-surface);
+    box-shadow: var(--m-shadow);
   }
 
   .field {
-    margin-bottom: 1.25rem;
-  }
-
-  .field label {
-    display: block;
-    font-size: 0.85rem;
-    color: #555555;
-    margin-bottom: 0.4rem;
-  }
-
-  .field label strong {
-    color: #1a1a1a;
-  }
-
-  .field input[type="number"],
-  .field input[type="text"] {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 1rem;
-    font-family: inherit;
-  }
-
-  .field input[type="number"]:focus,
-  .field input[type="text"]:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
-  }
-
-  .field input[type="range"] {
-    width: 100%;
-    accent-color: #3573c6;
-    cursor: pointer;
+    margin-bottom: var(--m-spacing);
   }
 
   .range-labels {
     display: flex;
     justify-content: space-between;
-    font-size: 0.72rem;
-    color: #999999;
+    font-size: 0.75rem;
+    color: var(--m-text-muted);
     margin-top: 0.15rem;
   }
 
   .results {
-    background: #ebf2fa;
-    border: 1px solid #d6e2f2;
-    border-radius: 8px;
-    padding: 1rem;
+    background: var(--m-primary-soft);
+    border: var(--m-border-width) solid var(--site-accent-line);
+    border-radius: var(--m-border-radius);
+    padding: var(--m-spacing);
     margin-top: 0.5rem;
   }
 
@@ -89,12 +55,17 @@
     justify-content: space-between;
     align-items: center;
     padding: 0.5rem 0;
-    font-size: 0.85rem;
-    color: #555555;
+    font-size: 0.9rem;
+    color: var(--m-text-muted);
   }
 
   .result-row + .result-row {
-    border-top: 1px solid #d6e2f2;
+    border-top: 1px solid var(--site-accent-line);
+  }
+
+  .result-row .value {
+    font-weight: 600;
+    color: var(--m-text);
   }
 
   .result-row.monthly {
@@ -104,25 +75,25 @@
 
   .result-row.monthly span:first-child {
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .result-row.monthly .value {
     font-size: 1.3rem;
-    color: #3573c6;
+    color: var(--m-primary);
   }
 
   .note {
-    font-size: 0.72rem;
-    color: #999999;
-    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--m-text-muted);
+    margin-top: var(--m-spacing);
   }
 
   .calc-title {
     font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 1rem;
-    color: #1a1a1a;
+    margin-bottom: var(--m-spacing);
+    color: var(--m-text);
   }
 
   .deposit-inputs {
@@ -131,38 +102,22 @@
     gap: 0.5rem;
   }
 
-  .deposit-inputs input[type="range"] {
-    width: 100%;
-  }
-
   .deposit-inputs .deposit-amount {
     width: 100%;
-    box-sizing: border-box;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 1.1rem;
-    font-family: inherit;
-  }
-
-  .deposit-inputs .deposit-amount:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
   }
 
   .amort-chart-wrap {
-    margin-top: 1.5rem;
-    background: white;
-    border-radius: 8px;
+    margin-top: var(--m-block-spacing);
+    background: var(--m-surface);
+    border: var(--m-border-width) solid var(--m-border);
+    border-radius: var(--m-border-radius);
     padding: 1rem 1rem 0.75rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   }
 
   .amort-chart-title {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--m-text);
     margin-bottom: 0.5rem;
   }
 
@@ -178,8 +133,8 @@
     gap: 1.25rem;
     justify-content: center;
     margin-top: 0.5rem;
-    font-size: 0.78rem;
-    color: #555;
+    font-size: 0.8rem;
+    color: var(--m-text-muted);
   }
 
   .amort-legend-item {
@@ -202,15 +157,15 @@
   }
 
   .amort-legend-line.balance-line {
-    border-top: 2px dashed #2e7d32;
+    border-top: 2px dashed var(--m-success);
   }
 
   .amort-tooltip {
-    background: #1a1a1a;
-    color: #fff;
-    border-radius: 6px;
+    background: var(--m-tooltip-bg);
+    color: var(--m-tooltip-text);
+    border-radius: var(--m-border-radius);
     padding: 0.6rem 0.8rem;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     line-height: 1.5;
     margin-top: 0.5rem;
   }
@@ -218,7 +173,7 @@
   .amort-tooltip strong {
     display: block;
     margin-bottom: 0.25rem;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
   }
 
   .amort-tooltip-row {
@@ -229,7 +184,8 @@
 
   .amort-tooltip-row.total {
     margin-top: 0.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid
+      color-mix(in oklch, var(--m-tooltip-text) 25%, transparent);
     padding-top: 0.25rem;
     font-weight: 600;
   }

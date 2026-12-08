@@ -12,7 +12,7 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
 
 <style is:global>
   .calc {
-    background: white;
+    background: var(--m-surface);
     border-radius: 8px;
     padding: 1.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -23,47 +23,25 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
     margin-bottom: 0;
   }
 
-  .field select {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 1rem;
-    font-family: inherit;
-    background: white;
-    cursor: pointer;
-  }
-
-  .field select:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
-  }
-
-  .text-input {
-    font-size: 1rem !important;
-  }
-
   /* Instructions box */
   .calc.instructions {
-    background: #ebf2fa;
-    border: 1px solid #b8d4f0;
+    background: var(--site-accent-soft);
+    border: 1px solid var(--site-accent-strong);
     padding: 1rem 1.25rem;
     font-size: 0.85rem;
-    color: #1a1a1a;
+    color: var(--m-text);
     line-height: 1.6;
   }
 
   .calc.instructions strong {
-    color: #3573c6;
+    color: var(--m-primary);
   }
 
   /* Unit toggle */
   .unit-toggle {
     display: flex;
     gap: 0.25rem;
-    background: #f0f0f0;
+    background: var(--m-bg-subtle);
     border-radius: 6px;
     padding: 0.25rem;
   }
@@ -77,7 +55,7 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
     font-size: 0.9rem;
     font-family: inherit;
     cursor: pointer;
-    color: #555555;
+    color: var(--m-text-muted);
     transition: all 0.15s ease;
   }
 
@@ -96,15 +74,15 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
   }
 
   .car-card {
-    background: #fafaf9;
+    background: var(--m-bg-subtle);
     border-radius: 8px;
     padding: 1rem;
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
   }
 
   .converted {
     font-size: 0.78rem;
-    color: #888888;
+    color: var(--m-text-muted);
     margin-top: -0.5rem;
     margin-bottom: 0.5rem;
   }
@@ -112,7 +90,7 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
   /* Results */
   .fuel-price-display {
     font-size: 0.85rem;
-    color: #555555;
+    color: var(--m-text-muted);
     margin-bottom: 1rem;
   }
 
@@ -132,7 +110,7 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
     width: 80px;
     font-size: 0.85rem;
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--m-text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -141,7 +119,7 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
   .bar-track {
     flex: 1;
     height: 28px;
-    background: #f0f0f0;
+    background: var(--m-bg-subtle);
     border-radius: 4px;
     overflow: hidden;
   }
@@ -153,25 +131,25 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
   }
 
   .bar-fill.car-a {
-    background: #3573c6;
+    background: var(--m-primary);
   }
 
   .bar-fill.car-b {
-    background: #06b6d4;
+    background: var(--m-info);
   }
 
   .bar-value {
     width: 80px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--m-text);
     text-align: right;
     white-space: nowrap;
   }
 
   .bar-caption {
     font-size: 0.75rem;
-    color: #999999;
+    color: var(--m-text-muted);
     text-align: center;
     margin-top: 0.25rem;
   }
@@ -181,25 +159,25 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
+    background: var(--site-success-soft);
+    border: 1px solid var(--site-success-line);
     border-radius: 8px;
     padding: 1rem;
     margin-bottom: 1.5rem;
     font-size: 0.9rem;
-    color: #065f46;
+    color: var(--m-success);
   }
 
   .savings-icon {
     width: 1.5rem;
     height: 1.5rem;
     flex-shrink: 0;
-    color: #059669;
+    color: var(--m-success);
   }
 
   /* Results table */
   .results-table {
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -209,11 +187,11 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
     grid-template-columns: 1fr 1fr 1fr 1fr;
     padding: 0.6rem 0.85rem;
     font-size: 0.72rem;
-    color: #999999;
+    color: var(--m-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    background: #fafaf9;
-    border-bottom: 1px solid #e8e6e2;
+    background: var(--m-bg-subtle);
+    border-bottom: 1px solid var(--m-border);
     font-weight: 600;
   }
 
@@ -226,17 +204,17 @@ import EvComparisonCalculator from "../components/EvComparisonCalculator";
   }
 
   .results-row + .results-row {
-    border-top: 1px solid #f0efed;
+    border-top: 1px solid var(--m-border);
   }
 
   .results-row .period {
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .results-row .savings {
     font-weight: 600;
-    color: #059669;
+    color: var(--m-success);
   }
 
   @media (max-width: 600px) {

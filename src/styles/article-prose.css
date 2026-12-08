@@ -2,12 +2,12 @@
   .article-content {
     line-height: 1.7;
     font-size: 0.95rem;
-    color: #2a2a2a;
+    color: var(--m-text);
   }
 
   .article-content .lede {
     font-size: 1.05rem;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .article-content p {
@@ -20,7 +20,7 @@
     margin-top: 2rem;
     margin-bottom: 0.75rem;
     line-height: 1.3;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .article-content h3 {
@@ -29,7 +29,7 @@
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
     line-height: 1.3;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .article-content ul {
@@ -43,16 +43,16 @@
 
   .article-content .quick-take {
     font-size: 0.95rem;
-    color: #1a1a1a;
-    background: #f0f4f9;
-    border-left: 3px solid #3573c6;
+    color: var(--m-text);
+    background: var(--site-accent-soft);
+    border-left: 3px solid var(--m-primary);
     padding: 0.85rem 1rem;
     margin-bottom: 1.25rem;
     border-radius: 0 4px 4px 0;
   }
 
   .article-content .quick-take a {
-    color: #3573c6;
+    color: var(--m-primary);
     text-decoration: none;
     font-weight: 500;
   }
@@ -63,9 +63,9 @@
 
   .article-content .note {
     font-size: 0.85rem;
-    color: #666;
-    background: #f8f7f5;
-    border-left: 3px solid #3573c6;
+    color: var(--m-text-muted);
+    background: var(--m-bg-subtle);
+    border-left: 3px solid var(--m-primary);
     padding: 0.75rem 1rem;
     margin-bottom: 1.25rem;
     border-radius: 0 4px 4px 0;
@@ -86,30 +86,30 @@
   .article-content td {
     text-align: left;
     padding: 0.6rem 0.75rem;
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     vertical-align: top;
   }
 
   .article-content th {
-    background: #f5f4f1;
+    background: var(--m-bg-subtle);
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .article-content td {
-    color: #444;
+    color: var(--m-text-muted);
   }
 
   .article-content td:first-child {
     white-space: nowrap;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .article-content code {
-    background: #f5f4f1;
+    background: var(--m-bg-subtle);
     padding: 0.1rem 0.35rem;
     border-radius: 3px;
     font-size: 0.88em;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 }

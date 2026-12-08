@@ -20,16 +20,16 @@ import Timer from "../components/Timer";
   }
 
   .timer-card {
-    background: #ffffff;
-    border: 1px solid #e8e6e2;
-    border-radius: 12px;
-    padding: 1rem;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: var(--m-surface);
+    border: var(--m-border-width) solid var(--m-border);
+    border-radius: var(--m-border-radius-lg);
+    padding: var(--m-card-padding);
+    box-shadow: var(--m-shadow);
   }
 
   .timer-display {
-    background: #ebf2fa;
-    border: 1px solid rgba(53, 115, 198, 0.16);
+    background: var(--site-accent-soft);
+    border: var(--m-border-width) solid var(--site-accent-line);
     border-radius: 12px;
     padding: 1rem;
     margin-bottom: 1rem;
@@ -40,9 +40,9 @@ import Timer from "../components/Timer";
   }
 
   .timer-card.is-finished .timer-display {
-    background: #f6fbf0;
-    border-color: rgba(92, 143, 58, 0.22);
-    box-shadow: 0 0 0 1px rgba(92, 143, 58, 0.08);
+    background: var(--site-success-soft);
+    border-color: var(--site-success-line);
+    box-shadow: none;
   }
 
   .timer-display-top {
@@ -58,7 +58,7 @@ import Timer from "../components/Timer";
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #555555;
+    color: var(--m-text-muted);
   }
 
   .timer-badge {
@@ -76,28 +76,28 @@ import Timer from "../components/Timer";
 
   .timer-badge-idle,
   .timer-badge-paused {
-    background: #ffffff;
-    border-color: #d6e2f2;
-    color: #3573c6;
+    background: var(--m-surface);
+    border-color: var(--site-accent-line);
+    color: var(--m-primary);
   }
 
   .timer-badge-running {
-    background: #3573c6;
-    border-color: #3573c6;
-    color: #ffffff;
+    background: var(--m-primary);
+    border-color: var(--m-primary);
+    color: var(--m-primary-contrast);
   }
 
   .timer-badge-finished {
-    background: #f6fbf0;
-    border-color: #b8d7a3;
-    color: #3f6f20;
+    background: var(--site-success-soft);
+    border-color: var(--site-success-line);
+    color: var(--m-success);
   }
 
   .timer-time {
     font-size: clamp(3rem, 16vw, 5.5rem);
     line-height: 0.95;
     font-weight: 700;
-    color: #1a1a1a;
+    color: var(--m-text);
     letter-spacing: -0.04em;
     text-align: center;
     font-variant-numeric: tabular-nums;
@@ -106,7 +106,7 @@ import Timer from "../components/Timer";
 
   .timer-helper {
     font-size: 0.9rem;
-    color: #555555;
+    color: var(--m-text-muted);
     text-align: center;
   }
 
@@ -125,7 +125,7 @@ import Timer from "../components/Timer";
   .timer-section-head h2 {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .timer-presets {
@@ -135,12 +135,12 @@ import Timer from "../components/Timer";
   }
 
   .timer-chip {
-    min-height: 46px;
+    min-height: var(--m-control-height);
     padding: 0.75rem 0.9rem;
-    border: 1px solid #e8e6e2;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #555555;
+    border: var(--m-border-width) solid var(--m-border);
+    border-radius: var(--m-border-radius);
+    background: var(--m-surface);
+    color: var(--m-text-muted);
     font-size: 0.95rem;
     font-family: inherit;
     font-weight: 500;
@@ -152,14 +152,14 @@ import Timer from "../components/Timer";
   }
 
   .timer-chip:hover {
-    border-color: #d0cdc7;
-    color: #1a1a1a;
+    border-color: var(--m-border-strong);
+    color: var(--m-text);
   }
 
   .timer-chip.active {
-    background: #ebf2fa;
-    border-color: #3573c6;
-    color: #3573c6;
+    background: var(--site-accent-soft);
+    border-color: var(--m-primary);
+    color: var(--m-primary);
   }
 
   .timer-input-grid {
@@ -176,29 +176,8 @@ import Timer from "../components/Timer";
 
   .timer-field span {
     font-size: 0.85rem;
-    color: #555555;
+    color: var(--m-text-muted);
     font-weight: 600;
-  }
-
-  .timer-field input {
-    width: 100%;
-    min-height: 48px;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #1a1a1a;
-    font-size: 1.15rem;
-    font-family: inherit;
-    transition:
-      border-color 0.15s ease,
-      box-shadow 0.15s ease;
-  }
-
-  .timer-field input:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
   }
 
   .timer-actions {
@@ -232,28 +211,28 @@ import Timer from "../components/Timer";
   .timer-button:focus-visible,
   .timer-chip:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
+    box-shadow: 0 0 0 2px var(--m-focus-ring);
   }
 
   .timer-button-primary {
-    background: #3573c6;
-    border-color: #3573c6;
-    color: #ffffff;
+    background: var(--m-primary);
+    border-color: var(--m-primary);
+    color: var(--m-primary-contrast);
   }
 
   .timer-button-primary:hover:not(:disabled) {
-    background: #2960ad;
-    border-color: #2960ad;
+    background: var(--m-primary-hover);
+    border-color: var(--m-primary-hover);
   }
 
   .timer-button-secondary {
-    background: #ffffff;
-    border-color: #3573c6;
-    color: #3573c6;
+    background: var(--m-surface);
+    border-color: var(--m-primary);
+    color: var(--m-primary);
   }
 
   .timer-button-secondary:hover {
-    background: #ebf2fa;
+    background: var(--site-accent-soft);
   }
 
   .timer-button:disabled {
@@ -268,7 +247,7 @@ import Timer from "../components/Timer";
   .timer-footnote {
     margin-top: 1rem;
     font-size: 0.82rem;
-    color: #888888;
+    color: var(--m-text-muted);
     text-align: center;
   }
 

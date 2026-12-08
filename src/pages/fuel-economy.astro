@@ -15,11 +15,11 @@ import FuelEconomyConverter from "../components/FuelEconomyConverter";
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    --accent: #3573c6;
+    --accent: var(--m-primary);
   }
 
   .calc {
-    background: white;
+    background: var(--m-surface);
     border-radius: 10px;
     padding: 1.25rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -33,17 +33,11 @@ import FuelEconomyConverter from "../components/FuelEconomyConverter";
     transition: opacity 0.15s ease;
   }
 
-  .field label {
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    margin-bottom: 0.35rem;
-    font-size: 0.85rem;
-  }
-
   .unit-desc {
-    color: #888888;
-    font-size: 0.75rem;
+    display: block;
+    color: var(--m-text-muted);
+    font-size: 0.8rem;
+    font-weight: 400;
   }
 
   .input-wrap {
@@ -52,49 +46,11 @@ import FuelEconomyConverter from "../components/FuelEconomyConverter";
     align-items: center;
   }
 
-  .input-wrap input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 4rem 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 1.1rem;
-    font-family: inherit;
-    background: #fafaf9;
-    transition:
-      border-color 0.15s ease,
-      background 0.15s ease,
-      box-shadow 0.15s ease;
-  }
-
-  .field.active input {
-    background: white;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
-  }
-
-  .input-wrap input:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
-    background: white;
-  }
-
-  /* Hide number input spinners */
-  .input-wrap input[type="number"]::-webkit-inner-spin-button,
-  .input-wrap input[type="number"]::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-  }
-  .input-wrap input[type="number"] {
-    -moz-appearance: textfield;
-  }
-
   .unit-suffix {
     position: absolute;
     right: 12px;
     font-size: 0.8rem;
-    color: #888888;
+    color: var(--m-text-muted);
     font-weight: 500;
     pointer-events: none;
   }
@@ -102,7 +58,7 @@ import FuelEconomyConverter from "../components/FuelEconomyConverter";
   .derived-indicator {
     position: absolute;
     left: -1.2rem;
-    color: #3573c6;
+    color: var(--m-primary);
     font-size: 0.7rem;
     opacity: 0.6;
     pointer-events: none;
@@ -110,7 +66,7 @@ import FuelEconomyConverter from "../components/FuelEconomyConverter";
 
   /* Examples */
   .examples-section {
-    background: white;
+    background: var(--m-surface);
     border-radius: 10px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     overflow: hidden;
@@ -120,7 +76,7 @@ import FuelEconomyConverter from "../components/FuelEconomyConverter";
     padding: 0.75rem 1.25rem;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #555555;
+    color: var(--m-text-muted);
     cursor: pointer;
     user-select: none;
     list-style: none;
@@ -133,7 +89,7 @@ import FuelEconomyConverter from "../components/FuelEconomyConverter";
   .examples-summary::before {
     content: "▶ ";
     font-size: 0.65rem;
-    color: #3573c6;
+    color: var(--m-primary);
     transition: transform 0.15s ease;
     display: inline-block;
     margin-right: 0.25rem;
@@ -156,9 +112,9 @@ import FuelEconomyConverter from "../components/FuelEconomyConverter";
     align-items: center;
     gap: 0.15rem;
     padding: 0.5rem 1rem;
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 8px;
-    background: #fafaf9;
+    background: var(--m-bg-subtle);
     cursor: pointer;
     font-family: inherit;
     transition:
@@ -168,17 +124,17 @@ import FuelEconomyConverter from "../components/FuelEconomyConverter";
   }
 
   .example-chip:hover {
-    background: #ebf2fa;
-    border-color: #d6e2f2;
+    background: var(--site-accent-soft);
+    border-color: var(--site-accent-line);
   }
 
   .example-chip:active {
-    background: #dae8f5;
+    background: var(--site-accent-tint);
   }
 
   .ex-label {
     font-size: 0.75rem;
-    color: #555555;
+    color: var(--m-text-muted);
   }
 
   .ex-value {
@@ -204,27 +160,27 @@ import FuelEconomyConverter from "../components/FuelEconomyConverter";
   }
 
   .eco-tag.thirsty {
-    background: #fef2f2;
-    border: 1px solid #fca5a5;
-    color: #991b1b;
+    background: var(--site-danger-soft);
+    border: 1px solid var(--site-danger-line);
+    color: var(--m-danger);
   }
 
   .eco-tag.moderate {
-    background: #fff7ed;
-    border: 1px solid #fdba74;
-    color: #9a3412;
+    background: var(--site-warning-soft);
+    border: 1px solid var(--site-warning-line);
+    color: var(--m-warning);
   }
 
   .eco-tag.efficient {
-    background: #f0fdf4;
-    border: 1px solid #86efac;
-    color: #166534;
+    background: var(--site-success-soft);
+    border: 1px solid var(--site-success-line);
+    color: var(--m-success);
   }
 
   .eco-tag.very-efficient {
-    background: #ebf2fa;
-    border: 1px solid #93c5fd;
-    color: #1e40af;
+    background: var(--site-accent-soft);
+    border: 1px solid var(--m-info);
+    color: var(--m-info);
   }
 
   .eco-label {

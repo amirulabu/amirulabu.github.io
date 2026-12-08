@@ -11,29 +11,11 @@ import DateCalculator from "../components/DateCalculator";
 </ToolLayout>
 
 <style is:global>
-  .field input[type="date"],
-  .field input[type="number"] {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 1.1rem;
-    font-family: inherit;
-  }
-
-  .field input[type="date"]:focus,
-  .field input[type="number"]:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
-  }
-
   .mode-toggle {
     display: flex;
     gap: 0;
     margin-bottom: 1.25rem;
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 6px;
     overflow: hidden;
   }
@@ -42,27 +24,27 @@ import DateCalculator from "../components/DateCalculator";
     flex: 1;
     padding: 0.6rem;
     border: none;
-    background: white;
+    background: var(--m-surface);
     font-size: 0.9rem;
     font-family: inherit;
     cursor: pointer;
     transition:
       background 0.15s ease,
       color 0.15s ease;
-    color: #555555;
+    color: var(--m-text-muted);
   }
 
   .mode-btn + .mode-btn {
-    border-left: 1px solid #e8e6e2;
+    border-left: 1px solid var(--m-border);
   }
 
   .mode-btn.active {
-    background: #3573c6;
-    color: white;
+    background: var(--m-primary);
+    color: var(--m-primary-contrast);
   }
 
   .mode-btn:hover:not(.active) {
-    background: #ebf2fa;
+    background: var(--site-accent-soft);
   }
 
   .duration-fields {
@@ -72,32 +54,9 @@ import DateCalculator from "../components/DateCalculator";
     margin-bottom: 1.25rem;
   }
 
-  .duration-field label {
-    display: block;
-    font-size: 0.8rem;
-    color: #555555;
-    margin-bottom: 0.3rem;
-  }
-
-  .duration-field input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 1.1rem;
-    font-family: inherit;
-  }
-
-  .duration-field input:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
-  }
-
   .result-row.monthly .value {
     font-size: 1.1rem;
-    color: #3573c6;
+    color: var(--m-primary);
     text-align: right;
   }
 </style>

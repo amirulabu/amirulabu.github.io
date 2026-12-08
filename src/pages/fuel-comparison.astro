@@ -12,7 +12,7 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
 
 <style is:global>
   .calc {
-    background: white;
+    background: var(--m-surface);
     border-radius: 8px;
     padding: 1.5rem;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -21,10 +21,6 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
 
   .field:last-child {
     margin-bottom: 0;
-  }
-
-  .text-input {
-    font-size: 1rem !important;
   }
 
   /* Fuel presets */
@@ -38,9 +34,10 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
     flex: 1;
     min-width: 120px;
     padding: 0.6rem 0.75rem;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    background: white;
+    border: 1px solid var(--m-border);
+    border-radius: var(--m-border-radius);
+    background: var(--m-surface);
+    color: var(--m-text);
     font-size: 0.85rem;
     font-family: inherit;
     cursor: pointer;
@@ -52,51 +49,28 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
   }
 
   .preset-btn:hover {
-    border-color: #3573c6;
+    border-color: var(--m-primary);
   }
 
   .preset-btn.active {
-    border-color: #3573c6;
-    background: #ebf2fa;
-    color: #3573c6;
+    border-color: var(--m-primary);
+    background: var(--site-accent-soft);
+    color: var(--m-primary);
     font-weight: 600;
   }
 
   .preset-price {
     font-size: 0.75rem;
-    color: #888888;
+    color: var(--m-text-muted);
     font-weight: 400;
   }
 
   .preset-btn.active .preset-price {
-    color: #3573c6;
+    color: var(--m-primary);
   }
 
   .custom-fuel-row {
     margin-top: 0.75rem;
-  }
-
-  .custom-fuel-row label {
-    display: block;
-    font-size: 0.85rem;
-    color: #555555;
-    margin-bottom: 0.4rem;
-  }
-
-  .custom-fuel-row input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px 13px;
-    border: 1px solid #e8e6e2;
-    border-radius: 6px;
-    font-size: 1rem;
-    font-family: inherit;
-  }
-
-  .custom-fuel-row input:focus {
-    outline: none;
-    border-color: #3573c6;
-    box-shadow: 0 0 0 2px rgba(53, 115, 198, 0.18);
   }
 
   /* Distance grid */
@@ -110,7 +84,7 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
   .unit-toggle {
     display: flex;
     gap: 0.25rem;
-    background: #f0f0f0;
+    background: var(--m-bg-subtle);
     border-radius: 6px;
     padding: 0.25rem;
   }
@@ -124,7 +98,7 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
     font-size: 0.9rem;
     font-family: inherit;
     cursor: pointer;
-    color: #555555;
+    color: var(--m-text-muted);
     transition: all 0.15s ease;
   }
 
@@ -136,15 +110,15 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
   }
 
   .car-card {
-    background: #fafaf9;
+    background: var(--m-bg-subtle);
     border-radius: 8px;
     padding: 1rem;
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
   }
 
   .converted {
     font-size: 0.78rem;
-    color: #888888;
+    color: var(--m-text-muted);
     margin-top: -0.5rem;
     margin-bottom: 0.5rem;
   }
@@ -152,7 +126,7 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
   /* Results */
   .fuel-price-display {
     font-size: 0.85rem;
-    color: #555555;
+    color: var(--m-text-muted);
     margin-bottom: 1rem;
   }
 
@@ -172,7 +146,7 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
     width: 80px;
     font-size: 0.85rem;
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--m-text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -181,7 +155,7 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
   .bar-track {
     flex: 1;
     height: 28px;
-    background: #f0f0f0;
+    background: var(--m-bg-subtle);
     border-radius: 4px;
     overflow: hidden;
   }
@@ -193,25 +167,25 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
   }
 
   .bar-fill.car-a {
-    background: #3573c6;
+    background: var(--m-primary);
   }
 
   .bar-fill.car-b {
-    background: #06b6d4;
+    background: var(--m-info);
   }
 
   .bar-value {
     width: 80px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--m-text);
     text-align: right;
     white-space: nowrap;
   }
 
   .bar-caption {
     font-size: 0.75rem;
-    color: #999999;
+    color: var(--m-text-muted);
     text-align: center;
     margin-top: 0.25rem;
   }
@@ -221,25 +195,25 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
+    background: var(--site-success-soft);
+    border: 1px solid var(--site-success-line);
     border-radius: 8px;
     padding: 1rem;
     margin-bottom: 1.5rem;
     font-size: 0.9rem;
-    color: #065f46;
+    color: var(--m-success);
   }
 
   .savings-icon {
     width: 1.5rem;
     height: 1.5rem;
     flex-shrink: 0;
-    color: #059669;
+    color: var(--m-success);
   }
 
   /* Results table */
   .results-table {
-    border: 1px solid #e8e6e2;
+    border: 1px solid var(--m-border);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -249,11 +223,11 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
     grid-template-columns: 1fr 1fr 1fr 1fr;
     padding: 0.6rem 0.85rem;
     font-size: 0.72rem;
-    color: #999999;
+    color: var(--m-text-muted);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    background: #fafaf9;
-    border-bottom: 1px solid #e8e6e2;
+    background: var(--m-bg-subtle);
+    border-bottom: 1px solid var(--m-border);
     font-weight: 600;
   }
 
@@ -266,17 +240,17 @@ import FuelComparisonCalculator from "../components/FuelComparisonCalculator";
   }
 
   .results-row + .results-row {
-    border-top: 1px solid #f0efed;
+    border-top: 1px solid var(--m-border);
   }
 
   .results-row .period {
     font-weight: 500;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .results-row .savings {
     font-weight: 600;
-    color: #059669;
+    color: var(--m-success);
   }
 
   @media (max-width: 600px) {

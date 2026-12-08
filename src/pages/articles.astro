@@ -104,8 +104,8 @@ import ToolLayout from "../layouts/ToolLayout.astro";
     flex-direction: column;
     gap: 0.25rem;
     padding: 1rem;
-    background: #fff;
-    border: 1px solid #e8e6e2;
+    background: var(--m-surface);
+    border: 1px solid var(--m-border);
     border-radius: 8px;
     text-decoration: none;
     color: inherit;
@@ -116,14 +116,14 @@ import ToolLayout from "../layouts/ToolLayout.astro";
   }
 
   .article-link:hover {
-    border-color: #d0cdc7;
+    border-color: var(--m-border-strong);
     box-shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
     transform: translateY(-1px);
   }
 
   .article-date {
     font-size: 0.75rem;
-    color: #8b6d4f;
+    color: var(--site-brown);
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
@@ -132,12 +132,12 @@ import ToolLayout from "../layouts/ToolLayout.astro";
     font-size: 1rem;
     font-weight: 500;
     line-height: 1.4;
-    color: #1a1a1a;
+    color: var(--m-text);
   }
 
   .article-desc {
     font-size: 0.82rem;
-    color: #888;
+    color: var(--m-text-muted);
     line-height: 1.5;
   }
 </style>

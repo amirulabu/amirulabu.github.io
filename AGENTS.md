@@ -16,6 +16,7 @@ Please do this:
 - **Shared CSS**: `src/styles/tool-form.css` (tool-form classes) and `src/styles/article-prose.css`. Imported by the layouts; do not copy these rules into pages.
 - **Loan maths**: `src/lib/loan.ts` owns flat-rate and reducing-balance quotes, inversions, schedules and chart series. Tests: `npm test`.
 - **Shared components**: `src/shared/Header.astro`, `src/shared/Footer.astro`, `src/shared/Head.astro` are used by all pages.
+- **Mirul CSS** is the base stylesheet and design system: vendored at `public/css/mirul.min.css` with `public/js/mirul.js` for theme/reading toggles. `src/styles/site.css` only holds `--site-*` aliases; Mirul's default tokens (`--m-*`) drive type, spacing, and color. `Head.astro` loads it on every page. Use `var(--m-*)` / `var(--site-*)` tokens instead of hardcoded colors, and prefer Mirul's `.container`, `.grid`, `.card`, and form styling over custom duplicates.
 - **Design system**: colors, typography, spacing, and component specs are in `DESIGN.md`. The single accent color is Dependable Blue (`#3573C6`). Never use indigo (`#4F46E5`) or violet (`#7C3AED`).
 
 ## Car Sales Advisor (`/sa`)
