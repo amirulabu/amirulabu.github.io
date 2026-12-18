@@ -1,0 +1,144 @@
+---
+import ToolLayout from "../layouts/ToolLayout.astro";
+import MermaidConverter from "../components/MermaidConverter";
+---
+
+<ToolLayout
+  title="Mermaid to SVG, PNG & PDF"
+  subtitle="Render Mermaid diagrams locally, then download them as SVG, PNG, or PDF"
+  description="Convert Mermaid diagram syntax to SVG, PNG, or PDF in your browser. Nothing is uploaded."
+  maxWidth="64rem"
+>
+  <MermaidConverter client:visible />
+</ToolLayout>
+
+<style is:global>
+  .mermaid-tool {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-block: 1.5rem;
+  }
+
+  @media (min-width: 58rem) {
+    .mermaid-tool {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: start;
+    }
+  }
+
+  .mermaid-tool .editor,
+  .mermaid-tool .result {
+    background: var(--m-surface);
+    border: var(--m-border-width) solid var(--m-border);
+    border-radius: var(--m-border-radius-lg);
+    padding: var(--m-card-padding);
+    box-shadow: var(--m-shadow);
+  }
+
+  .mermaid-tool .examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .mermaid-tool .examples-label {
+    font-size: 0.8rem;
+    color: var(--m-text-muted);
+  }
+
+  .mermaid-tool .chip {
+    width: auto;
+    margin: 0;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.8rem;
+    border-radius: 999px;
+    border: var(--m-border-width) solid var(--m-border);
+    background: var(--m-bg-subtle);
+    color: var(--m-text);
+    cursor: pointer;
+  }
+
+  .mermaid-tool .chip:hover {
+    border-color: var(--site-accent-line);
+    background: var(--site-accent-soft);
+  }
+
+  .mermaid-tool textarea {
+    width: 100%;
+    min-height: 16rem;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    tab-size: 2;
+  }
+
+  .mermaid-tool .actions,
+  .mermaid-tool .exports {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .mermaid-tool .actions button,
+  .mermaid-tool .exports button {
+    width: auto;
+    margin: 0;
+  }
+
+  .mermaid-tool .exports button {
+    flex: 1 1 8rem;
+  }
+
+  .mermaid-tool .error {
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: var(--m-border-radius);
+    background: var(--site-danger-soft);
+    border: 1px solid var(--site-danger-line);
+    color: var(--m-danger);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .mermaid-tool .preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 18rem;
+    padding: 1rem;
+    border-radius: var(--m-border-radius);
+    background: #ffffff;
+    border: 1px solid var(--m-border);
+    overflow: auto;
+  }
+
+  .mermaid-tool .diagram {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .mermaid-tool .diagram svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .mermaid-tool .placeholder {
+    margin: 0;
+    color: var(--m-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .mermaid-tool .note {
+    margin: 0.75rem 0 0;
+    font-size: 0.8rem;
+    color: var(--m-text-muted);
+  }
+</style>

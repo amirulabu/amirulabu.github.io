@@ -143,6 +143,13 @@ export const toolCategories: ToolCategory[] = [
         icon: `<path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20M8 8h8M8 16h8"/>`,
       },
       {
+        title: "Mermaid to SVG, PNG & PDF",
+        href: "/mermaid/",
+        description:
+          "Render Mermaid diagrams locally in your browser and download them as SVG, PNG, or PDF.",
+        icon: `<rect x="2" y="3" width="8" height="6" rx="1"></rect><rect x="14" y="3" width="8" height="6" rx="1"></rect><rect x="8" y="15" width="8" height="6" rx="1"></rect><path d="M6 9v2a2 2 0 0 0 2 2h2m6-4v2a2 2 0 0 1-2 2h-2"></path>`,
+      },
+      {
         title: "Tmux Cheatsheet",
         href: "/tmux/",
         description:

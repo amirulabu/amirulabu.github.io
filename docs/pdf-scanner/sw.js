@@ -1,6 +1,6 @@
 const prefix = "pdf-scanner-";
-const name = prefix + "f37438f8afdd8935";
-const assets = ["/pdf-scanner/","/css/mirul.min.css","/js/mirul.js","/favicon.svg","/pdf-scanner/192.png","/pdf-scanner/512.png","/pdf-scanner/manifest.webmanifest","/_astro/Scanner.CmgsXBY5.js","/_astro/client.D1litgKZ.js","/_astro/es.BO84glSI.js","/_astro/hooks.Dz9CMawW.js","/_astro/jsxRuntime.HNOs_QXv.js","/_astro/pdf.B6WRkujM.js","/_astro/pdf.worker.min.DNdqkcCX.js","/_astro/preact.dwOctywI.js","/_astro/preload-helper.C_TS3VOc.js","/_astro/signals.module.DLPHaHh0.js","/_astro/pdf.worker.min.CIqJB0yW.mjs"];
+const name = prefix + "55c4b96b23d78c52";
+const assets = ["/pdf-scanner/","/css/mirul.min.css","/js/mirul.js","/favicon.svg","/pdf-scanner/192.png","/pdf-scanner/512.png","/pdf-scanner/manifest.webmanifest","/_astro/Scanner.BUWProHk.js","/_astro/client.D1litgKZ.js","/_astro/es.DOSni0rc.js","/_astro/hooks.Dz9CMawW.js","/_astro/jsxRuntime.HNOs_QXv.js","/_astro/pdf.B6WRkujM.js","/_astro/pdf.worker.min.DNdqkcCX.js","/_astro/preact.dwOctywI.js","/_astro/preload-helper.C_TS3VOc.js","/_astro/rolldown-runtime.BLXQ4ufn.js","/_astro/signals.module.DLPHaHh0.js","/_astro/pdf.worker.min.CIqJB0yW.mjs"];
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
