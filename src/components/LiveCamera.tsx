@@ -3,9 +3,11 @@ export function LiveCamera({
   tr,
   close,
   capture,
+  side,
 }: {
   tr: (key: string) => string;
   close: () => void;
+  side?: string;
   capture: (file: File) => void;
 }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -83,6 +85,7 @@ export function LiveCamera({
   }
   return (
     <dialog ref={dialog} aria-label={tr("Take photo")} onCancel={close}>
+      {side && <strong>{side}</strong>}
       {error ? (
         <p role="alert">{tr(error)}</p>
       ) : (

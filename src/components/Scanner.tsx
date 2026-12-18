@@ -551,6 +551,44 @@ export default function Scanner() {
   const [sort, order] = useState("Newest");
   const [auto, toggle] = useState(true);
   const [undo, remember] = useState<Scan[]>([]);
+  const [ic, setIC] = useState(false);
+  const [proof, showProof] = useState("");
+  const side = useRef(0);
+  const other = useRef({
+    pages: [] as Scan[],
+    paper: "MyKad",
+    stamp: "",
+    name: "MyKad",
+  });
+  function switchMode() {
+    const draft = other.current;
+    other.current = { pages, paper, stamp, name };
+    setPages(draft.pages);
+    select(draft.paper);
+    stampText(draft.stamp);
+    rename(draft.name);
+    remember([]);
+    report("");
+    setIC(!ic);
+  }
+  function startSide(index: number, useCamera: boolean) {
+    side.current = index;
+    if (useCamera) openCamera(true);
+    else files.current?.click();
+  }
+  async function previewCard() {
+    status("Creating PDF…");
+    report("");
+    try {
+      const blob = await build(1);
+      const [page] = await importPdf(new File([blob], "preview.pdf"));
+      showProof(page.src);
+    } catch {
+      report("Couldn’t create preview. Check the stamp and try again.");
+    } finally {
+      status("");
+    }
+  }
   function update(next: Scan[]) {
     remember(pages);
     setPages(next);
@@ -573,6 +611,14 @@ export default function Scanner() {
     for (const file of selected) {
       try {
         if (
+          ic &&
+          (file.type === "application/pdf" ||
+            file.name.toLowerCase().endsWith(".pdf"))
+        ) {
+          report("Choose an image of one side of your IC.");
+          continue;
+        }
+        if (
           file.name.toLowerCase().endsWith(".pdf") ||
           file.type === "application/pdf"
         )
@@ -588,7 +634,13 @@ export default function Scanner() {
         );
       }
     }
-    if (added.length) update([...pages, ...added]);
+    if (added.length) {
+      if (ic) {
+        const next = pages.slice();
+        next[side.current] = added[0];
+        update(next);
+      } else update([...pages, ...added]);
+    }
     status("");
   }
   function pick(input: HTMLInputElement) {
@@ -726,9 +778,40 @@ export default function Scanner() {
           </select>
           <Install tr={tr} />
         </div>
+        <div class="actions mode" role="group" aria-label={tr("Scan mode")}>
+          <button
+            class={ic ? "outline" : ""}
+            aria-pressed={!ic}
+            disabled={disabled}
+            onClick={() => ic && switchMode()}
+          >
+            {tr("Documents")}
+          </button>
+          <button
+            class={!ic ? "outline" : ""}
+            aria-pressed={ic}
+            disabled={disabled}
+            onClick={() => !ic && switchMode()}
+          >
+            {tr("IC mode")}
+          </button>
+        </div>
+        {ic && (
+          <p role="status">
+            {tr(
+              [
+                "Start with the front of your IC.",
+                "Now add the back of your IC.",
+                "Both sides are ready. Check the crops before downloading.",
+              ][pages.length],
+            )}{" "}
+            {tr("Keep the card horizontal and fill the frame.")}
+          </p>
+        )}
         {camera && (
           <LiveCamera
             tr={tr}
+            side={ic ? tr(side.current ? "Back" : "Front") : undefined}
             close={() => openCamera(false)}
             capture={(file) => add([file])}
           />
@@ -737,22 +820,29 @@ export default function Scanner() {
           hidden
           ref={files}
           type="file"
-          accept="image/*,application/pdf"
-          multiple
+          accept={ic ? "image/*" : "image/*,application/pdf"}
+          multiple={!ic}
           onChange={(e) => pick(e.currentTarget)}
         />
-        <div class="actions capture">
-          <button disabled={disabled} onClick={() => openCamera(true)}>
-            {tr("Take photo")}
-          </button>
-          <button
-            class="outline"
-            disabled={disabled}
-            onClick={() => files.current?.click()}
-          >
-            {tr("Choose images or PDFs")}
-          </button>
-        </div>
+        {(!ic || pages.length < 2) && (
+          <div class="actions capture">
+            <button
+              disabled={disabled}
+              onClick={() => startSide(pages.length, true)}
+            >
+              {ic
+                ? tr(pages.length ? "Scan back" : "Scan front")
+                : tr("Take photo")}
+            </button>
+            <button
+              class="outline"
+              disabled={disabled}
+              onClick={() => startSide(pages.length, false)}
+            >
+              {tr(ic ? "Choose image" : "Choose images or PDFs")}
+            </button>
+          </div>
+        )}
         <label>
           <input
             type="checkbox"
@@ -761,11 +851,13 @@ export default function Scanner() {
           />{" "}
           {tr("Automatically straighten new photos")}
         </label>
-        <small>
-          {tr(
-            "PDFs are imported as images. Text selection, links and digital signatures won’t carry over.",
-          )}
-        </small>
+        {!ic && (
+          <small>
+            {tr(
+              "PDFs are imported as images. Text selection, links and digital signatures won’t carry over.",
+            )}
+          </small>
+        )}
         <div class="actions">
           {!!undo.length && (
             <button
@@ -805,8 +897,26 @@ export default function Scanner() {
               <img src={page.src} alt={tr("Scan") + " " + (i + 1)} />
               <div class="controls">
                 <strong>
-                  {tr("Page")} {i + 1}
+                  {ic ? tr(i ? "Back" : "Front") : tr("Page") + " " + (i + 1)}
                 </strong>
+                {ic && (
+                  <div class="actions">
+                    <button
+                      disabled={disabled}
+                      class="outline"
+                      onClick={() => startSide(i, true)}
+                    >
+                      {tr("Retake")}
+                    </button>
+                    <button
+                      disabled={disabled}
+                      class="outline"
+                      onClick={() => startSide(i, false)}
+                    >
+                      {tr("Replace image")}
+                    </button>
+                  </div>
+                )}
                 {page.auto && <small> · {tr("Auto-cropped")}</small>}
                 <div class="actions">
                   <button
@@ -831,12 +941,22 @@ export default function Scanner() {
                   <button
                     class="secondary outline"
                     disabled={disabled}
+                    hidden={ic && i === 0 && pages.length === 2}
                     onClick={() => update(pages.filter((_, j) => i !== j))}
                   >
                     {tr("Remove")}
                   </button>
                 </div>
-                {pages.length > 1 && (
+                {ic && i === 0 && pages.length === 2 && (
+                  <button
+                    class="outline"
+                    disabled={disabled}
+                    onClick={() => move(0, 1)}
+                  >
+                    {tr("Swap sides")}
+                  </button>
+                )}
+                {!ic && pages.length > 1 && (
                   <div class="actions">
                     <button
                       class="outline"
@@ -869,19 +989,22 @@ export default function Scanner() {
             </label>
             <div class="grid">
               <label>
-                {tr("Paper size")}
+                {tr(ic ? "IC size" : "Paper size")}
                 <select
                   value={paper}
                   onChange={(e) => select(e.currentTarget.value)}
                 >
-                  {[
-                    "A4",
-                    "Letter",
-                    "Match photo",
-                    "MyKad",
-                    "MyKad enlarged",
-                    "Passport photo",
-                  ].map((s) => (
+                  {(ic
+                    ? ["MyKad", "MyKad enlarged"]
+                    : [
+                        "A4",
+                        "Letter",
+                        "Match photo",
+                        "MyKad",
+                        "MyKad enlarged",
+                        "Passport photo",
+                      ]
+                  ).map((s) => (
                     <option key={s} value={s}>
                       {tr(s)}
                     </option>
@@ -902,7 +1025,14 @@ export default function Scanner() {
                 </select>
               </label>
             </div>
-            {paper.startsWith("MyKad") && (
+            {ic && (
+              <p>
+                {tr(
+                  "Both sides print on one A4 sheet. Select MyKad for actual size and print at 100%.",
+                )}
+              </p>
+            )}
+            {!ic && paper.startsWith("MyKad") && (
               <p>
                 {tr(
                   "Add the front and back in order. Crop tightly in landscape. Each pair shares an A4 page.",
@@ -925,9 +1055,29 @@ export default function Scanner() {
               />
             </label>
             <div class="actions">
+              {ic && (
+                <button
+                  class="outline"
+                  disabled={disabled}
+                  onClick={previewCard}
+                >
+                  {tr("Preview A4")}
+                </button>
+              )}
+              {proof && (
+                <dialog
+                  ref={(el) => {
+                    if (el && !el.open) el.showModal();
+                  }}
+                  onClose={() => showProof("")}
+                >
+                  <img class="proof" src={proof} alt={tr("Preview A4")} />
+                  <button onClick={() => showProof("")}>{tr("Close")}</button>
+                </dialog>
+              )}
               <button disabled={disabled} onClick={() => download("download")}>
-                {tr("Download PDF")} · {pages.length}{" "}
-                {pages.length === 1 ? tr("page") : tr("pages")}
+                {tr("Download PDF")} · {ic ? 1 : pages.length}{" "}
+                {ic || pages.length === 1 ? tr("page") : tr("pages")}
               </button>
               {typeof navigator !== "undefined" && navigator.share && (
                 <button
@@ -1012,6 +1162,7 @@ export default function Scanner() {
                   <button
                     class="outline"
                     disabled={disabled}
+                    hidden={ic}
                     onClick={() => add([new File([s.blob], s.name + ".pdf")])}
                   >
                     {tr("Append")}

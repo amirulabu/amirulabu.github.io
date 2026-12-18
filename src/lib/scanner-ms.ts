@@ -1,4 +1,29 @@
 export const malay: Record<string, string> = {
+  "Scan mode": "Mod imbasan",
+  Documents: "Dokumen",
+  "IC mode": "Mod MyKad",
+  "Start with the front of your IC.": "Mulakan dengan bahagian depan MyKad.",
+  "Now add the back of your IC.": "Tambah bahagian belakang MyKad.",
+  "Both sides are ready. Check the crops before downloading.":
+    "Kedua-dua bahagian sudah sedia. Semak pangkasan sebelum memuat turun.",
+  "Keep the card horizontal and fill the frame.":
+    "Pastikan kad melintang dan memenuhi bingkai.",
+  "Scan front": "Imbas depan",
+  "Scan back": "Imbas belakang",
+  "Choose image": "Pilih imej",
+  Front: "Depan",
+  Back: "Belakang",
+  Retake: "Ambil semula",
+  "Replace image": "Ganti imej",
+  "Swap sides": "Tukar kedudukan",
+  "IC size": "Saiz MyKad",
+  "Both sides print on one A4 sheet. Select MyKad for actual size and print at 100%.":
+    "Kedua-dua bahagian dicetak pada satu helaian A4. Pilih MyKad untuk saiz sebenar dan cetak pada 100%.",
+  "Preview A4": "Pratonton A4",
+  Close: "Tutup",
+  "Choose an image of one side of your IC.": "Pilih imej satu bahagian MyKad.",
+  "Couldn’t create preview. Check the stamp and try again.":
+    "Pratonton gagal. Semak cop dan cuba lagi.",
   "PDF Scanner": "Pengimbas PDF",
   "Straighten photos, merge PDFs and sign documents. Your scans stay on this device.":
     "Luruskan foto, gabungkan PDF dan tandatangani dokumen. Imbasan kekal pada peranti ini.",
