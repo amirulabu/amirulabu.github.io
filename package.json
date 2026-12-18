@@ -13,7 +13,7 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "lint": "eslint .",
-    "test": "node --test src/lib/loan.test.ts src/lib/sa.test.ts",
+    "test": "node --test src/lib/loan.test.ts src/lib/sa.test.ts src/lib/scan.test.ts",
     "prebuild": "node scripts/build-catalog-index.mjs",
     "catalogs:index": "node scripts/build-catalog-index.mjs",
     "precommit": "npm run lint && npm run test && npm run format && npm run format:check && npm run build",
@@ -22,6 +22,9 @@
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
     "astro": "^7.4.14",
+    "idb-keyval": "^6.3.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
     "preact": "^11.2.0"
   },
   "devDependencies": {

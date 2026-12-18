@@ -1,0 +1,96 @@
+---
+import ToolLayout from "../layouts/ToolLayout.astro";
+import Scanner from "../components/Scanner";
+---
+
+<ToolLayout
+  title="PDF Scanner"
+  subtitle="Straighten photos, merge PDFs and sign documents. Your scans stay on this device."
+  description="Scan, crop, rotate and combine photos into a PDF in your browser."
+>
+  <Scanner client:load />
+</ToolLayout>
+<style is:global>
+  .scanner .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .scanner button {
+    width: auto;
+    margin: 0;
+  }
+  .scanner .card {
+    margin-block: 1rem;
+  }
+  .scanner .sheet {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .scanner .sheet img {
+    width: 6rem;
+    height: 8rem;
+    object-fit: contain;
+    background: var(--m-bg);
+  }
+  .scanner .controls {
+    flex: 1 1 14rem;
+  }
+  .scanner .proof,
+  .scanner .edges img {
+    display: block;
+    max-height: 56vh;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    margin: auto;
+  }
+  .scanner .edges {
+    position: relative;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin: 2rem auto;
+  }
+  .scanner .edges svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--site-accent-tint);
+    fill-opacity: 0.25;
+    stroke: var(--m-primary);
+    stroke-width: 0.7;
+  }
+  .scanner button.handle {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 2rem;
+    height: 2rem;
+    min-height: 0;
+    touch-action: none;
+    padding: 0;
+    border-radius: 50%;
+    border: 3px solid white;
+    background: var(--m-primary);
+    box-shadow: 0 0 0 1px var(--m-primary);
+  }
+  .scanner .pad {
+    width: 100%;
+    touch-action: none;
+    background: white;
+    border: 1px solid var(--site-accent-line);
+  }
+  .scanner .actions + .actions {
+    margin-top: 0.5rem;
+  }
+  .scanner .capture {
+    background: var(--site-accent-soft);
+    border: 1px dashed var(--site-accent-line);
+    padding: 1.5rem;
+    justify-content: center;
+    border-radius: var(--m-radius);
+  }
+</style>

@@ -136,6 +136,13 @@ export const toolCategories: ToolCategory[] = [
     label: "Explore",
     tools: [
       {
+        title: "PDF Scanner",
+        href: "/pdf-scanner/",
+        description:
+          "Scan documents with your camera or combine photos into one PDF.",
+        icon: `<path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20M8 8h8M8 16h8"/>`,
+      },
+      {
         title: "Tmux Cheatsheet",
         href: "/tmux/",
         description:
