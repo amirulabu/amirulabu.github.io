@@ -8,9 +8,38 @@ import Scanner from "../components/Scanner";
   subtitle="Straighten photos, merge PDFs and sign documents. Your scans stay on this device."
   description="Scan, crop, rotate and combine photos into a PDF in your browser."
 >
+  <Fragment slot="head">
+    <link rel="manifest" href="/pdf-scanner/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/pdf-scanner/192.png" />
+    <meta name="theme-color" content="#3573C6" />
+  </Fragment>
   <Scanner client:load />
 </ToolLayout>
 <style is:global>
+  .scanner dialog {
+    padding: 1rem;
+    overflow: auto;
+  }
+  .scanner .capture + label,
+  .scanner .capture + label + small {
+    display: block;
+    margin-block: 0.65rem;
+  }
+  .scanner video {
+    display: block;
+    width: 100%;
+    max-height: 55vh;
+    margin-block: 1rem;
+    background: var(--m-text);
+  }
+  .scanner .utilities {
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .scanner .utilities select {
+    width: auto;
+    margin: 0;
+  }
   .scanner .actions {
     display: flex;
     flex-wrap: wrap;

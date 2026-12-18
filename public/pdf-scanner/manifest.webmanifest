@@ -1,0 +1,14 @@
+{
+  "name": "PDF Scanner",
+  "short_name": "Scanner",
+  "id": "/pdf-scanner/",
+  "start_url": "/pdf-scanner/",
+  "scope": "/pdf-scanner/",
+  "display": "standalone",
+  "theme_color": "#3573C6",
+  "background_color": "#FAF9F7",
+  "icons": [
+    { "src": "192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

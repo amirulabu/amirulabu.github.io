@@ -1,3 +1,8 @@
+import { createContext } from "preact";
+import { useContext } from "preact/hooks";
+import { malay } from "../lib/scanner-ms";
+import { LiveCamera } from "./LiveCamera";
+const Language = createContext((key: string) => key);
 import { useRef, useState, useEffect } from "preact/hooks";
 import {
   detect,
@@ -86,6 +91,7 @@ function Editor({
   page: Scan;
   finish: (page?: Scan) => void;
 }) {
+  const tr = useContext(Language);
   const [corners, change] = useState(page.corners);
   const [turn, rotate] = useState(page.turn);
   const [look, filter] = useState(page.look);
@@ -113,15 +119,16 @@ function Editor({
   return (
     <div class="card">
       {preview ? (
-        <img class="proof" src={preview} alt="Corrected page" />
+        <img class="proof" src={preview} alt={tr("Corrected page")} />
       ) : (
         <>
           <p>
-            Drag the four corners to the document edges. Use arrow keys for fine
-            adjustments.
+            {tr(
+              "Drag the four corners to the document edges. Use arrow keys for fine adjustments.",
+            )}
           </p>
           <div class="edges">
-            <img src={page.original} alt="Original document" />
+            <img src={page.original} alt={tr("Original document")} />
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
@@ -137,9 +144,9 @@ function Editor({
               <button
                 key={i}
                 class="handle"
-                aria-label={
-                  ["Top left", "Top right", "Bottom right", "Bottom left"][i]
-                }
+                aria-label={tr(
+                  ["Top left", "Top right", "Bottom right", "Bottom left"][i],
+                )}
                 style={{ top: y * 100 + "%", left: x * 100 + "%" }}
                 onPointerDown={(e) =>
                   e.currentTarget.setPointerCapture(e.pointerId)
@@ -190,7 +197,7 @@ function Editor({
                 );
               }}
             >
-              Detect edges
+              {tr("Detect edges")}
             </button>
             <button
               class="outline"
@@ -199,21 +206,23 @@ function Editor({
                 say("");
               }}
             >
-              Full image
+              {tr("Full image")}
             </button>
             <button class="outline" onClick={() => rotate((turn + 1) % 4)}>
-              Rotate 90° · {turn * 90}°
+              {tr("Rotate 90°")} · {turn * 90}°
             </button>
           </div>
-          <p role="status">{message}</p>
+          <p role="status">{tr(message)}</p>
           <label>
-            Look
+            {tr("Look")}
             <select
               value={look}
               onChange={(e) => filter(e.currentTarget.value)}
             >
               {looks.map((l) => (
-                <option key={l}>{l}</option>
+                <option key={l} value={l}>
+                  {tr(l)}
+                </option>
               ))}
             </select>
           </label>
@@ -233,23 +242,24 @@ function Editor({
             })
           }
         >
-          Apply
+          {tr("Apply")}
         </button>
         <button
           class="outline"
           disabled={!source}
           onClick={() => show(preview ? "" : render())}
         >
-          {preview ? "Adjust" : "Preview"}
+          {preview ? tr("Adjust") : tr("Preview")}
         </button>
         <button class="secondary" onClick={() => finish()}>
-          Cancel
+          {tr("Cancel")}
         </button>
       </div>
     </div>
   );
 }
 function Mark({ page, finish }: { page: Scan; finish: (page?: Scan) => void }) {
+  const tr = useContext(Language);
   const [tool, choose] = useState("Signature");
   const [text, write] = useState("");
   const [size, resize] = useState(24);
@@ -332,27 +342,29 @@ function Mark({ page, finish }: { page: Scan; finish: (page?: Scan) => void }) {
   return (
     <div class="card">
       <label>
-        Mark
+        {tr("Mark")}
         <select onChange={(e) => choose(e.currentTarget.value)}>
           {["Signature", "Text", "Date", "Tick", "Cross"].map((t) => (
-            <option key={t}>{t}</option>
+            <option key={t} value={t}>
+              {tr(t)}
+            </option>
           ))}
         </select>
       </label>
       {tool === "Text" && (
         <input
-          placeholder="Type here"
+          placeholder={tr("Type here")}
           value={text}
           onInput={(e) => write(e.currentTarget.value)}
         />
       )}
       <label>
         <input type="checkbox" checked={blue} onChange={() => color(!blue)} />{" "}
-        Blue ink
+        {tr("Blue ink")}
       </label>
       <div hidden={tool !== "Signature"}>
         <label>
-          Import a signature on white paper
+          {tr("Import a signature on white paper")}
           <input
             type="file"
             accept="image/*"
@@ -362,7 +374,7 @@ function Mark({ page, finish }: { page: Scan; finish: (page?: Scan) => void }) {
             }}
           />
         </label>
-        Draw your signature below.
+        {tr("Draw your signature below.")}
         <canvas
           class="pad"
           width="900"
@@ -400,7 +412,7 @@ function Mark({ page, finish }: { page: Scan; finish: (page?: Scan) => void }) {
             sign("");
           }}
         >
-          Clear signature
+          {tr("Clear signature")}
         </button>
         <div class="actions">
           <button
@@ -412,7 +424,7 @@ function Mark({ page, finish }: { page: Scan; finish: (page?: Scan) => void }) {
                 .catch(() => notify("Storage unavailable."))
             }
           >
-            Save signature
+            {tr("Save signature")}
           </button>
           <button
             class="outline"
@@ -422,7 +434,7 @@ function Mark({ page, finish }: { page: Scan; finish: (page?: Scan) => void }) {
               else notify("No saved signature.");
             }}
           >
-            Use saved
+            {tr("Use saved")}
           </button>
           <button
             class="outline"
@@ -432,13 +444,13 @@ function Mark({ page, finish }: { page: Scan; finish: (page?: Scan) => void }) {
               )
             }
           >
-            Delete saved
+            {tr("Delete saved")}
           </button>
         </div>
-        <small role="status">{notice}</small>
+        <small role="status">{tr(notice)}</small>
       </div>
       <label>
-        Size
+        {tr("Size")}
         <input
           type="range"
           min="5"
@@ -448,12 +460,14 @@ function Mark({ page, finish }: { page: Scan; finish: (page?: Scan) => void }) {
         />
       </label>
       <p>
-        Tap the page to place your mark. Applying it flattens it into the image.
+        {tr(
+          "Tap the page to place your mark. Applying it flattens it into the image.",
+        )}
       </p>
       <img
         class="proof"
         src={result || page.src}
-        alt="Place mark"
+        alt={tr("Place mark")}
         onClick={(e) => {
           const r = e.currentTarget.getBoundingClientRect();
           place({
@@ -477,10 +491,10 @@ function Mark({ page, finish }: { page: Scan; finish: (page?: Scan) => void }) {
             })
           }
         >
-          Apply mark
+          {tr("Apply mark")}
         </button>
         <button class="outline" onClick={() => finish()}>
-          Cancel
+          {tr("Cancel")}
         </button>
       </div>
     </div>
@@ -497,8 +511,31 @@ function saveFile(file: Saved) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 export default function Scanner() {
-  const camera = useRef<HTMLInputElement>(null),
-    files = useRef<HTMLInputElement>(null);
+  const [lang, language] = useState("en");
+  const tr = (key: string) => (lang === "ms" ? (malay[key] ?? key) : key);
+  function changeLanguage(code: string) {
+    language(code);
+    try {
+      localStorage.setItem("scanner-language", code);
+    } catch {}
+  }
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("scanner-language") === "ms") language("ms");
+    } catch {}
+  }, []);
+  useEffect(() => {
+    const heading = document.querySelector("main h1")!;
+    const subtitle = document.querySelector("main .subtitle")!;
+    heading.textContent = document.title = tr("PDF Scanner");
+    subtitle.textContent = tr(
+      "Straighten photos, merge PDFs and sign documents. Your scans stay on this device.",
+    );
+    document.querySelector("main")!.lang = lang;
+  }, [lang]);
+
+  const [camera, openCamera] = useState(false);
+  const files = useRef<HTMLInputElement>(null);
   const [pages, setPages] = useState<Scan[]>([]);
   const [editing, edit] = useState<number | null>(null);
   const [marking, mark] = useState(false);
@@ -543,7 +580,11 @@ export default function Scanner() {
         else added.push(await prepare(await read(file), auto));
       } catch {
         report(
-          "Couldn’t open " + file.name + ". Try an unlocked PDF, JPEG or PNG.",
+          tr("Couldn’t open") +
+            " " +
+            file.name +
+            ". " +
+            tr("Try an unlocked PDF, JPEG or PNG."),
         );
       }
     }
@@ -670,312 +711,404 @@ export default function Scanner() {
       status("");
     }
   }
-  const disabled = !!busy || editing !== null;
+  const disabled = camera || !!busy || editing !== null;
   return (
-    <section class="scanner">
-      <input
-        hidden
-        ref={camera}
-        type="file"
-        accept="image/*"
-        capture="environment"
-        onChange={(e) => pick(e.currentTarget)}
-      />
-      <input
-        hidden
-        ref={files}
-        type="file"
-        accept="image/*,application/pdf"
-        multiple
-        onChange={(e) => pick(e.currentTarget)}
-      />
-      <div class="actions capture">
-        <button disabled={disabled} onClick={() => camera.current?.click()}>
-          Take photo
-        </button>
-        <button
-          class="outline"
-          disabled={disabled}
-          onClick={() => files.current?.click()}
-        >
-          Choose images or PDFs
-        </button>
-      </div>
-      <label>
-        <input type="checkbox" checked={auto} onChange={() => toggle(!auto)} />{" "}
-        Automatically straighten new photos
-      </label>
-      <small>
-        PDFs are imported as images. Text selection, links and digital
-        signatures won’t carry over.
-      </small>
-      <div class="actions">
-        {!!undo.length && (
-          <button
-            class="outline"
-            disabled={disabled}
-            onClick={() => {
-              setPages(undo);
-              remember([]);
-            }}
+    <Language.Provider value={tr}>
+      <section lang={lang} class="scanner">
+        <div class="actions utilities">
+          <select
+            aria-label="Language / Bahasa"
+            value={lang}
+            onChange={(e) => changeLanguage(e.currentTarget.value)}
           >
-            Undo
-          </button>
-        )}
-        {!!pages.length && (
-          <button
-            class="outline"
-            disabled={disabled}
-            onClick={() => update([])}
-          >
-            Clear pages
-          </button>
-        )}
-      </div>
-      {pages.map((page, i) => {
-        const Tool = marking ? Mark : Editor;
-        return editing === i ? (
-          <Tool
-            key={i}
-            page={page}
-            finish={(data) => {
-              if (data) update(pages.map((p, j) => (j === i ? data : p)));
-              edit(null);
-            }}
+            <option value="en">English</option>
+            <option value="ms">Bahasa Melayu</option>
+          </select>
+          <Install tr={tr} />
+        </div>
+        {camera && (
+          <LiveCamera
+            tr={tr}
+            close={() => openCamera(false)}
+            capture={(file) => add([file])}
           />
-        ) : (
-          <div key={i} class="card sheet">
-            <img src={page.src} alt={`Scan ${i + 1}`} />
-            <div class="controls">
-              <strong>Page {i + 1}</strong>
-              {page.auto && <small> · Auto-cropped</small>}
-              <div class="actions">
-                <button
-                  disabled={disabled}
-                  onClick={() => {
-                    mark(false);
-                    edit(i);
-                  }}
-                >
-                  Edit
-                </button>
-                <button
-                  class="outline"
-                  disabled={disabled}
-                  onClick={() => {
-                    mark(true);
-                    edit(i);
-                  }}
-                >
-                  Fill & sign
-                </button>
-                <button
-                  class="secondary outline"
-                  disabled={disabled}
-                  onClick={() => update(pages.filter((_, j) => i !== j))}
-                >
-                  Remove
-                </button>
-              </div>
-              {pages.length > 1 && (
+        )}
+        <input
+          hidden
+          ref={files}
+          type="file"
+          accept="image/*,application/pdf"
+          multiple
+          onChange={(e) => pick(e.currentTarget)}
+        />
+        <div class="actions capture">
+          <button disabled={disabled} onClick={() => openCamera(true)}>
+            {tr("Take photo")}
+          </button>
+          <button
+            class="outline"
+            disabled={disabled}
+            onClick={() => files.current?.click()}
+          >
+            {tr("Choose images or PDFs")}
+          </button>
+        </div>
+        <label>
+          <input
+            type="checkbox"
+            checked={auto}
+            onChange={() => toggle(!auto)}
+          />{" "}
+          {tr("Automatically straighten new photos")}
+        </label>
+        <small>
+          {tr(
+            "PDFs are imported as images. Text selection, links and digital signatures won’t carry over.",
+          )}
+        </small>
+        <div class="actions">
+          {!!undo.length && (
+            <button
+              class="outline"
+              disabled={disabled}
+              onClick={() => {
+                setPages(undo);
+                remember([]);
+              }}
+            >
+              {tr("Undo")}
+            </button>
+          )}
+          {!!pages.length && (
+            <button
+              class="outline"
+              disabled={disabled}
+              onClick={() => update([])}
+            >
+              {tr("Clear pages")}
+            </button>
+          )}
+        </div>
+        {pages.map((page, i) => {
+          const Tool = marking ? Mark : Editor;
+          return editing === i ? (
+            <Tool
+              key={i}
+              page={page}
+              finish={(data) => {
+                if (data) update(pages.map((p, j) => (j === i ? data : p)));
+                edit(null);
+              }}
+            />
+          ) : (
+            <div key={i} class="card sheet">
+              <img src={page.src} alt={tr("Scan") + " " + (i + 1)} />
+              <div class="controls">
+                <strong>
+                  {tr("Page")} {i + 1}
+                </strong>
+                {page.auto && <small> · {tr("Auto-cropped")}</small>}
                 <div class="actions">
                   <button
-                    class="outline"
-                    disabled={disabled || !i}
-                    onClick={() => move(i, i - 1)}
+                    disabled={disabled}
+                    onClick={() => {
+                      mark(false);
+                      edit(i);
+                    }}
                   >
-                    Move up
+                    {tr("Edit")}
                   </button>
                   <button
                     class="outline"
-                    disabled={disabled || i === pages.length - 1}
-                    onClick={() => move(i, i + 1)}
+                    disabled={disabled}
+                    onClick={() => {
+                      mark(true);
+                      edit(i);
+                    }}
                   >
-                    Move down
+                    {tr("Fill & sign")}
+                  </button>
+                  <button
+                    class="secondary outline"
+                    disabled={disabled}
+                    onClick={() => update(pages.filter((_, j) => i !== j))}
+                  >
+                    {tr("Remove")}
                   </button>
                 </div>
+                {pages.length > 1 && (
+                  <div class="actions">
+                    <button
+                      class="outline"
+                      disabled={disabled || !i}
+                      onClick={() => move(i, i - 1)}
+                    >
+                      {tr("Move up")}
+                    </button>
+                    <button
+                      class="outline"
+                      disabled={disabled || i === pages.length - 1}
+                      onClick={() => move(i, i + 1)}
+                    >
+                      {tr("Move down")}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+        {!!pages.length && (
+          <>
+            <label>
+              {tr("File name")}
+              <input
+                value={name}
+                onInput={(e) => rename(e.currentTarget.value)}
+              />
+            </label>
+            <div class="grid">
+              <label>
+                {tr("Paper size")}
+                <select
+                  value={paper}
+                  onChange={(e) => select(e.currentTarget.value)}
+                >
+                  {[
+                    "A4",
+                    "Letter",
+                    "Match photo",
+                    "MyKad",
+                    "MyKad enlarged",
+                    "Passport photo",
+                  ].map((s) => (
+                    <option key={s} value={s}>
+                      {tr(s)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {tr("Shrink below")}
+                <select
+                  value={limit}
+                  onChange={(e) => compress(+e.currentTarget.value)}
+                >
+                  {[0, 200, 500, 1024, 2048, 5120].map((n) => (
+                    <option key={n} value={n}>
+                      {n ? n + " KB" : tr("No limit")}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            {paper.startsWith("MyKad") && (
+              <p>
+                {tr(
+                  "Add the front and back in order. Crop tightly in landscape. Each pair shares an A4 page.",
+                )}
+              </p>
+            )}
+            {paper === "Passport photo" && (
+              <p>
+                {tr(
+                  "Photos are centre-cropped to 7:9. Each photo prints at 35 × 45 mm on A4.",
+                )}
+              </p>
+            )}
+            <label>
+              {tr("Stamp on every image (optional)")}
+              <input
+                placeholder={tr("COPY FOR BANK USE ONLY")}
+                value={stamp}
+                onInput={(e) => stampText(e.currentTarget.value)}
+              />
+            </label>
+            <div class="actions">
+              <button disabled={disabled} onClick={() => download("download")}>
+                {tr("Download PDF")} · {pages.length}{" "}
+                {pages.length === 1 ? tr("page") : tr("pages")}
+              </button>
+              {typeof navigator !== "undefined" && navigator.share && (
+                <button
+                  disabled={disabled}
+                  class="outline"
+                  onClick={() => download("share")}
+                >
+                  {tr("Share")}
+                </button>
               )}
             </div>
-          </div>
-        );
-      })}
-      {!!pages.length && (
-        <>
-          <label>
-            File name
-            <input
-              value={name}
-              onInput={(e) => rename(e.currentTarget.value)}
-            />
-          </label>
-          <div class="grid">
-            <label>
-              Paper size
+          </>
+        )}
+        <p role="status">{tr(busy)}</p>
+        {error && <p role="alert">{tr(error)}</p>}
+        <details open={!!saved.length}>
+          <summary>
+            {tr("Documents on this device")} ({saved.length})
+          </summary>
+          <p>
+            {tr(
+              "Saved PDFs stay in this browser until deleted or site data is cleared. Download important files separately.",
+            )}
+          </p>
+          {!!pages.length && (
+            <>
+              <label>
+                {tr("Folder (optional)")}
+                <input
+                  value={folder}
+                  onInput={(e) => fileUnder(e.currentTarget.value)}
+                />
+              </label>
+              <button disabled={disabled} onClick={() => download("save")}>
+                {tr("Save on device")}
+              </button>
+            </>
+          )}
+          {!!saved.length && (
+            <>
+              <input
+                type="search"
+                placeholder={tr("Search documents and folders")}
+                onInput={(e) => find(e.currentTarget.value)}
+              />
               <select
-                value={paper}
-                onChange={(e) => select(e.currentTarget.value)}
+                aria-label={tr("Sort")}
+                onChange={(e) => order(e.currentTarget.value)}
               >
-                {[
-                  "A4",
-                  "Letter",
-                  "Match photo",
-                  "MyKad",
-                  "MyKad enlarged",
-                  "Passport photo",
-                ].map((s) => (
-                  <option key={s}>{s}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              Shrink below
-              <select
-                value={limit}
-                onChange={(e) => compress(+e.currentTarget.value)}
-              >
-                {[0, 200, 500, 1024, 2048, 5120].map((n) => (
-                  <option key={n} value={n}>
-                    {n ? n + " KB" : "No limit"}
+                {["Newest", "Oldest", "Name", "Largest"].map((s) => (
+                  <option key={s} value={s}>
+                    {tr(s)}
                   </option>
                 ))}
               </select>
-            </label>
-          </div>
-          {paper.startsWith("MyKad") && (
-            <p>
-              Add the front and back in order. Crop tightly in landscape. Each
-              pair shares an A4 page.
-            </p>
+            </>
           )}
-          {paper === "Passport photo" && (
-            <p>
-              Photos are centre-cropped to 7:9. Each photo prints at 35 × 45 mm
-              on A4.
-            </p>
-          )}
-          <label>
-            Stamp on every image (optional)
-            <input
-              placeholder="COPY FOR BANK USE ONLY"
-              value={stamp}
-              onInput={(e) => stampText(e.currentTarget.value)}
-            />
-          </label>
-          <div class="actions">
-            <button disabled={disabled} onClick={() => download("download")}>
-              Download PDF · {pages.length}{" "}
-              {pages.length === 1 ? "page" : "pages"}
-            </button>
-            {typeof navigator !== "undefined" && navigator.share && (
-              <button
-                disabled={disabled}
-                class="outline"
-                onClick={() => download("share")}
-              >
-                Share
-              </button>
-            )}
-          </div>
-        </>
-      )}
-      <p role="status">{busy}</p>
-      {error && <p role="alert">{error}</p>}
-      <details open={!!saved.length}>
-        <summary>Documents on this device ({saved.length})</summary>
-        <p>
-          Saved PDFs stay in this browser until deleted or site data is cleared.
-          Download important files separately.
-        </p>
-        {!!pages.length && (
-          <>
-            <label>
-              Folder (optional)
-              <input
-                value={folder}
-                onInput={(e) => fileUnder(e.currentTarget.value)}
-              />
-            </label>
-            <button disabled={disabled} onClick={() => download("save")}>
-              Save on device
-            </button>
-          </>
-        )}
-        {!!saved.length && (
-          <>
-            <input
-              type="search"
-              placeholder="Search documents and folders"
-              onInput={(e) => find(e.currentTarget.value)}
-            />
-            <select
-              aria-label="Sort"
-              onChange={(e) => order(e.currentTarget.value)}
-            >
-              {["Newest", "Oldest", "Name", "Largest"].map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </select>
-          </>
-        )}
-        {saved
-          .filter((s) =>
-            (s.name + " " + s.folder)
-              .toLowerCase()
-              .includes(search.toLowerCase()),
-          )
-          .sort((a, b) =>
-            sort === "Newest"
-              ? b.time - a.time
-              : sort === "Oldest"
-                ? a.time - b.time
-                : sort === "Largest"
-                  ? b.blob.size - a.blob.size
-                  : a.name.localeCompare(b.name),
-          )
-          .map((s) => (
-            <div class="card" key={s.time}>
-              <strong>
-                {s.folder && s.folder + " / "}
-                {s.name}
-              </strong>{" "}
-              · {Math.ceil(s.blob.size / 1024)} KB
-              <div class="actions">
-                <button onClick={() => saveFile(s)}>Download</button>
-                <button
-                  class="outline"
-                  disabled={disabled}
-                  onClick={() => add([new File([s.blob], s.name + ".pdf")])}
-                >
-                  Append
-                </button>
-                <button
-                  class="outline"
-                  onClick={async () => {
-                    const name = prompt("File name", s.name);
-                    if (!name) return;
-                    const folder = prompt("Folder", s.folder);
-                    if (folder === null) return;
-                    await set("scan:" + s.time, { ...s, name, folder });
-                    refresh();
-                  }}
-                >
-                  Rename / move
-                </button>
-                <button
-                  class="outline"
-                  onClick={async () => {
-                    if (confirm("Delete " + s.name + "?")) {
-                      await del("scan:" + s.time);
+          {saved
+            .filter((s) =>
+              (s.name + " " + s.folder)
+                .toLowerCase()
+                .includes(search.toLowerCase()),
+            )
+            .sort((a, b) =>
+              sort === "Newest"
+                ? b.time - a.time
+                : sort === "Oldest"
+                  ? a.time - b.time
+                  : sort === "Largest"
+                    ? b.blob.size - a.blob.size
+                    : a.name.localeCompare(b.name),
+            )
+            .map((s) => (
+              <div class="card" key={s.time}>
+                <strong>
+                  {s.folder && s.folder + " / "}
+                  {s.name}
+                </strong>{" "}
+                · {Math.ceil(s.blob.size / 1024)} KB
+                <div class="actions">
+                  <button onClick={() => saveFile(s)}>{tr("Download")}</button>
+                  <button
+                    class="outline"
+                    disabled={disabled}
+                    onClick={() => add([new File([s.blob], s.name + ".pdf")])}
+                  >
+                    {tr("Append")}
+                  </button>
+                  <button
+                    class="outline"
+                    onClick={async () => {
+                      const name = prompt(tr("File name"), s.name);
+                      if (!name) return;
+                      const folder = prompt(tr("Folder"), s.folder);
+                      if (folder === null) return;
+                      await set("scan:" + s.time, { ...s, name, folder });
                       refresh();
-                    }
-                  }}
-                >
-                  Delete
-                </button>
+                    }}
+                  >
+                    {tr("Rename / move")}
+                  </button>
+                  <button
+                    class="outline"
+                    onClick={async () => {
+                      if (confirm(tr("Delete") + " " + s.name + "?")) {
+                        await del("scan:" + s.time);
+                        refresh();
+                      }
+                    }}
+                  >
+                    {tr("Delete")}
+                  </button>
+                </div>
               </div>
-            </div>
-          ))}
-      </details>
-    </section>
+            ))}
+        </details>
+      </section>
+    </Language.Provider>
+  );
+}
+
+type PromptEvent = Event & { prompt: () => Promise<void> };
+function Install({ tr }: { tr: (key: string) => string }) {
+  const [prompt, save] = useState<PromptEvent>();
+  const [hint, show] = useState(false);
+  const [state, status] = useState("");
+  const [installed, hide] = useState(false);
+  useEffect(() => {
+    const offered = (e: Event) => {
+      e.preventDefault();
+      save(e as PromptEvent);
+    };
+    const done = () => {
+      hide(true);
+      show(false);
+    };
+    if (matchMedia("(display-mode: standalone)").matches) done();
+    window.addEventListener("beforeinstallprompt", offered);
+    window.addEventListener("appinstalled", done);
+    const failed = () => status("Offline setup failed. Reconnect and reload.");
+    if ("serviceWorker" in navigator && import.meta.env.PROD) {
+      navigator.serviceWorker
+        .register("/pdf-scanner/sw.js", { updateViaCache: "none" })
+        .then((reg) => {
+          const worker = reg.installing;
+          worker?.addEventListener("statechange", () => {
+            if (worker.state === "redundant" && !reg.active) failed();
+          });
+          return navigator.serviceWorker.ready;
+        })
+        .then(() => status("Ready offline"))
+        .catch(failed);
+    } else if (import.meta.env.PROD) failed();
+    return () => {
+      window.removeEventListener("beforeinstallprompt", offered);
+      window.removeEventListener("appinstalled", done);
+    };
+  }, []);
+  return (
+    <>
+      {!installed && (
+        <button
+          class="outline"
+          onClick={async () => {
+            if (prompt) {
+              save(undefined);
+              await prompt.prompt();
+            } else show(!hint);
+          }}
+        >
+          {tr("Install scanner")}
+        </button>
+      )}
+      <small role="status">{tr(state)}</small>
+      {hint && (
+        <small>
+          {tr(
+            "Open the browser menu and choose Install app or Add to Home Screen. On iPhone or iPad, use Share → Add to Home Screen.",
+          )}
+        </small>
+      )}
+    </>
   );
 }

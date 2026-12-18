@@ -17,7 +17,8 @@
     "prebuild": "node scripts/build-catalog-index.mjs",
     "catalogs:index": "node scripts/build-catalog-index.mjs",
     "precommit": "npm run lint && npm run test && npm run format && npm run format:check && npm run build",
-    "prepare": "husky"
+    "prepare": "husky",
+    "postbuild": "node scripts/scanner-offline.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",

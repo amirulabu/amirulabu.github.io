@@ -6,12 +6,13 @@ export default [
   ...astro.configs.recommended,
   {
     // Service worker: runs in the worker scope, not the window.
-    files: ["public/**/*.js"],
+    files: ["public/**/*.js", "scripts/scanner-worker.js"],
     languageOptions: {
       globals: {
         caches: "readonly",
         fetch: "readonly",
         Response: "readonly",
+        Request: "readonly",
         self: "readonly",
         URL: "readonly",
       },
